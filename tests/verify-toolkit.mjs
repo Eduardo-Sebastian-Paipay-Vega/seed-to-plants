@@ -979,6 +979,36 @@ try {
     && fs.existsSync(path.join(qaDir, 'docs', 'qa', 'qa-report.template.md'))
     && qaCleanJson.passed === true
     && qaCleanJson.criticalOrHighCount === 0);
+
+  // 7.21 Prueba real de infra-as-is-to-be/scripts/infra-cli.mjs (scan + init + verify --strict)
+  const infraDir = path.join(tmpRoot, 'infra-test-app');
+  fs.mkdirSync(path.join(infraDir, '.github', 'workflows'), { recursive: true });
+  fs.writeFileSync(path.join(infraDir, 'package.json'), JSON.stringify({
+    name: 'demo-hybrid-infra',
+    dependencies: { pg: '^8.12.0', ioredis: '^5.4.0', '@sentry/nextjs': '^8.0.0' },
+  }, null, 2), 'utf8');
+  fs.writeFileSync(path.join(infraDir, 'wrangler.jsonc'), '{"name":"demo-edge","r2_buckets":[{"binding":"DOCS","bucket_name":"docs"}]}\n', 'utf8');
+  fs.writeFileSync(path.join(infraDir, '.github', 'workflows', 'ci.yml'), 'name: CI\n', 'utf8');
+
+  const infraScript = path.join(SKILLS_DIR, 'infra-as-is-to-be', 'scripts', 'infra-cli.mjs');
+  const infraScan = JSON.parse(execFileSync(process.execPath, [infraScript, 'scan', '--dir', infraDir, '--json'], { encoding: 'utf8' }));
+  execFileSync(process.execPath, [infraScript, 'init', '--dir', infraDir], { stdio: 'pipe' });
+  const infraVerify = JSON.parse(execFileSync(process.execPath, [infraScript, 'verify', '--dir', infraDir, '--strict', '--json'], { encoding: 'utf8' }));
+
+  check('Integración infra-cli.mjs: scan detecta Cloudflare/wrangler, R2, PostgreSQL, Redis, Sentry y CI',
+    infraScan.layers.perimeterEdge.cloudflareWrangler === true
+    && infraScan.layers.dataAndCache.postgresql === true
+    && infraScan.layers.dataAndCache.redis === true
+    && infraScan.layers.dataAndCache.objectStorage === true
+    && infraScan.layers.observabilityAndResilience.sentry === true
+    && infraScan.layers.containersAndIaC.ciWorkflows === true);
+  check('Integración infra-cli.mjs: init crea INFRA_AS_IS, INFRA_TO_BE, INFRA_GAP_ROADMAP e infra-baseline y verify --strict aprueba',
+    fs.existsSync(path.join(infraDir, 'docs', 'infraestructura', 'INFRA_AS_IS.md'))
+    && fs.existsSync(path.join(infraDir, 'docs', 'infraestructura', 'INFRA_TO_BE.md'))
+    && fs.existsSync(path.join(infraDir, 'docs', 'infraestructura', 'INFRA_GAP_ROADMAP.md'))
+    && fs.existsSync(path.join(infraDir, 'docs', 'infraestructura', 'infra-baseline.json'))
+    && infraVerify.passed === true
+    && infraVerify.errors.length === 0);
 } finally {
   fs.rmSync(tmpRoot, { recursive: true, force: true });
 }

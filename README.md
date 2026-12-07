@@ -4,7 +4,7 @@
 
 <h1 align="center">🚀 Developer Autopilot Skills — Enterprise & Fullstack AI Toolkit</h1>
 
-> **Kit integral de 43 skills de ingeniería de software, diseño visual, motion engineering, gobierno de cambios y DevOps para agentes de IA (Claude Code, Cursor, Antigravity, Gemini CLI, Windsurf).**  
+> **Kit integral de 44 skills de ingeniería de software, diseño visual, motion engineering, gobierno de cambios y DevOps para agentes de IA (Claude Code, Cursor, Antigravity, Gemini CLI, Windsurf).**  
 > Diseñado para que cualquier desarrollador pueda llegar a cualquier proyecto, empresa o cliente y disponer de un copiloto con estándares de clase mundial sin fricción ni configuraciones manuales.
 
 ---
@@ -18,7 +18,7 @@
 
 ## 🗺️ Ciclo de Vida Completo del Software (Flujo Natural con `/pt`, Spec Kit y OpenSpec)
 
-> De las **43 skills propias** (+ **24 externas oficiales de Cloudflare** y **2 librerías SDD read-only**: `spec-kit` + `openspec`), el núcleo operativo son **21 skills Core** organizadas en **6 dominios**.  
+> De las **44 skills propias** (+ **24 externas oficiales de Cloudflare** y **2 librerías SDD read-only**: `spec-kit` + `openspec`), el núcleo operativo son **22 skills Core** organizadas en **6 dominios**.  
 > **`/pt`** actúa como puerta de entrada táctica para todo el ciclo de vida del software: decide si usar **`spec-kit`** (proyecto nuevo) u **`OpenSpec`** (repo existente), arma prompts de 12 parámetros sin alucinaciones y coordina tus skills Core hasta producción.  
 > Ver **gráficas separadas por capa** ([Entrada/SDD](docs/ARQUITECTURA_Y_FLUJO_SKILLS.md#11--capa-de-entrada-táctica-onboarding-y-sdd) · [Backend & BD](docs/ARQUITECTURA_Y_FLUJO_SKILLS.md#12--capa-de-backend-apis-y-base-de-datos) · [Frontend SDD](docs/ARQUITECTURA_Y_FLUJO_SKILLS.md#13--capa-de-frontend-sdd-identidad-visual-y-uiux) · [Landing & SEO](docs/ARQUITECTURA_Y_FLUJO_SKILLS.md#14--capa-de-sitio-público-landing-seo-y-rendimiento) · [Docs & Gobernanza](docs/ARQUITECTURA_Y_FLUJO_SKILLS.md#15--capa-de-documentación-viva-y-gobierno-de-cambios-docs) · [Cloud & DevOps](docs/ARQUITECTURA_Y_FLUJO_SKILLS.md#16--capa-de-infraestructura-cloud-devops-y-git)) y auditoría completa en **[`docs/ARQUITECTURA_Y_FLUJO_SKILLS.md`](docs/ARQUITECTURA_Y_FLUJO_SKILLS.md)**.
 
@@ -48,7 +48,7 @@ flowchart TD
 
     GATE -->|"❌ FAIL (auto-corrección · máx 3 fallos / Circuit Breaker)"| PT
     GATE -->|"✅ PASS"| CHG["📋 /change-governance (CHG-XXXX)"]
-    CHG --> DEP["☁️ Deploy: /cl-flare (24 skills CF) | GCP staging"]
+    CHG --> DEP["☁️ Infra AS-IS/TO-BE & Deploy: /infra-as-is-to-be → /cl-flare (24 skills CF) | GCP staging"]
     CHG --> DOC["📚 /actualizar-contexto → guías, manuales y reporte semanal"]
 
     DEP -.->|"🔄 Siguiente iteración"| PT
@@ -117,7 +117,7 @@ node .developer-autopilot/scripts/install.mjs --target claude-project
 ```bash
 node tests/verify-toolkit.mjs
 ```
-Valida frontmatter de las 43 skills propias, referencias internas, sintaxis JS/Python, archivos JSON, validadores MDES, CLIs integrados y `--dry-run` del instalador.
+Valida frontmatter de las 44 skills propias, referencias internas, sintaxis JS/Python, archivos JSON, validadores MDES, CLIs integrados y `--dry-run` del instalador.
 
 ---
 
@@ -155,7 +155,7 @@ Confirma que has asimilado estas reglas antes de comenzar a editar código.
 
 ---
 
-## 🧭 Catálogo Maestro de Skills (43 Propias + 24 Externas = 67 Totales)
+## 🧭 Catálogo Maestro de Skills (44 Propias + 24 Externas = 68 Totales)
 
 Organizado por **6 dominios funcionales** separando **🟢 Core** (motor diario), **🔵 Especialistas**, **🟡 Micro-patrones UI** y **🟠 Atajos**:
 
@@ -238,10 +238,11 @@ Organizado por **6 dominios funcionales** separando **🟢 Core** (motor diario)
 </details>
 
 <details>
-<summary><b>6. ⚙️ Git, DevOps, Cloud y Reportes (5 skills · 1 Core + 4 Especialistas)</b></summary>
+<summary><b>6. ⚙️ Git, Infraestructura AS-IS/TO-BE, DevOps, Cloud y Reportes (6 skills · 2 Core + 4 Especialistas)</b></summary>
 
 | Comando | Nivel | Descripción |
 | :--- | :---: | :--- |
+| **`/infra-as-is-to-be`** | 🟢 Core | **Pre-Arquitectura (AS-IS) & Arquitectura Objetivo (TO-BE)** (`autopilot infra`): documenta infraestructura en 6 capas, jerarquía de caché de 4 niveles, distribución híbrida (Cloudflare + servicios administrados) y roadmap por fases `1..6`. |
 | **`/cl-flare`** | 🟢 Core | **Orquestador Multi-Agente Cloudflare** (`autopilot cf`, `#crear`, `#subida`, `#actualización`): coordina las 24 skills oficiales de Cloudflare con 5 subagentes de evaluación. |
 | **`/resolver-conflicto-merge`** | 🔵 Especialista | Resolución determinista de conflictos Git en CLI con verificación de hunks, grep de imports y tests. |
 | **`/reporte-semanal-resumen`** | 🔵 Especialista | Extrae commits de Git de la semana y redacta el informe ejecutivo de avance en lenguaje de gerencia. |

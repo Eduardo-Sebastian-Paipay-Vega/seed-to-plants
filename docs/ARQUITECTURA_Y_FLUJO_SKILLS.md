@@ -1,6 +1,6 @@
 # 🗺️ Arquitectura, Flujo Natural y Auditoría Completa de Skills
 
-> **Inventario auditado:** **43 skills propias** (`.claude/skills/`) + **24 skills externas oficiales de Cloudflare** (`external/cloudflare-skills/`, read-only) = **67 skills instalables** + **2 librerías SDD de plantillas read-only** (`external/spec-kit` y `external/openspec`, consumidas por `/pt`).  
+> **Inventario auditado:** **44 skills propias** (`.claude/skills/`) + **24 skills externas oficiales de Cloudflare** (`external/cloudflare-skills/`, read-only) = **68 skills instalables** + **2 librerías SDD de plantillas read-only** (`external/spec-kit` y `external/openspec`, consumidas por `/pt`).  
 > **Objetivo:** Ordenar el ecosistema por **necesidad real**, transparentar qué skills alimentan a qué otras skills (grafo de artefactos), y separar con honestidad qué es **Core**, qué es **Especialista**, qué es **Micro-patrón UI** y qué son **Atajos/Wrappers candidatos a consolidar**.
 
 ---
@@ -161,14 +161,15 @@ flowchart LR
     ACT --> REP["/reporte-semanal-resumen<br/>(commits → informe gerencial)"]
 ```
 
-### 1.6 ☁️ Capa de Infraestructura, Cloud, DevOps y Git
+### 1.6 ☁️ Capa de Infraestructura AS-IS/TO-BE, Cloud, DevOps y Git
 
 ```mermaid
 flowchart LR
-    GIT["/resolver-conflicto-merge<br/>(resolución determinista CLI)"] --> READY["Rama limpia y validada"]
+    INF["/infra-as-is-to-be (autopilot infra)<br/>AS-IS (PRE) → TO-BE (6 Capas + Caché 4 Niveles)<br/>→ GAP_ROADMAP (Fases 1..6)"] --> READY["Rama y arquitectura de infra listas"]
+    GIT["/resolver-conflicto-merge<br/>(resolución determinista CLI)"] --> READY
     READY --> CLOUD{"¿Destino Cloud?"}
 
-    CLOUD -->|"Cloudflare"| CF["/cl-flare (autopilot cf)<br/>#crear | #subida | #actualización"] --> CF24["24 Skills Oficiales Cloudflare<br/>(Workers, D1, R2, Durable Objects, Turnstile, etc.)"]
+    CLOUD -->|"Cloudflare / Híbrido"| CF["/cl-flare (autopilot cf)<br/>#crear | #subida | #actualización"] --> CF24["24 Skills Oficiales Cloudflare<br/>(Workers, R2, Queues, KV, DO, Hyperdrive)"]
     CLOUD -->|"Google Cloud (GCP)"| UMS["/update-main-staging<br/>(CI/CD Cloud Build + migraciones + smoke)"] --> DS["/diagnostico-staging<br/>(Cloud Run, Cloud SQL, logs)"]
 ```
 
@@ -331,11 +332,11 @@ flowchart LR
 
 ## 4. 🧩 Separación por Dominios y Nivel de Madurez
 
-Para evitar la sensación de "demasiadas skills sin orden", cada una de las **43 skills propias** pertenece a **1 solo dominio** y tiene **1 nivel jerárquico**:
+Para evitar la sensación de "demasiadas skills sin orden", cada una de las **44 skills propias** pertenece a **1 solo dominio** y tiene **1 nivel jerárquico**:
 
 | Nivel | Significado | Cantidad |
 | :--- | :--- | :---: |
-| **🟢 Core (Motor Principal)** | Tiene CLI propio o gobierna un flujo completo con artefactos compartidos. Es lo que usas en el día a día. | **21** |
+| **🟢 Core (Motor Principal)** | Tiene CLI propio o gobierna un flujo completo con artefactos compartidos. Es lo que usas en el día a día. | **22** |
 | **🔵 Especialista** | Resuelve una necesidad específica y clara sin solaparse con el flujo principal (ej. sidebar, motion, GCP, Git, manuales). | **12** |
 | **🟡 Micro-patrón UI** | Receta puntual de UI/Tablas (sin CLI). La consumen `screen-builder-sdd` y `frontend-standards`, o se invoca en mantenimiento puntual. | **4** |
 | **🟠 Atajo / Wrapper** | Wrapper ligero (15–32 líneas) que invoca una fase de `landing-design-guardian`. Candidato a consolidar si quieres menos ruido. | **6** |
@@ -343,7 +344,7 @@ Para evitar la sensación de "demasiadas skills sin orden", cada una de las **43
 
 ---
 
-## 5. 🔎 Auditoría Completa de las 43 Skills Propias
+## 5. 🔎 Auditoría Completa de las 44 Skills Propias
 
 ### Dominio 1 · Arranque, Enrutamiento Táctico y Contexto (3 skills)
 
@@ -408,10 +409,11 @@ Para evitar la sensación de "demasiadas skills sin orden", cada una de las **43
 | **`crear-guia-tecnica`** | 🔵 Especialista | — | Enlaza con `crear-manual-usuario` | **Conservar.** Documentación técnica de módulo con Mermaid. |
 | **`crear-manual-usuario`** | 🔵 Especialista | Conversor `.docx` | Complemento no técnico de `crear-guia-tecnica` | **Conservar.** Entregable final en Word para clientes/usuarios. |
 
-### Dominio 6 · Git, DevOps, Cloud y Reportes (5 skills + 24 externas)
+### Dominio 6 · Git, Infraestructura AS-IS/TO-BE, DevOps, Cloud y Reportes (6 skills + 24 externas)
 
 | Skill | Nivel | CLI Global | Interconexiones | Diagnóstico de Auditoría |
 | :--- | :---: | :--- | :--- | :--- |
+| **`infra-as-is-to-be`** | 🟢 Core | `autopilot infra` | Consume `toolkit.config.json`, `PROJECT_PLAYBOOK.md`, `BACKEND_ARCHITECTURE.md`; genera `INFRA_AS_IS.md`, `INFRA_TO_BE.md` (6 capas + caché 4 niveles) y `INFRA_GAP_ROADMAP.md`; entrega a `cl-flare` / `update-main-staging` | **Esencial.** Documenta la pre-arquitectura real y el roadmap escalable por fases. |
 | **`cl-flare`** | 🟢 Core | `autopilot cf` | Orquesta las **24 skills externas de Cloudflare**; se apoya en `routes-architect`, `db-guardian`, `busqueda`, `change-governance` | **Esencial.** Orquestador multi-agente para Cloudflare. |
 | **`resolver-conflicto-merge`** | 🔵 Especialista | — | Utilidad Git independiente | **Conservar.** Alto valor táctico, cero solapamiento. |
 | **`reporte-semanal-resumen`** | 🔵 Especialista | Script Git | Utilidad de gestión independiente | **Conservar.** Traduce commits semanales a lenguaje de gerencia. |
