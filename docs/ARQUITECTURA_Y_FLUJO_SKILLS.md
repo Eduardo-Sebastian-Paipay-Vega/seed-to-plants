@@ -1,6 +1,6 @@
 # 🗺️ Arquitectura, Flujo Natural y Auditoría Completa de Skills
 
-> **Inventario auditado:** **44 skills propias** (`.claude/skills/`) + **24 skills externas oficiales de Cloudflare** (`external/cloudflare-skills/`, read-only) = **68 skills instalables** + **2 librerías SDD de plantillas read-only** (`external/spec-kit` y `external/openspec`, consumidas por `/pt`).  
+> **Inventario auditado:** **45 skills propias** (`.claude/skills/`) + **24 skills externas oficiales de Cloudflare** (`external/cloudflare-skills/`, read-only) = **69 skills instalables** + **2 librerías SDD de plantillas read-only** (`external/spec-kit` y `external/openspec`, consumidas por `/pt`).  
 > **Objetivo:** Ordenar el ecosistema por **necesidad real**, transparentar qué skills alimentan a qué otras skills (grafo de artefactos), y separar con honestidad qué es **Core**, qué es **Especialista**, qué es **Micro-patrón UI** y qué son **Atajos/Wrappers candidatos a consolidar**.
 
 ---
@@ -135,11 +135,12 @@ flowchart LR
     SBS --> FR["/frontend-review"] --> MFA["/mock-free-audit"]
 ```
 
-### 1.4 🌐 Capa de Sitio Público, Landing, SEO y Rendimiento
+### 1.4 🌐 Capa de Sitio Público, Landing Cloner, SEO y Rendimiento
 
 ```mermaid
 flowchart LR
-    DTS["/design-tokens-source"] --> LDG["/landing-design-guardian<br/>(aísla landing del sistema privado)"]
+    WLC["/website-landing-cloner (autopilot clonar)<br/>Chrome DevTools + Playwright · Fases 0..8<br/>(#auditar | #extraer | #planificar | #reconstruir | #validar | #comparar)"] -->|"TOKENS.json + DESIGN.md"| DTS["/design-tokens-source"]
+    DTS --> LDG["/landing-design-guardian<br/>(aísla landing del sistema privado)"]
     ATAJOS["6 Atajos landing-*<br/>(recopilar · auditar · aplicar<br/>verificar · actualizar · uniformizar)"] -.-> LDG
 
     RA["routes-map.json"] --> BUS["/busqueda<br/>(autopilot busqueda)<br/>SEO Full-Stack + GEO/AEO + JSON-LD"]
@@ -332,11 +333,11 @@ flowchart LR
 
 ## 4. 🧩 Separación por Dominios y Nivel de Madurez
 
-Para evitar la sensación de "demasiadas skills sin orden", cada una de las **44 skills propias** pertenece a **1 solo dominio** y tiene **1 nivel jerárquico**:
+Para evitar la sensación de "demasiadas skills sin orden", cada una de las **45 skills propias** pertenece a **1 solo dominio** y tiene **1 nivel jerárquico**:
 
 | Nivel | Significado | Cantidad |
 | :--- | :--- | :---: |
-| **🟢 Core (Motor Principal)** | Tiene CLI propio o gobierna un flujo completo con artefactos compartidos. Es lo que usas en el día a día. | **22** |
+| **🟢 Core (Motor Principal)** | Tiene CLI propio o gobierna un flujo completo con artefactos compartidos. Es lo que usas en el día a día. | **23** |
 | **🔵 Especialista** | Resuelve una necesidad específica y clara sin solaparse con el flujo principal (ej. sidebar, motion, GCP, Git, manuales). | **12** |
 | **🟡 Micro-patrón UI** | Receta puntual de UI/Tablas (sin CLI). La consumen `screen-builder-sdd` y `frontend-standards`, o se invoca en mantenimiento puntual. | **4** |
 | **🟠 Atajo / Wrapper** | Wrapper ligero (15–32 líneas) que invoca una fase de `landing-design-guardian`. Candidato a consolidar si quieres menos ruido. | **6** |
@@ -344,7 +345,7 @@ Para evitar la sensación de "demasiadas skills sin orden", cada una de las **44
 
 ---
 
-## 5. 🔎 Auditoría Completa de las 44 Skills Propias
+## 5. 🔎 Auditoría Completa de las 45 Skills Propias
 
 ### Dominio 1 · Arranque, Enrutamiento Táctico y Contexto (3 skills)
 
@@ -386,10 +387,11 @@ Para evitar la sensación de "demasiadas skills sin orden", cada una de las **44
 | **`tabla-orden-dinamico`** | 🟡 Micro-patrón UI | — | Referenciada por `screen-spec-architect` | **Conservar como micro-patrón.** Receta puntual para reordenar/redimensionar columnas. |
 | **`resaltar-fila-abierta`** | 🟡 Micro-patrón UI | — | Referenciada por `screen-spec-architect`, `frontend-standards` | **Conservar como micro-patrón.** Receta puntual para feedback visual en modales sobre tablas. |
 
-### Dominio 4 · Sitio Público, Landing, SEO y Rendimiento (9 skills)
+### Dominio 4 · Sitio Público, Landing Cloner, SEO y Rendimiento (10 skills)
 
 | Skill | Nivel | CLI Global | Interconexiones | Diagnóstico de Auditoría |
 | :--- | :---: | :--- | :--- | :--- |
+| **`website-landing-cloner`** | 🟢 Core | `autopilot clonar` | Usa Chrome DevTools + Playwright en 8 fases (`#auditar..#comparar`), genera 13 docs en `docs/landing-clone/`, conecta `TOKENS.json` con `design-tokens-source` | **Esencial.** Motor completo de ingeniería inversa y reconstrucción fiel. |
 | **`landing-design-guardian`** | 🟢 Core | CLI interno | Consume `design-tokens-source` y `routes-architect`; coordina las 6 `landing-*` | **Esencial.** Protege el sistema privado del diseño del landing público. |
 | **`busqueda`** | 🟢 Core | `autopilot busqueda` | Consume `routes-map.json`, `design-tokens.json`, `scope.json`; alimenta a `landing-page-optimization-engineering` | **Esencial.** Ingeniería SEO Full-Stack + AI Search (GEO/AEO). |
 | **`landing-page-optimization-engineering`** | 🟢 Core | `autopilot optimizar` | Consume `busqueda`, `design-tokens-source`, `landing-design-guardian` | **Esencial.** Optimización de Core Web Vitals, activos y CRO (`F0–F10`). |

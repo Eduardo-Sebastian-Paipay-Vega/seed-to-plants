@@ -166,6 +166,7 @@ function printHelp() {
   console.log('  autopilot seguridad         (appsec)      AppSec & OWASP Top 10: escanear|iniciar|auditar (secretos, JWT, XSS, CORS, TLS SEC-001..010)');
   console.log('  autopilot qa                (pruebas)     Engineering QA: escanear|iniciar|auditar (Unit/Integration/E2E, .only/.skip/tautologías QA-001..006)');
   console.log('  autopilot infra             (as-is-to-be) Infraestructura AS-IS / TO-BE: escanear|iniciar|verificar (6 capas, caché 4 niveles, roadmap)');
+  console.log('  autopilot clonar            (cloner)      Landing Cloner (DevTools + Playwright): iniciar|estado|autorizar|verificar (docs/landing-clone/)');
   console.log('  autopilot externas          (external)    Comprueba/actualiza externas read-only (Cloudflare + Spec Kit + OpenSpec) [--check]');
   console.log('  autopilot nueva-skill       (new-skill)   Crea nueva skill validada en la fuente única');
   console.log('  autopilot verificar         (verify)      Ejecuta la suite completa de verificación');
@@ -255,6 +256,10 @@ function main() {
     const hasDir = rest.includes('--dir');
     const infArgs = hasDir ? rest : [...rest, '--dir', CALLER_CWD];
     runNode('.claude/skills/infra-as-is-to-be/scripts/infra-cli.mjs', infArgs, CALLER_CWD);
+  } else if (cmd === 'clonar' || cmd === 'cloner' || cmd === 'clone-landing') {
+    const hasDir = rest.includes('--dir');
+    const clArgs = hasDir ? rest : [...rest, '--dir', CALLER_CWD];
+    runNode('.claude/skills/website-landing-cloner/scripts/cloner-cli.mjs', clArgs, CALLER_CWD);
   } else if (cmd === 'external' || cmd === 'externas') {
     runNode('scripts/sync-external.mjs', rest);
   } else if (cmd === 'new-skill' || cmd === 'nueva-skill') {

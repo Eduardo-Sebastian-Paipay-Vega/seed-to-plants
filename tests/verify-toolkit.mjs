@@ -1009,6 +1009,24 @@ try {
     && fs.existsSync(path.join(infraDir, 'docs', 'infraestructura', 'infra-baseline.json'))
     && infraVerify.passed === true
     && infraVerify.errors.length === 0);
+
+  // 7.22 Prueba real de website-landing-cloner/scripts/cloner-cli.mjs (init + status + approve + verify --strict)
+  const cloneDir = path.join(tmpRoot, 'clone-test-app');
+  fs.mkdirSync(cloneDir, { recursive: true });
+  const clonerScript = path.join(SKILLS_DIR, 'website-landing-cloner', 'scripts', 'cloner-cli.mjs');
+  execFileSync(process.execPath, [clonerScript, 'init', '--dir', cloneDir, '--url', 'https://ejemplo.com'], { stdio: 'pipe' });
+  const stBefore = JSON.parse(execFileSync(process.execPath, [clonerScript, 'status', '--dir', cloneDir, '--json'], { encoding: 'utf8' }));
+  execFileSync(process.execPath, [clonerScript, 'approve', '--dir', cloneDir, '--by', 'TechLead'], { stdio: 'pipe' });
+  const stAfter = JSON.parse(execFileSync(process.execPath, [clonerScript, 'status', '--dir', cloneDir, '--json'], { encoding: 'utf8' }));
+  const clVerify = JSON.parse(execFileSync(process.execPath, [clonerScript, 'verify', '--dir', cloneDir, '--strict', '--json'], { encoding: 'utf8' }));
+
+  check('Integración cloner-cli.mjs: init crea 13 entregables en docs/landing-clone/, approve habilita Gate 1 y verify --strict aprueba',
+    stBefore.presentCount === 13
+    && stBefore.totalCount === 13
+    && stBefore.gate1Approved === false
+    && stAfter.gate1Approved === true
+    && clVerify.passed === true
+    && clVerify.errors.length === 0);
 } finally {
   fs.rmSync(tmpRoot, { recursive: true, force: true });
 }
