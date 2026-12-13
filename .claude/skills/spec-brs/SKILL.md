@@ -38,7 +38,13 @@ Responde exclusivamente al **por qué** y al **qué resultado de negocio se pers
    ```
    Asegura `0` errores antes de pasar a `/spec-conops` (E1) o `/spec-strs` (E2).
 
-## 4. Guardrails Inquebrantables
+## 4. Artefactos Ejecutables para IA, Script de Creación y Presupuesto de Tokens
+Además de `docs/requisitos/01-BRS.md`, esta skill genera la vista determinista para agentes en `docs/requirements/`:
+- **`docs/requirements/01-business/brs.md`** + **`scope-constraints.json`** (`in_scope`, `out_of_scope` explícito para frenar *scope creep*) + **`00-governance/glossary.json`** (`code_entity`, `db_table`, `forbidden_aliases`).
+- **Presupuesto de Tokens:** `~1,500–3,000` tokens (`brs.md` + `scope-constraints.json`, techo estricto `3,500`; `glossary.json` techo `1,800`).
+- **Creación ejecutable:** Usa `scripts/create-brs.mjs` o `autopilot ciclo crear brs`, y audita con `autopilot ciclo tokens --strict`.
+
+## 5. Guardrails Inquebrantables
 - **Cero sesgo técnico:** Nunca incluir `CREATE TABLE`, `SELECT`, rutas `/api/...`, librerías ni nombres de servidores en `01-BRS.md`.
 - **Cero `BR-XX` huérfanos:** Todo `BR-XX` debe apuntar a un `OBJ-XX` existente y alimentar posteriormente a `02-StRS.md` y `05-RTM.json`.
 - Consulta la plantilla completa de 12 secciones, anti-patrones y checklist DoD en `references/brs-template-and-rules.md`.

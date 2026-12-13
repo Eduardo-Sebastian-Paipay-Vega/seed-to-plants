@@ -29,6 +29,12 @@ Genera y valida `docs/requisitos/03-SyRS.md` bajo **ISO/IEC/IEEE 29148:2018**, *
    autopilot ciclo validar-doc syrs --strict
    ```
 
-## 4. Guardrails Inquebrantables
+## 4. Artefactos Ejecutables para IA, Script de Creación y Presupuesto de Tokens
+Además de `docs/requisitos/03-SyRS.md`, cuando el sistema requiere SyRS genera en `docs/requirements/03-system-software/`:
+- **`syrs.md`** (YAML frontmatter + frontera + RTVM) + **`system-interfaces.yaml`** (protocolos, puertos, TLS, `max_latency_p95_ms`, `rate_limit_rpm` y `verification_method`).
+- **Presupuesto de Tokens:** `~2,000–4,500` tokens conjuntos (techo estricto `4,500`).
+- **Creación ejecutable:** Usa `scripts/create-syrs.mjs` o `autopilot ciclo crear syrs`.
+
+## 5. Guardrails Inquebrantables
 - Ningún `SYS-*` puede quedar sin enlace a `STRS-XX` ni sin método de verificación `I | A | D | T`.
 - Consulta la plantilla completa `03-SyRS.md`, ICDs y RTVM en `references/syrs-rtvm-template.md`.

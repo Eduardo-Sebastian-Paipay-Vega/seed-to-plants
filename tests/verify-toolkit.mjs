@@ -1174,6 +1174,54 @@ try {
     ptGateIsoOk.passed === true
     && ptGateIsoOk.checks.some((c) => c.id === 'iso-lifecycle' && c.passed === true)
     && ptGateIsoBlocked === true);
+
+  // 7.26 Prueba real de los 6 scripts create-*.mjs (arquitectura multi-formato docs/requirements/) + tokens/paquete por turno
+  const aiReqDir = path.join(tmpRoot, 'iso-ai-multiformat-app');
+  fs.mkdirSync(aiReqDir, { recursive: true });
+  execFileSync(process.execPath, [path.join(SKILLS_DIR, 'spec-brs', 'scripts', 'create-brs.mjs'), '--dir', aiReqDir], { stdio: 'pipe' });
+  execFileSync(process.execPath, [path.join(SKILLS_DIR, 'spec-conops', 'scripts', 'create-conops.mjs'), '--dir', aiReqDir], { stdio: 'pipe' });
+  execFileSync(process.execPath, [path.join(SKILLS_DIR, 'spec-strs', 'scripts', 'create-strs.mjs'), '--dir', aiReqDir], { stdio: 'pipe' });
+  execFileSync(process.execPath, [path.join(SKILLS_DIR, 'spec-opscon', 'scripts', 'create-opscon.mjs'), '--dir', aiReqDir, '--id', 'ESC-002', '--title', 'Cálculo de penalidad', '--slug', 'penalidad'], { stdio: 'pipe' });
+  execFileSync(process.execPath, [path.join(SKILLS_DIR, 'spec-syrs', 'scripts', 'create-syrs.mjs'), '--dir', aiReqDir], { stdio: 'pipe' });
+  execFileSync(process.execPath, [path.join(SKILLS_DIR, 'spec-srs', 'scripts', 'create-srs.mjs'), '--dir', aiReqDir], { stdio: 'pipe' });
+  execFileSync(process.execPath, [path.join(SKILLS_DIR, 'spec-srs', 'scripts', 'create-srs.mjs'), '--dir', aiReqDir, '--id', 'RF-014', '--title', 'Cálculo de penalidad por retraso', '--brs', 'OBJ-01', '--esc', 'ESC-002', '--api', 'POST /api/v1/orders/penalties'], { stdio: 'pipe' });
+
+  const aiReqBase = path.join(aiReqDir, 'docs', 'requirements');
+  const glossaryObj = JSON.parse(fs.readFileSync(path.join(aiReqBase, '00-governance', 'glossary.json'), 'utf8'));
+  const scopeObj = JSON.parse(fs.readFileSync(path.join(aiReqBase, '01-business', 'scope-constraints.json'), 'utf8'));
+  const rfCatalogObj = JSON.parse(fs.readFileSync(path.join(aiReqBase, '03-system-software', 'rf-catalog.json'), 'utf8'));
+  const rtmCsvTxt = fs.readFileSync(path.join(aiReqBase, '04-verification', 'rtm.csv'), 'utf8');
+  const rf14MdTxt = fs.readFileSync(path.join(aiReqBase, '03-system-software', 'rf', 'RF-014.md'), 'utf8');
+  const tokPackOk = JSON.parse(execFileSync(process.execPath, [isoScript, 'tokens', '--dir', aiReqDir, '--rf', 'RF-001,RF-014', '--strict', '--json'], { encoding: 'utf8' }));
+
+  // Sobredimensionar RF-014.md por encima de 1100 tokens (>4400 chars) para verificar bloqueo [DOC-TOKEN-LIMIT]
+  fs.writeFileSync(path.join(aiReqBase, '03-system-software', 'rf', 'RF-014.md'), `${rf14MdTxt}\n${'Regla extra detallada. '.repeat(280)}\n`, 'utf8');
+  let tokBlocked = false;
+  try {
+    execFileSync(process.execPath, [isoScript, 'tokens', '--dir', aiReqDir, '--strict'], { stdio: 'pipe' });
+  } catch {
+    tokBlocked = true;
+  }
+  const tokDirtyJson = JSON.parse(execFileSync(process.execPath, [isoScript, 'tokens', '--dir', aiReqDir, '--json'], { encoding: 'utf8' }));
+
+  check('Integración create-*.mjs: genera docs/requirements/ completo (.md, .json, .yaml, .csv, .mmd, .feature, .sql) y sincroniza RF-014',
+    Array.isArray(glossaryObj.terms[0].forbidden_aliases)
+    && Array.isArray(scopeObj.out_of_scope)
+    && fs.existsSync(path.join(aiReqBase, '01-business', 'context-map.mmd'))
+    && fs.existsSync(path.join(aiReqBase, '02-operational', 'stakeholders.csv'))
+    && fs.existsSync(path.join(aiReqBase, '02-operational', 'opscon', 'ESC-002-penalidad.md'))
+    && fs.existsSync(path.join(aiReqBase, '03-system-software', 'system-interfaces.yaml'))
+    && fs.existsSync(path.join(aiReqBase, '03-system-software', 'contracts', 'openapi.yaml'))
+    && fs.existsSync(path.join(aiReqBase, '04-verification', 'features', 'RF-014.feature'))
+    && rfCatalogObj.requirements.some((r) => r.id === 'RF-014')
+    && rtmCsvTxt.includes('RF-014')
+    && rf14MdTxt.startsWith('---'));
+  check('Integración iso-lifecycle-cli.mjs tokens: paquete por turno <= 9000 tokens y bloquea fichas sobredimensionadas ([DOC-TOKEN-LIMIT])',
+    tokPackOk.passed === true
+    && tokPackOk.turnContextPack.totalTokens <= 9000
+    && tokPackOk.turnContextPack.files.some((f) => f.path.endsWith('RF-014.md'))
+    && tokBlocked === true
+    && tokDirtyJson.errors.some((e) => e.includes('DOC-TOKEN-LIMIT')));
 } finally {
   fs.rmSync(tmpRoot, { recursive: true, force: true });
 }

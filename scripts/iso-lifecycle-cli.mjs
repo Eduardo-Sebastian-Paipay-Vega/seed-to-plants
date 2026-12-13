@@ -5,6 +5,8 @@
  * Subcomandos (español o inglés):
  *   mapa        | map          [--stage <E0..E7>] [--ciclo <macro|meso|micro|transversal>] [--json]
  *   iniciar     | init         [--dir <ruta>] [--incremento <INC-01>] [--con-syrs] [--force]
+ *   crear       | create       <brs|conops|opscon|strs|syrs|srs|rf|esc|todos> [--id ...] [--json]
+ *   tokens      | paquete      [--dir <ruta>] [--rf RF-001,RF-002] [--strict] [--json]
  *   validar-doc | validate-doc <brs|conops|opscon|strs|syrs|srs|todos> [--dir <ruta>] [--strict] [--json]
  *   auditar     | audit        [--dir <ruta>] [--strict] [--json]
  *   congelar    | baseline     --version <v1.0|INC-01> [--dir <ruta>] [--json]
@@ -15,6 +17,21 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import {
+  createComponentArtifacts,
+  estimateTokens,
+  auditTokenBudgets,
+  buildTaskContextPack,
+  validateAiRequirementsDoc,
+  syncGovernanceBaseline,
+} from './iso-ai-artifacts.mjs';
+
+export {
+  createComponentArtifacts,
+  estimateTokens,
+  auditTokenBudgets,
+  buildTaskContextPack,
+};
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const TOOLKIT_ROOT = path.resolve(__dirname, '..');
@@ -34,6 +51,14 @@ function parseArgs(argv) {
     ciclo: '',
     incremento: 'INC-01',
     version: '',
+    id: '',
+    title: '',
+    slug: '',
+    brs: '',
+    esc: '',
+    api: '',
+    module: '',
+    rf: '',
     conSyrs: false,
     force: false,
     strict: false,
@@ -48,6 +73,14 @@ function parseArgs(argv) {
     else if (a === '--ciclo' && raw[i + 1]) opts.ciclo = raw[++i].toUpperCase();
     else if ((a === '--incremento' || a === '--increment') && raw[i + 1]) opts.incremento = raw[++i];
     else if (a === '--version' && raw[i + 1]) opts.version = raw[++i];
+    else if (a === '--id' && raw[i + 1]) opts.id = raw[++i];
+    else if (a === '--title' && raw[i + 1]) opts.title = raw[++i];
+    else if (a === '--slug' && raw[i + 1]) opts.slug = raw[++i];
+    else if (a === '--brs' && raw[i + 1]) opts.brs = raw[++i];
+    else if (a === '--esc' && raw[i + 1]) opts.esc = raw[++i];
+    else if (a === '--api' && raw[i + 1]) opts.api = raw[++i];
+    else if (a === '--module' && raw[i + 1]) opts.module = raw[++i];
+    else if (a === '--rf' && raw[i + 1]) opts.rf = raw[++i];
     else if (a === '--con-syrs') opts.conSyrs = true;
     else if (a === '--force') opts.force = true;
     else if (a === '--strict') opts.strict = true;
@@ -321,7 +354,13 @@ function cmdIniciar(opts) {
     fs.writeFileSync(rtmMdPath, renderRtmMarkdown(rtm), 'utf8');
   }
 
-  console.log(`✅ Ciclo normativo ISO 29148/15288 inicializado en ${reqDir} (incremento activo: ${inc})`);
+  createComponentArtifacts(opts.dir, 'todos', {
+    incremento: inc,
+    conSyrs: opts.conSyrs,
+    force: opts.force,
+  });
+
+  console.log(`✅ Ciclo normativo ISO 29148/15288 + docs/requirements/ inicializado en ${opts.dir} (incremento activo: ${inc})`);
 }
 
 function evaluateAudit(targetDir, { checkBaseline = true } = {}) {
@@ -449,7 +488,7 @@ const DOC_FILE_MAP = {
   srs: '04-SRS.md',
 };
 
-function validateSingleDoc(reqDir, docKey, rtm, { explicit = false } = {}) {
+export function validateSingleDoc(reqDir, docKey, rtm, { explicit = false } = {}) {
   const fileName = DOC_FILE_MAP[docKey];
   const filePath = path.join(reqDir, fileName);
   const errors = [];
@@ -517,6 +556,10 @@ function validateSingleDoc(reqDir, docKey, rtm, { explicit = false } = {}) {
       errors.push('[DOC-SRS-TBD] 04-SRS.md contiene [TBD-CRITICO] o <<TBD>> abiertos.');
     }
   }
+
+  const aiRes = validateAiRequirementsDoc(path.resolve(reqDir, '..', '..'), docKey);
+  errors.push(...aiRes.errors);
+  warnings.push(...aiRes.warnings);
 
   return {
     doc: docKey,
@@ -653,6 +696,7 @@ function cmdCongelar(opts) {
   const curPath = path.join(baseDir, 'current-baseline.json');
   fs.writeFileSync(verPath, JSON.stringify(snapshot, null, 2) + '\n', 'utf8');
   fs.writeFileSync(curPath, JSON.stringify(snapshot, null, 2) + '\n', 'utf8');
+  syncGovernanceBaseline(opts.dir, ver);
 
   if (opts.json) console.log(JSON.stringify({ passed: true, baselineFile: verPath, snapshot }, null, 2));
   else console.log(`🧊 Línea base congelada (${ver}) en ${verPath}`);
@@ -771,21 +815,80 @@ function cmdImpacto(opts) {
   for (const act of out.requiredActions) console.log(`  ${act}`);
 }
 
+function cmdCrear(opts) {
+  const comp = (opts.positional[0] || 'todos').toLowerCase();
+  const valid = ['brs', 'conops', 'opscon', 'strs', 'syrs', 'srs', 'rf', 'esc', 'todos', 'all'];
+  if (!valid.includes(comp)) {
+    console.error(`❌ Componente desconocido "${comp}". Usa: ${valid.join('|')}`);
+    process.exit(2);
+  }
+  const res = createComponentArtifacts(opts.dir, comp, opts);
+  if (opts.json) {
+    console.log(JSON.stringify(res, null, 2));
+  } else {
+    console.log(`🧩 Artefactos multi-formato generados/actualizados (${comp}) en ${res.dir}:`);
+    for (const f of res.created) console.log(`  - ${path.relative(opts.dir, f)}`);
+  }
+}
+
+function cmdTokens(opts) {
+  const budget = auditTokenBudgets(opts.dir);
+  const rfList = opts.rf ? opts.rf.split(',').map((s) => s.trim()).filter(Boolean) : [];
+  const turnContextPack = buildTaskContextPack(opts.dir, rfList);
+  const allErrors = [...budget.errors, ...turnContextPack.errors];
+  const passed = budget.passed && turnContextPack.passed;
+  const payload = {
+    dir: opts.dir,
+    passed,
+    budget,
+    turnContextPack,
+    errors: allErrors,
+  };
+
+  if (opts.json) {
+    console.log(JSON.stringify(payload, null, 2));
+  } else {
+    console.log(`🧮 Presupuesto de Tokens IA — ${opts.dir}`);
+    for (const c of budget.checks) {
+      console.log(`  ${c.withinCeiling ? '✅' : '❌'} ${c.name}: ${c.tokens} / ${c.ceiling} tokens`);
+    }
+    console.log(`  📦 Paquete por turno (${turnContextPack.rfIds.join(', ') || 'base'}): ${turnContextPack.totalTokens} / ${turnContextPack.budget.ceiling} tokens`);
+    for (const e of allErrors) console.log(`  ❌ ${e}`);
+  }
+
+  if (opts.strict && !passed) process.exit(1);
+}
+
 function printHelp() {
-  console.log('Uso: node iso-lifecycle-cli.mjs <mapa|iniciar|validar-doc|auditar|congelar|impacto> [opciones]');
+  console.log('Uso: node iso-lifecycle-cli.mjs <mapa|iniciar|crear|tokens|validar-doc|auditar|congelar|impacto> [opciones]');
   console.log('  mapa        [--stage <E0..E7>] [--ciclo <macro|meso|micro>] [--json]  Muestra jerarquía de las 52 skills');
-  console.log('  iniciar     [--dir <ruta>] [--incremento <INC-01>] [--con-syrs]        Crea docs/requisitos/ (BRS, ConOps, StRS, OpsCon, SRS, RTM)');
+  console.log('  iniciar     [--dir <ruta>] [--incremento <INC-01>] [--con-syrs]        Crea docs/requisitos/ y docs/requirements/ (multi-formato)');
+  console.log('  crear       <brs|conops|opscon|strs|syrs|srs|rf|esc|todos> [--id ...] Crea artefactos híbridos (.md+.json/.yaml/.csv/.mmd/.feature)');
+  console.log('  tokens      [--dir <ruta>] [--rf RF-001,RF-014] [--strict] [--json]    Audita presupuesto de tokens y arma paquete por turno');
   console.log('  validar-doc <brs|conops|opscon|strs|syrs|srs|todos> [--strict] [--json] Valida estructura y calidad normativa por documento');
   console.log('  auditar     [--dir <ruta>] [--strict] [--json]                       Valida Regla 1 (derivación), Regla 3 (detalle progresivo) e ISO 29148');
   console.log('  congelar    --version <v1.0> [--dir <ruta>] [--json]                 Congela línea base con hashes SHA-256');
   console.log('  impacto     <ID> [--dir <ruta>] [--json]                             Calcula propagación ascendente (Regla 2) e impacto QA');
 }
 
-const opts = parseArgs(process.argv);
-if (opts.cmd === 'mapa' || opts.cmd === 'map') cmdMapa(opts);
-else if (opts.cmd === 'iniciar' || opts.cmd === 'init') cmdIniciar(opts);
-else if (opts.cmd === 'validar-doc' || opts.cmd === 'validate-doc') cmdValidarDoc(opts);
-else if (opts.cmd === 'auditar' || opts.cmd === 'audit') cmdAuditar(opts);
-else if (opts.cmd === 'congelar' || opts.cmd === 'baseline') cmdCongelar(opts);
-else if (opts.cmd === 'impacto' || opts.cmd === 'impact') cmdImpacto(opts);
-else printHelp();
+const isDirectEntry = (() => {
+  if (!process.argv[1]) return false;
+  try {
+    return fs.realpathSync(fileURLToPath(import.meta.url)) === fs.realpathSync(process.argv[1]);
+  } catch {
+    return false;
+  }
+})();
+
+if (isDirectEntry) {
+  const opts = parseArgs(process.argv);
+  if (opts.cmd === 'mapa' || opts.cmd === 'map') cmdMapa(opts);
+  else if (opts.cmd === 'iniciar' || opts.cmd === 'init') cmdIniciar(opts);
+  else if (opts.cmd === 'crear' || opts.cmd === 'create') cmdCrear(opts);
+  else if (opts.cmd === 'tokens' || opts.cmd === 'presupuesto' || opts.cmd === 'paquete' || opts.cmd === 'pack') cmdTokens(opts);
+  else if (opts.cmd === 'validar-doc' || opts.cmd === 'validate-doc') cmdValidarDoc(opts);
+  else if (opts.cmd === 'auditar' || opts.cmd === 'audit') cmdAuditar(opts);
+  else if (opts.cmd === 'congelar' || opts.cmd === 'baseline') cmdCongelar(opts);
+  else if (opts.cmd === 'impacto' || opts.cmd === 'impact') cmdImpacto(opts);
+  else printHelp();
+}

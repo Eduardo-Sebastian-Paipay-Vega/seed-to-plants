@@ -31,7 +31,16 @@ El `SRS` alimenta directamente la capa de contratos del toolkit:
    autopilot ciclo auditar --strict
    ```
 
-## 4. Guardrails Inquebrantables
+## 4. Artefactos Ejecutables para IA, Script de Creación y Presupuesto de Tokens
+Además de `docs/requisitos/04-SRS.md`, esta skill descompone el SRS en `docs/requirements/` para evitar saturar el contexto del agente:
+- **Índice Maestro:** `03-system-software/index.md` + `rf-catalog.json` (`~1,000–2,000` tokens, techo `2,200`).
+- **Fichas Atómicas:** `03-system-software/rf/RF-XXX.md` con YAML frontmatter + descripción RFC 2119/EARS + `RN` + errores HTTP (**`~450–900` tokens/ficha**, techo estricto `1,100`).
+- **Calidad ISO 25010:2023:** `03-system-software/rnf-iso25010.json` + `security-policies.md` (`~1,500–2,500` tokens, techo `2,800`).
+- **Contratos y Datos:** `03-system-software/contracts/openapi.yaml`, `contracts/schema.sql`, `contracts/domain-events.json` (`~1,000–3,500` tokens/archivo).
+- **Trazabilidad y Pruebas BDD:** `04-verification/rtm.csv` (RFC 4180) + `04-verification/features/RF-XXX.feature` (`~300–750` tokens/feature, techo `900`).
+- **Creación ejecutable:** Usa `scripts/create-srs.mjs` o `autopilot ciclo crear rf --id RF-014 --title "..." --brs OBJ-03 --esc ESC-002 --api "POST /api/v1/..."`, y arma el paquete por turno (`4,000–9,000` tokens) con `autopilot ciclo tokens --rf RF-014 --strict`.
+
+## 5. Guardrails Inquebrantables
 - **Cero `RF` huérfanos:** Todo `RF` debe derivar de `STRS-XX` / `OPS-XX` (o `SYS-XXX`).
 - **Singularidad y no ambigüedad:** Prohibido `"y además debe"` y adjetivos vagos sin métrica (`rápido`, `intuitivo`, `etc.`).
 - Consulta la plantilla de 8 secciones, tabla EARS y catálogo ISO 25010 en `references/srs-ears-gherkin-template.md`.

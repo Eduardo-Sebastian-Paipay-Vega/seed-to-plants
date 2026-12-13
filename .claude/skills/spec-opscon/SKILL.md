@@ -28,6 +28,12 @@ A diferencia del `ConOps` (organizacional), el `OpsCon` describe el **Sistema de
    autopilot ciclo validar-doc opscon --strict
    ```
 
-## 4. Guardrails Inquebrantables
+## 4. Artefactos Ejecutables para IA, Script de Creación y Presupuesto de Tokens
+Además de `docs/requisitos/02-OpsCon.md`, esta skill genera escenarios atómicos por flujo en `docs/requirements/02-operational/opscon/`:
+- **`ESC-XXX-<slug>.md`** (un archivo por flujo con YAML frontmatter, precondición, disparador, pasos y excepciones).
+- **Presupuesto de Tokens:** **`~700–1,400` tokens por escenario** (techo estricto `1,600` tokens/archivo).
+- **Creación ejecutable:** Usa `scripts/create-opscon.mjs` (o `autopilot ciclo crear esc --id ESC-002 --title "..." --slug liquidacion`).
+
+## 5. Guardrails Inquebrantables
 - Todo escenario `OPS-XX` debe vincularse a una necesidad `STRS-XX` existente (en `05-RTM.json` / `02-StRS.md`).
 - Consulta la plantilla completa de 9 secciones, máquina de estados de modos y checklist de 8 puntos en `references/opscon-annex-a-template.md`.

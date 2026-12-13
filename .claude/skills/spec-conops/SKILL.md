@@ -28,7 +28,13 @@ Todo diagrama y descripción en `01-ConOps.md` debe explicitar:
    autopilot ciclo validar-doc conops --strict
    ```
 
-## 4. Guardrails Inquebrantables
+## 4. Artefactos Ejecutables para IA, Script de Creación y Presupuesto de Tokens
+Además de `docs/requisitos/01-ConOps.md`, esta skill genera en `docs/requirements/01-business/`:
+- **`conops.md`** (YAML frontmatter + operación macro) + **`context-map.mmd`** (diagrama Mermaid puro C4 Nivel 1 de bajo costo en tokens).
+- **Presupuesto de Tokens:** `~2,000–3,500` tokens conjuntos (techo estricto `3,500`).
+- **Creación ejecutable:** Usa `scripts/create-conops.mjs` o `autopilot ciclo crear conops`.
+
+## 5. Guardrails Inquebrantables
 - **Cero jerga técnica de implementación:** Prohibido mencionar SQL, REST endpoints, JSON o frameworks internos.
 - **Trazabilidad Macro:** Cada `CON-ESC-XX` debe vincularse a `OBJ-XX` o `BR-XX` del `BRS`.
 - Consulta la plantilla completa IEEE 1362 y el diagrama C4 Nivel 1 en `references/conops-ieee1362-template.md`.

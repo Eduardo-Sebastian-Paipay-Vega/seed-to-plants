@@ -138,6 +138,7 @@ function inspectProject(targetDir) {
     isoBrsConOps: check('docs/requisitos/01-BRS.md') && check('docs/requisitos/01-ConOps.md'),
     isoRtm: check('docs/requisitos/05-RTM.json'),
     isoBaseline: check('docs/requisitos/baselines/current-baseline.json'),
+    aiReadyRequirements: check('docs/requirements/00-governance/glossary.json') && check('docs/requirements/03-system-software/rf-catalog.json'),
     loopState: check('docs/pt/loop-state.json'),
     gitRepo: check('.git'),
   };

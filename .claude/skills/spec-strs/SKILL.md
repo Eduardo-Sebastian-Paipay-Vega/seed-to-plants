@@ -28,7 +28,13 @@ Actúa como puente en **lenguaje de dominio** (libre de soluciones técnicas pre
    autopilot ciclo validar-doc strs --strict
    ```
 
-## 4. Guardrails Inquebrantables
+## 4. Artefactos Ejecutables para IA, Script de Creación y Presupuesto de Tokens
+Además de `docs/requisitos/02-StRS.md`, esta skill genera en `docs/requirements/02-operational/`:
+- **`stakeholders.csv`** (RFC 4180: `stakeholder_id,role_name,rbac_role,category,visibility,primary_need,moe_acceptance`) + **`strs-rules.md`** (reglas regulatorias y de dominio por perfil).
+- **Presupuesto de Tokens:** `~1,200–2,500` tokens conjuntos (techo estricto `2,800`).
+- **Creación ejecutable:** Usa `scripts/create-strs.mjs` o `autopilot ciclo crear strs`.
+
+## 5. Guardrails Inquebrantables
 - **Prohibida la arquitectura técnica prematura:** Nunca imponer tablas SQL, endpoints ni frameworks en `02-StRS.md`.
 - **Cero `STRS-XX` sin `MoE`:** Toda necesidad debe declarar cómo medir su éxito en lenguaje operativo.
 - Consulta la plantilla de 7 bloques, lista de stakeholders invisibles y matriz de trazabilidad en `references/strs-iso29148-template.md`.

@@ -7,8 +7,8 @@
 
 ## 00. 🏛️ Esquema Maestro de Derivación Progresiva y Ciclos (`ISO/IEC/IEEE 29148:2018` · `15288:2023` · `25010:2023`)
 
-> **Fuente de verdad verificada por máquina:** [`skills-hierarchy.json`](../skills-hierarchy.json) · **CLI ejecutable:** `autopilot ciclo <mapa|iniciar|auditar|congelar|impacto>`.  
-> La documentación y el desarrollo evolucionan mediante **derivación progresiva descendente** combinada con **bucles iterativos de validación y propagación ascendente vía RTM**.
+> **Fuente de verdad verificada por máquina:** [`skills-hierarchy.json`](../skills-hierarchy.json) · **CLI ejecutable:** `autopilot ciclo <mapa|iniciar|crear|tokens|validar-doc|auditar|congelar|impacto>`.  
+> La documentación y el desarrollo evolucionan mediante **derivación progresiva descendente** combinada con **bucles iterativos de validación y propagación ascendente vía RTM**, generando además la arquitectura híbrida **`docs/requirements/`** (`.md` + `.json`/`.yaml`/`.csv`/`.mmd`/`.feature`) con presupuesto estricto de **`4,000–9,000` tokens por turno**.
 
 ```mermaid
 flowchart TD

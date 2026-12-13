@@ -139,7 +139,7 @@ autopilot actualizar            # (sync)        Instala/actualiza el proyecto ac
 autopilot iniciar               # (init)        Detecta stack/UI/BD y crea toolkit.config.json en el proyecto actual
 autopilot escanear --strict     # (scan)        Escaneo anti-mock en el proyecto actual
 autopilot cambio metricas       # (chg metrics) Métricas SIGCS del registro de cambios del proyecto actual
-autopilot ciclo mapa            # (iso)         Muestra jerarquía ISO 29148/15288 de las 52 skills (validar-doc|auditar|congelar|impacto)
+autopilot ciclo mapa            # (iso)         Muestra jerarquía ISO 29148/15288 de las 52 skills (iniciar|crear|tokens|validar-doc|auditar|congelar|impacto)
 autopilot externas --check      # (external)    Verifica si hay nueva versión de Cloudflare Skills
 autopilot nueva-skill mi-skill "Descripción clara de qué resuelve."
 autopilot verificar             # (verify)      Corre todas las pruebas automatizadas del toolkit
