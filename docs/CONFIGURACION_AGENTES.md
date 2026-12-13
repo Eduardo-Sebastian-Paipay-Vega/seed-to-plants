@@ -1,6 +1,6 @@
 # ⚙️ Guía de Configuración para Agentes de IA
 
-Esta guía detalla cómo integrar y activar las **52 skills** de este toolkit en los principales entornos y agentes de inteligencia artificial del mercado: **Claude Code**, **Cursor IDE**, **Google Antigravity / Gemini CLI**, **Windsurf / Cascade**, y **VS Code con Cline / Roo Code / Copilot**.
+Esta guía detalla cómo integrar y activar las **53 skills** de este toolkit en los principales entornos y agentes de inteligencia artificial del mercado: **Claude Code**, **Cursor IDE**, **Google Antigravity / Gemini CLI**, **Windsurf / Cascade**, y **VS Code con Cline / Roo Code / Copilot**.
 
 ---
 
@@ -69,7 +69,7 @@ Siempre que el usuario solicite una tarea coincidente con las siguientes directi
 
 - Inicializar proyecto o setup: `.claude/skills/iniciar-toolkit/SKILL.md`
 - Plan Maestro de Arquitectura y Dominio: `.claude/skills/crear-plan-maestro/SKILL.md`
-- Ciclo Normativo ISO 29148/15288 (BRS, ConOps, OpsCon, StRS, SyRS, SRS): `.claude/skills/spec-brs/SKILL.md`, `.claude/skills/spec-conops/SKILL.md`, `.claude/skills/spec-opscon/SKILL.md`, `.claude/skills/spec-strs/SKILL.md`, `.claude/skills/spec-syrs/SKILL.md`, `.claude/skills/spec-srs/SKILL.md`
+- Ciclo Normativo ISO 29148/15288 (BRS, ConOps, OpsCon, StRS, SyRS, SRS y Entregables Word Fase 1.1): `.claude/skills/spec-brs/SKILL.md`, `.claude/skills/spec-conops/SKILL.md`, `.claude/skills/spec-opscon/SKILL.md`, `.claude/skills/spec-strs/SKILL.md`, `.claude/skills/spec-syrs/SKILL.md`, `.claude/skills/spec-srs/SKILL.md`, `.claude/skills/spec-deliverables-docx/SKILL.md`
 - Playbook de reconocimiento de repos ajenos y Vibe Coding seguro (`PROJECT_PLAYBOOK.md` + `AGENTS.md`): `.claude/skills/repo-playbook/SKILL.md`
 - Arquitecto y catálogo de rutas FE/API/WS y errores: `.claude/skills/routes-architect/SKILL.md`
 - Estándar técnico integral de SEO y AI Search (GEO): `.claude/skills/busqueda/SKILL.md`

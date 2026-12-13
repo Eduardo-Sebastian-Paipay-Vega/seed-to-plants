@@ -1,6 +1,6 @@
 # 🗺️ Arquitectura, Flujo Natural y Auditoría Completa de Skills
 
-> **Inventario auditado:** **52 skills propias** (`.claude/skills/`) + **24 skills externas oficiales de Cloudflare** (`external/cloudflare-skills/`, read-only) = **76 skills instalables** + **2 librerías SDD de plantillas read-only** (`external/spec-kit` y `external/openspec`, consumidas por `/pt`).  
+> **Inventario auditado:** **53 skills propias** (`.claude/skills/`) + **24 skills externas oficiales de Cloudflare** (`external/cloudflare-skills/`, read-only) = **77 skills instalables** + **2 librerías SDD de plantillas read-only** (`external/spec-kit` y `external/openspec`, consumidas por `/pt`).  
 > **Objetivo:** Ordenar el ecosistema por **necesidad real**, transparentar qué skills alimentan a qué otras skills (grafo de artefactos), y separar con honestidad qué es **Core**, qué es **Especialista**, qué es **Micro-patrón UI** y qué son **Atajos/Wrappers candidatos a consolidar**.
 
 ---
@@ -42,7 +42,7 @@ flowchart TD
 2. **Actualización ascendente ante cambios (`ISO-005` + `autopilot ciclo impacto`):** Si un ajuste técnico altera reglas o flujos, se actualiza primero `OpsCon`/`StRS`, luego `SRS` y finalmente la `RTM` (`changeHistory` + nueva línea base).
 3. **Detalle progresivo *"justo a tiempo"* (`ISO-003`):** `BRS + ConOps` cubren el 100% macro; `OpsCon + SRS + RTM` se detallan con precisión granular (`Gherkin`, `module`, `qaVerification`) solo para el incremento `ACTIVO` (el resto queda `DIFERIDO`).
 
-### Jerarquía de las 52 Skills por Etapa Normativa (`E0..E7`)
+### Jerarquía de las 53 Skills por Etapa Normativa (`E0..E7`)
 
 <details>
 <summary><b>⚡ E0 · Orquestación y Contexto Transversal (2 skills)</b></summary>

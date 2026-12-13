@@ -85,7 +85,7 @@
       "id": "E6",
       "name": "Línea Base (Requirements Baseline) y Construcción Controlada",
       "cycle": "MESO/MICRO",
-      "deliverables": ["docs/requirements/00-governance/baseline.json", "docs/requirements/00-governance/CHANGELOG-REQ.md", "BACKEND_ARCHITECTURE.md", "Código Real"]
+      "deliverables": ["docs/requirements/00-governance/baseline.json", "docs/requirements/00-governance/CHANGELOG-REQ.md", "docs/deliverables/phase-1.1/*.docx", "BACKEND_ARCHITECTURE.md", "Código Real"]
     },
     {
       "id": "E7",
@@ -128,6 +128,7 @@
     { "name": "engineering-qa", "stage": "E5", "tier": "core", "cycle": "MESO" },
     { "name": "mock-free-audit", "stage": "E5", "tier": "core", "cycle": "MICRO" },
 
+    { "name": "spec-deliverables-docx", "stage": "E6", "tier": "core", "cycle": "MESO" },
     { "name": "backend-architect", "stage": "E6", "tier": "core", "cycle": "MICRO" },
     { "name": "screen-builder-sdd", "stage": "E6", "tier": "core", "cycle": "MICRO" },
     { "name": "system-state-screens", "stage": "E6", "tier": "core", "cycle": "MICRO" },

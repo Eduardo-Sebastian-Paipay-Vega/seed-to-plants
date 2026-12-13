@@ -12,6 +12,8 @@
  *   auditar        | audit        [--dir <ruta>] [--strict] [--json]
  *   congelar       | baseline     --version <v1.0|INC-01> [--dir <ruta>] [--json]
  *   impacto        | impact       <ID> [--dir <ruta>] [--json]
+ *   exportar-docx  | export-docx  [--doc todos|brs|conops|strs|opscon|syrs|srs|rtm] [--org "..."] [--author "..."]
+ *   auditar-docx   | audit-docx   [--dir <ruta>] [--strict] [--json]
  */
 
 import fs from 'node:fs';
@@ -33,6 +35,8 @@ import {
   parseCsv,
   parseYamlFrontmatter,
 } from './iso-referential-validator.mjs';
+import { exportPhase11Deliverables } from './iso-docx-exporter.mjs';
+import { auditDeliverablesDir } from './iso-docx-qa.mjs';
 
 export {
   createComponentArtifacts,
@@ -41,6 +45,8 @@ export {
   buildTaskContextPack,
   syncDerivedRtmJson,
   transitionRfStatus,
+  exportPhase11Deliverables,
+  auditDeliverablesDir,
 };
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -73,6 +79,9 @@ function parseArgs(argv) {
     rationale: '',
     to: '',
     rf: '',
+    doc: 'todos',
+    org: '',
+    author: '',
     conSyrs: false,
     force: false,
     strict: false,
@@ -99,6 +108,9 @@ function parseArgs(argv) {
     else if (a === '--rationale' && raw[i + 1]) opts.rationale = raw[++i];
     else if (a === '--to' && raw[i + 1]) opts.to = raw[++i];
     else if (a === '--rf' && raw[i + 1]) opts.rf = raw[++i];
+    else if (a === '--doc' && raw[i + 1]) opts.doc = raw[++i];
+    else if (a === '--org' && raw[i + 1]) opts.org = raw[++i];
+    else if (a === '--author' && raw[i + 1]) opts.author = raw[++i];
     else if (a === '--con-syrs') opts.conSyrs = true;
     else if (a === '--force') opts.force = true;
     else if (a === '--strict') opts.strict = true;
@@ -1090,9 +1102,52 @@ function cmdTransicionarRf(opts) {
   if (!res.passed) process.exit(1);
 }
 
+function cmdExportarDocx(opts) {
+  const res = exportPhase11Deliverables(opts.dir, {
+    doc: opts.doc || 'todos',
+    org: opts.org || 'Organización Cliente',
+    author: opts.author || 'Arquitectura de Requisitos',
+    auditPhase1Fn: evaluateAudit,
+  });
+
+  if (opts.json) {
+    console.log(JSON.stringify(res, null, 2));
+  } else if (res.gateBlocked) {
+    console.error('❌ Compuerta Fase 1 bloqueada: corrige estos errores antes de exportar a Word (.docx):');
+    for (const e of res.errors) console.error(`  - ${e}`);
+  } else if (!res.passed) {
+    console.error('❌ Error al exportar o auditar entregables Word (.docx):');
+    for (const e of res.errors) console.error(`  - ${e}`);
+  } else {
+    console.log(`📄 Fase 1.1 completada — ${res.generated.length} entregable(s) Word en ${res.outDir}`);
+    for (const g of res.generated) console.log(`  ✅ ${g.file} (${g.bytes} bytes)`);
+    console.log(`  📋 Manifiesto: ${path.relative(opts.dir, res.manifestPath)}`);
+  }
+
+  if (!res.passed) process.exit(1);
+}
+
+function cmdAuditarDocx(opts) {
+  const outDir = path.join(opts.dir, 'docs', 'deliverables', 'phase-1.1');
+  const res = auditDeliverablesDir(outDir);
+  if (opts.json) {
+    console.log(JSON.stringify(res, null, 2));
+  } else {
+    console.log(`🔎 Auditoría QA OOXML (Fase 1.1) — ${outDir}`);
+    for (const f of res.files) {
+      console.log(`  ${f.passed ? '✅' : '❌'} ${f.file} (párrafos=${f.paragraphsCount || 0}, imágenes=${f.embeddedImagesCount || 0})`);
+      for (const e of f.errors) console.log(`      ❌ ${e}`);
+    }
+    if (res.files.length === 0) {
+      for (const e of res.errors) console.log(`  ❌ ${e}`);
+    }
+  }
+  if (opts.strict && !res.passed) process.exit(1);
+}
+
 function printHelp() {
-  console.log('Uso: node iso-lifecycle-cli.mjs <mapa|iniciar|crear|transicionar-rf|tokens|validar-doc|auditar|congelar|impacto> [opciones]');
-  console.log('  mapa            [--stage <E0..E7>] [--ciclo <macro|meso|micro>] [--json]  Muestra jerarquía de las 52 skills');
+  console.log('Uso: node iso-lifecycle-cli.mjs <mapa|iniciar|crear|transicionar-rf|tokens|validar-doc|auditar|congelar|impacto|exportar-docx|auditar-docx> [opciones]');
+  console.log('  mapa            [--stage <E0..E7>] [--ciclo <macro|meso|micro>] [--json]  Muestra jerarquía de las 53 skills');
   console.log('  iniciar         [--dir <ruta>] [--incremento <INC-01>] [--con-syrs]        Crea docs/requisitos/ y docs/requirements/ (SSOT)');
   console.log('  crear           <brs|conops|opscon|strs|syrs|srs|rf|esc|todos> [--id ...] Crea artefactos híbridos (.md+.json/.yaml/.csv/.mmd/.feature)');
   console.log('  transicionar-rf <RF-XXX> --to <estado> [--api ...] [--module ...]         Avanza máquina de estados de 7 fases con compuertas');
@@ -1101,6 +1156,8 @@ function printHelp() {
   console.log('  auditar         [--dir <ruta>] [--strict] [--json]                       Valida integridad SSOT, anti-drift e ISO 29148');
   console.log('  congelar        --version <v1.0> [--dir <ruta>] [--json]                 Congela línea base con hashes SHA-256');
   console.log('  impacto         <ID> [--dir <ruta>] [--json]                             Calcula propagación ascendente e impacto QA');
+  console.log('  exportar-docx   [--doc todos|brs|...] [--org "..."] [--author "..."]       Compila Fase 1.1 (.docx) tras pasar compuerta Fase 1');
+  console.log('  auditar-docx    [--dir <ruta>] [--strict] [--json]                       Audita paquetes OOXML y 0 residuos Markdown crudos');
 }
 
 const isDirectEntry = (() => {
@@ -1123,5 +1180,7 @@ if (isDirectEntry) {
   else if (opts.cmd === 'auditar' || opts.cmd === 'audit') cmdAuditar(opts);
   else if (opts.cmd === 'congelar' || opts.cmd === 'baseline') cmdCongelar(opts);
   else if (opts.cmd === 'impacto' || opts.cmd === 'impact') cmdImpacto(opts);
+  else if (opts.cmd === 'exportar-docx' || opts.cmd === 'export-docx') cmdExportarDocx(opts);
+  else if (opts.cmd === 'auditar-docx' || opts.cmd === 'audit-docx') cmdAuditarDocx(opts);
   else printHelp();
 }

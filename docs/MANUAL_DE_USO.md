@@ -1,6 +1,6 @@
 # 📖 Manual de Uso del Usuario — Developer Autopilot Skills
 
-Este manual está diseñado para que cualquier desarrollador aproveche al máximo las **52 skills** del kit en su día a día, organizado por **pestañas desplegables por funcionalidad** (incluyendo el ciclo normativo ISO 29148/15288 con `/spec-brs`, `/spec-conops`, `/spec-opscon`, `/spec-strs`, `/spec-syrs` y `/spec-srs` con creación multi-formato `docs/requirements/` y auditoría de tokens via `autopilot ciclo crear` y `autopilot ciclo tokens`).
+Este manual está diseñado para que cualquier desarrollador aproveche al máximo las **53 skills** del kit en su día a día, organizado por **pestañas desplegables por funcionalidad** (incluyendo el ciclo normativo ISO 29148/15288 con `/spec-brs`, `/spec-conops`, `/spec-opscon`, `/spec-strs`, `/spec-syrs`, `/spec-srs` y el compilador editorial `.docx` de Fase 1.1 `/spec-deliverables-docx`).
 
 ---
 

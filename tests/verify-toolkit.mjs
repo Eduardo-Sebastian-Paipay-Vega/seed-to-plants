@@ -16,7 +16,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '..');
@@ -1338,6 +1338,63 @@ try {
     && auditFkJson.errors.some((e) => e.includes('REF-FK-OPSCON'))
     && auditFkJson.errors.some((e) => e.includes('REF-ISO25010-ENUM'))
     && gateBlockedTokens === true);
+
+  // 7.28 Prueba real Fase 1.1: Compilador Editorial .docx (gate bloqueante + 7 entregables + QA OOXML)
+  const docxBadDir = path.join(tmpRoot, 'iso-docx-bad');
+  fs.mkdirSync(docxBadDir, { recursive: true });
+  execFileSync(process.execPath, [isoScript, 'crear', 'todos', '--dir', docxBadDir], { stdio: 'pipe' });
+  const badRf1Path = path.join(docxBadDir, 'docs', 'requirements', '03-system-software', 'rf', 'RF-001.md');
+  fs.writeFileSync(badRf1Path, fs.readFileSync(badRf1Path, 'utf8').replace('source_brs: OBJ-01', 'source_brs: OBJ-999'), 'utf8');
+  let docxBlockedGate = false;
+  try {
+    execFileSync(process.execPath, [isoScript, 'exportar-docx', '--dir', docxBadDir], { stdio: 'pipe' });
+  } catch { docxBlockedGate = true; }
+
+  const docxOkDir = path.join(tmpRoot, 'iso-docx-ok');
+  fs.mkdirSync(path.join(docxOkDir, 'src', 'modules', 'requests'), { recursive: true });
+  fs.mkdirSync(path.join(docxOkDir, 'tests'), { recursive: true });
+  fs.writeFileSync(path.join(docxOkDir, 'src', 'modules', 'requests', 'handler.ts'), 'export const ok = true;\n', 'utf8');
+  fs.writeFileSync(path.join(docxOkDir, 'tests', 'rf001.spec.ts'), "it('ok', () => { expect(1).toBe(1); });\n", 'utf8');
+  execFileSync(process.execPath, [isoScript, 'crear', 'todos', '--con-syrs', '--dir', docxOkDir], { stdio: 'pipe' });
+  execFileSync(process.execPath, [isoScript, 'transicionar-rf', 'RF-001', '--to', 'specified', '--dir', docxOkDir], { stdio: 'pipe' });
+  execFileSync(process.execPath, [isoScript, 'transicionar-rf', 'RF-001', '--to', 'contracted', '--api', 'POST /api/v1/requests', '--dir', docxOkDir], { stdio: 'pipe' });
+  execFileSync(process.execPath, [isoScript, 'transicionar-rf', 'RF-001', '--to', 'approved', '--dir', docxOkDir], { stdio: 'pipe' });
+  execFileSync(process.execPath, [isoScript, 'transicionar-rf', 'RF-001', '--to', 'implemented', '--module', 'src/modules/requests/handler.ts', '--dir', docxOkDir], { stdio: 'pipe' });
+  execFileSync(process.execPath, [isoScript, 'transicionar-rf', 'RF-001', '--to', 'verified', '--test-file', 'tests/rf001.spec.ts', '--dir', docxOkDir], { stdio: 'pipe' });
+
+  const exportScript = path.join(SKILLS_DIR, 'spec-deliverables-docx', 'scripts', 'export-docx.mjs');
+  const exportRes = JSON.parse(execFileSync(process.execPath, [exportScript, '--dir', docxOkDir, '--org', 'ACME Corp', '--author', 'Arquitectura', '--json'], { encoding: 'utf8' }));
+  const auditDocxRes = JSON.parse(execFileSync(process.execPath, [isoScript, 'auditar-docx', '--dir', docxOkDir, '--strict', '--json'], { encoding: 'utf8' }));
+
+  const outPhase11 = path.join(docxOkDir, 'docs', 'deliverables', 'phase-1.1');
+  const { readZipArchive, auditDocxFile } = await import(pathToFileURL(path.join(REPO_ROOT, 'scripts', 'iso-docx-qa.mjs')).href);
+  const { buildZipBuffer } = await import(pathToFileURL(path.join(REPO_ROOT, 'scripts', 'iso-ooxml-builder.mjs')).href);
+
+  const conopsZip = readZipArchive(fs.readFileSync(path.join(outPhase11, '02-ConOps-Concepto-Operaciones.docx')));
+  const srsXml = readZipArchive(fs.readFileSync(path.join(outPhase11, '06-SRS-Especificacion-Requisitos-Software.docx'))).get('word/document.xml').toString('utf8');
+  const rtmXml = readZipArchive(fs.readFileSync(path.join(outPhase11, '07-RTM-Matriz-Trazabilidad-y-Aceptacion.docx'))).get('word/document.xml').toString('utf8');
+
+  // Prueba negativa QA OOXML: inyectar **negrita cruda** en un .docx y verificar [DOCX-QA-002]
+  const dirtyZipMap = Object.fromEntries(conopsZip.entries());
+  dirtyZipMap['word/document.xml'] = Buffer.from(dirtyZipMap['word/document.xml'].toString('utf8').replace('CONTROL DOCUMENTAL', 'CONTROL DOCUMENTAL **negrita cruda**'), 'utf8');
+  const dirtyDocxPath = path.join(tmpRoot, 'dirty-qa.docx');
+  fs.writeFileSync(dirtyDocxPath, buildZipBuffer(dirtyZipMap));
+  const dirtyQaRes = auditDocxFile(dirtyDocxPath);
+
+  check('Fase 1.1 exportar-docx: bloquea si Fase 1 tiene errores y compila los 7 .docx limpios + manifest.json cuando pasa',
+    docxBlockedGate === true
+    && !fs.existsSync(path.join(docxBadDir, 'docs', 'deliverables', 'phase-1.1', '01-BRS-Especificacion-Requisitos-Negocio.docx'))
+    && exportRes.passed === true
+    && exportRes.generated.length === 7
+    && fs.existsSync(path.join(outPhase11, 'manifest.json')));
+  check('Fase 1.1 QA OOXML: ConOps incrusta PNG válido, SRS incluye Rationale + ISO 25010, RTM traduce Gherkin y QA detecta residuos crudos',
+    auditDocxRes.passed === true
+    && conopsZip.has('word/media/figure1.png')
+    && /Justificaci[oó]n \(Rationale\)/i.test(srsXml)
+    && /2\. Eficiencia de Desempe/i.test(srsXml)
+    && /Dado \(Precondici/i.test(rtmXml)
+    && dirtyQaRes.passed === false
+    && dirtyQaRes.errors.some((e) => e.includes('DOCX-QA-002')));
 } finally {
   fs.rmSync(tmpRoot, { recursive: true, force: true });
 }

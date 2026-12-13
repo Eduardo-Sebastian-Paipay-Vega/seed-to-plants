@@ -4,7 +4,7 @@
 
 <h1 align="center">🚀 Developer Autopilot Skills — Enterprise & Fullstack AI Toolkit</h1>
 
-> **Kit integral de 52 skills de ingeniería de software, diseño visual, motion engineering, gobierno de cambios y DevOps para agentes de IA (Claude Code, Cursor, Antigravity, Gemini CLI, Windsurf).**  
+> **Kit integral de 53 skills de ingeniería de software, diseño visual, motion engineering, gobierno de cambios y DevOps para agentes de IA (Claude Code, Cursor, Antigravity, Gemini CLI, Windsurf).**  
 > Diseñado para que cualquier desarrollador pueda llegar a cualquier proyecto, empresa o cliente y disponer de un copiloto con estándares de clase mundial sin fricción ni configuraciones manuales.
 
 ---
@@ -18,7 +18,7 @@
 
 ## 🗺️ Ciclo de Vida Completo del Software (Flujo Natural con `/pt`, Spec Kit y OpenSpec)
 
-> De las **52 skills propias** (+ **24 externas oficiales de Cloudflare** y **2 librerías SDD read-only**: `spec-kit` + `openspec`), el núcleo operativo son **30 skills Core** organizadas en **6 dominios**.  
+> De las **53 skills propias** (+ **24 externas oficiales de Cloudflare** y **2 librerías SDD read-only**: `spec-kit` + `openspec`), el núcleo operativo son **31 skills Core** organizadas en **6 dominios**.  
 > **`/pt`** actúa como puerta de entrada táctica para todo el ciclo de vida del software: decide si usar **`spec-kit`** (proyecto nuevo) u **`OpenSpec`** (repo existente), arma prompts de 12 parámetros sin alucinaciones y coordina tus skills Core hasta producción.  
 > Ver **esquema normativo ISO/IEC/IEEE 29148 + 15288 + 25010 (Etapas `E0–E7` y Ciclos Macro/Meso/Micro)** en **[`docs/ARQUITECTURA_Y_FLUJO_SKILLS.md`](docs/ARQUITECTURA_Y_FLUJO_SKILLS.md#00--esquema-maestro-de-derivación-progresiva-y-ciclos-isoiecieee-291482018--152882023--250102023)**, **gráficas separadas por capa** ([Entrada/SDD](docs/ARQUITECTURA_Y_FLUJO_SKILLS.md#11--capa-de-entrada-táctica-onboarding-y-sdd) · [Backend & BD](docs/ARQUITECTURA_Y_FLUJO_SKILLS.md#12--capa-de-backend-apis-y-base-de-datos) · [Frontend SDD](docs/ARQUITECTURA_Y_FLUJO_SKILLS.md#13--capa-de-frontend-sdd-identidad-visual-y-uiux) · [Landing & SEO](docs/ARQUITECTURA_Y_FLUJO_SKILLS.md#14--capa-de-sitio-público-landing-seo-y-rendimiento) · [Docs & Gobernanza](docs/ARQUITECTURA_Y_FLUJO_SKILLS.md#15--capa-de-documentación-viva-y-gobierno-de-cambios-docs) · [Cloud & DevOps](docs/ARQUITECTURA_Y_FLUJO_SKILLS.md#16--capa-de-infraestructura-cloud-devops-y-git)) y jerarquía máquina en **[`skills-hierarchy.json`](skills-hierarchy.json)**.
 
@@ -139,7 +139,7 @@ autopilot actualizar            # (sync)        Instala/actualiza el proyecto ac
 autopilot iniciar               # (init)        Detecta stack/UI/BD y crea toolkit.config.json en el proyecto actual
 autopilot escanear --strict     # (scan)        Escaneo anti-mock en el proyecto actual
 autopilot cambio metricas       # (chg metrics) Métricas SIGCS del registro de cambios del proyecto actual
-autopilot ciclo mapa            # (iso)         Muestra jerarquía ISO 29148/15288 de las 52 skills (iniciar|crear|tokens|validar-doc|auditar|congelar|impacto)
+autopilot ciclo mapa            # (iso)         Muestra jerarquía ISO 29148/15288 de las 53 skills (iniciar|crear|tokens|validar-doc|auditar|congelar|impacto|exportar-docx)
 autopilot externas --check      # (external)    Verifica si hay nueva versión de Cloudflare Skills
 autopilot nueva-skill mi-skill "Descripción clara de qué resuelve."
 autopilot verificar             # (verify)      Corre todas las pruebas automatizadas del toolkit
@@ -164,7 +164,7 @@ node .developer-autopilot/scripts/install.mjs --target claude-project
 ```bash
 node tests/verify-toolkit.mjs
 ```
-Valida frontmatter de las 52 skills propias, referencias internas, sintaxis JS/Python, archivos JSON, validadores MDES, CLIs integrados y `--dry-run` del instalador.
+Valida frontmatter de las 53 skills propias, referencias internas, sintaxis JS/Python, archivos JSON, validadores MDES, CLIs integrados y `--dry-run` del instalador.
 
 ---
 
@@ -202,7 +202,7 @@ Confirma que has asimilado estas reglas antes de comenzar a editar código.
 
 ---
 
-## 🧭 Catálogo Maestro de Skills (52 Propias + 24 Externas = 76 Totales)
+## 🧭 Catálogo Maestro de Skills (53 Propias + 24 Externas = 77 Totales)
 
 Organizado por **6 dominios funcionales** separando **🟢 Core** (motor diario), **🔵 Especialistas**, **🟡 Micro-patrones UI** y **🟠 Atajos**:
 
@@ -274,7 +274,7 @@ Organizado por **6 dominios funcionales** separando **🟢 Core** (motor diario)
 </details>
 
 <details>
-<summary><b>5. 📝 Documentación Viva, Requisitos ISO 29148 y Gobierno de Cambios (11 skills · 9 Core + 2 Especialistas)</b></summary>
+<summary><b>5. 📝 Documentación Viva, Requisitos ISO 29148 y Gobierno de Cambios (12 skills · 10 Core + 2 Especialistas)</b></summary>
 
 | Comando | Nivel | Descripción |
 | :--- | :---: | :--- |
@@ -284,6 +284,7 @@ Organizado por **6 dominios funcionales** separando **🟢 Core** (motor diario)
 | **`/spec-strs`** | 🟢 Core | **Requisitos de los Interesados (`02-StRS.md` · Meso):** ISO 29148 Cláusula 9.3, stakeholders visibles/invisibles (`STK-XX`) y `STRS-XX` con `MoE` cuantificables. |
 | **`/spec-syrs`** | 🟢 Core | **Requisitos del Sistema Integrado (`03-SyRS.md` · Macro):** sistemas sociotécnicos (SW+HW+Comms+Factor Humano), ICDs y Matriz RTVM (`I\|A\|D\|T`); consolidable en SW puro. |
 | **`/spec-srs`** | 🟢 Core | **Requisitos de Software (`04-SRS.md` · Meso/Micro):** ISO 29148 + **ISO/IEC 25010:2023**, `RF-XX` con RFC 2119 + **EARS** + **Gherkin**, `RNF-XX` cuantificados y 0 `TBD` críticos. |
+| **`/spec-deliverables-docx`** | 🟢 Core | **Compilador Editorial Fase 1.1 (`.docx` · ISO 15289):** ensambla los artefactos validados de `docs/requirements/` en 7 entregables Word consolidados (`01-BRS`..`07-RTM`) con diagramas PNG, fichas tabulares y actas de firma. |
 | **`/generador-requerimientos-csv`** | 🟢 Core | **Requerimientos Coloquiales & Stakeholders CSV** (`autopilot requerimientos`): audita frontera del sitio (`IREB CPRE`), traduce `RF` a lenguaje cotidiano (`ISO 29148` / `BABOK v3`) y genera/valida `stakeholders.csv` y `requerimientos_sistema.csv` (`RFC 4180`). |
 | **`/change-governance`** | 🟢 Core | **SIGCS** (`autopilot cambio`): registro trazable `CHG-XXXX` en 15 dimensiones, métricas reales, `CHANGELOG_INTERNO.md` y commits convencionales. |
 | **`/actualizar-contexto`** | 🟢 Core | Analiza `git diff` al final de la sesión y actualiza `docs/arquitectura` sin perder historial. |
