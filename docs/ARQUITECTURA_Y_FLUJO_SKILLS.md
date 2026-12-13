@@ -1,6 +1,6 @@
 # 🗺️ Arquitectura, Flujo Natural y Auditoría Completa de Skills
 
-> **Inventario auditado:** **45 skills propias** (`.claude/skills/`) + **24 skills externas oficiales de Cloudflare** (`external/cloudflare-skills/`, read-only) = **69 skills instalables** + **2 librerías SDD de plantillas read-only** (`external/spec-kit` y `external/openspec`, consumidas por `/pt`).  
+> **Inventario auditado:** **46 skills propias** (`.claude/skills/`) + **24 skills externas oficiales de Cloudflare** (`external/cloudflare-skills/`, read-only) = **70 skills instalables** + **2 librerías SDD de plantillas read-only** (`external/spec-kit` y `external/openspec`, consumidas por `/pt`).  
 > **Objetivo:** Ordenar el ecosistema por **necesidad real**, transparentar qué skills alimentan a qué otras skills (grafo de artefactos), y separar con honestidad qué es **Core**, qué es **Especialista**, qué es **Micro-patrón UI** y qué son **Atajos/Wrappers candidatos a consolidar**.
 
 ---
@@ -74,10 +74,10 @@ flowchart TD
 Despliega cada capa para ver su **inventario exacto**, su **diagrama de procedimiento tipo dominó** (qué entra, en qué orden actúan las skills y qué compuerta dispara la siguiente capa):
 
 <details open>
-<summary><b>🁣 CAPA 0 · Arranque, Orquestación y Contexto Base (4 skills)</b></summary>
+<summary><b>🁣 CAPA 0 · Arranque, Orquestación y Contexto Base (5 skills)</b></summary>
 
 * **Propósito:** Establecer la identidad técnica y las reglas de negocio del repositorio antes de tocar código o definir contratos.
-* **Inventario:** `/pt` *(Orquestador + Loop)* · `/iniciar-toolkit` · `/repo-playbook` · `/crear-plan-maestro`.
+* **Inventario:** `/pt` *(Orquestador + Loop)* · `/iniciar-toolkit` · `/repo-playbook` · `/crear-plan-maestro` · `/generador-requerimientos-csv`.
 
 ```mermaid
 flowchart LR
@@ -86,7 +86,8 @@ flowchart LR
     PT -->|"Greenfield"| IT["🚀 /iniciar-toolkit<br/>toolkit.config.json"]
     RP --> IT
     IT --> PM["📜 /crear-plan-maestro<br/>RF · CU · RBAC · Out-of-Scope"]
-    PM -->|"✅ Gate C0: Contexto + Reglas listos"| NEXT(["➡️ Dispara CAPA 1"])
+    PM --> CSV["📊 /generador-requerimientos-csv<br/>stakeholders.csv + requerimientos_sistema.csv"]
+    CSV -->|"✅ Gate C0: Contexto + Reglas + CSVs listos"| NEXT(["➡️ Dispara CAPA 1"])
 ```
 
 </details>
@@ -448,11 +449,11 @@ flowchart LR
 
 ## 4. 🧩 Separación por Dominios y Nivel de Madurez
 
-Para evitar la sensación de "demasiadas skills sin orden", cada una de las **45 skills propias** pertenece a **1 solo dominio** y tiene **1 nivel jerárquico**:
+Para evitar la sensación de "demasiadas skills sin orden", cada una de las **46 skills propias** pertenece a **1 solo dominio** y tiene **1 nivel jerárquico**:
 
 | Nivel | Significado | Cantidad |
 | :--- | :--- | :---: |
-| **🟢 Core (Motor Principal)** | Tiene CLI propio o gobierna un flujo completo con artefactos compartidos. Es lo que usas en el día a día. | **23** |
+| **🟢 Core (Motor Principal)** | Tiene CLI propio o gobierna un flujo completo con artefactos compartidos. Es lo que usas en el día a día. | **24** |
 | **🔵 Especialista** | Resuelve una necesidad específica y clara sin solaparse con el flujo principal (ej. sidebar, motion, GCP, Git, manuales). | **12** |
 | **🟡 Micro-patrón UI** | Receta puntual de UI/Tablas (sin CLI). La consumen `screen-builder-sdd` y `frontend-standards`, o se invoca en mantenimiento puntual. | **4** |
 | **🟠 Atajo / Wrapper** | Wrapper ligero (15–32 líneas) que invoca una fase de `landing-design-guardian`. Candidato a consolidar si quieres menos ruido. | **6** |
@@ -460,7 +461,7 @@ Para evitar la sensación de "demasiadas skills sin orden", cada una de las **45
 
 ---
 
-## 5. 🔎 Auditoría Completa de las 45 Skills Propias
+## 5. 🔎 Auditoría Completa de las 46 Skills Propias
 
 ### Dominio 1 · Arranque, Enrutamiento Táctico y Contexto (3 skills)
 
@@ -517,10 +518,11 @@ Para evitar la sensación de "demasiadas skills sin orden", cada una de las **45
 | **`landing-verificar`** | 🟠 Atajo / Wrapper | — | Wrapper (20 líneas) de `landing-design-guardian` | **Candidata a consolidar.** Subfase de verificación. |
 | **`landing-actualizar`** | 🟠 Atajo / Wrapper | — | Wrapper (15 líneas) de `landing-design-guardian` | **Candidata a consolidar.** Subfase de versionado. |
 
-### Dominio 5 · Documentación Viva y Gobierno de Cambios (4 skills)
+### Dominio 5 · Documentación Viva, Requerimientos y Gobierno de Cambios (5 skills)
 
 | Skill | Nivel | CLI Global | Interconexiones | Diagnóstico de Auditoría |
 | :--- | :---: | :--- | :--- | :--- |
+| **`generador-requerimientos-csv`** | 🟢 Core | `autopilot requerimientos` | Consume `plan-maestro.md`, `RF`/`CU` y diagramas bajo Frontera del Sitio (`IREB CPRE`), traduce a lenguaje coloquial (`ISO 29148` / `BABOK v3`) y valida `stakeholders.csv` + `requerimientos_sistema.csv` (`RFC 4180`) | **Esencial.** Puente entre negocio/stakeholders y especificaciones técnicas. |
 | **`change-governance`** | 🟢 Core | `autopilot cambio` | Cierra el ciclo de `mock-free-audit` y dispara `actualizar-contexto` | **Esencial.** Registro trazable `CHG-XXXX` (SIGCS) para cambios C2–C4. |
 | **`actualizar-contexto`** | 🟢 Core | — | Disparada al cerrar cambios; enlaza con `db-guardian` | **Esencial.** Mantiene `docs/arquitectura` viva desde `git diff`. |
 | **`crear-guia-tecnica`** | 🔵 Especialista | — | Enlaza con `crear-manual-usuario` | **Conservar.** Documentación técnica de módulo con Mermaid. |

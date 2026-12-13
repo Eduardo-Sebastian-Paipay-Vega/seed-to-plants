@@ -1027,6 +1027,50 @@ try {
     && stAfter.gate1Approved === true
     && clVerify.passed === true
     && clVerify.errors.length === 0);
+
+  // 7.23 Prueba real de generador-requerimientos-csv/scripts/req-csv-cli.mjs (scan + init + verify --strict RFC 4180 + FK + coloquial)
+  const reqDir = path.join(tmpRoot, 'req-csv-test-app');
+  fs.mkdirSync(path.join(reqDir, 'docs', 'planeacion'), { recursive: true });
+  fs.writeFileSync(path.join(reqDir, 'docs', 'planeacion', 'plan-maestro.md'), '# Plan\n| RF-01 | Login |\n| RF-02 | Registro |\n', 'utf8');
+
+  const reqScript = path.join(SKILLS_DIR, 'generador-requerimientos-csv', 'scripts', 'req-csv-cli.mjs');
+  const reqScan = JSON.parse(execFileSync(process.execPath, [reqScript, 'scan', '--dir', reqDir, '--json'], { encoding: 'utf8' }));
+  execFileSync(process.execPath, [reqScript, 'init', '--dir', reqDir], { stdio: 'pipe' });
+  const reqVerifyInit = JSON.parse(execFileSync(process.execPath, [reqScript, 'verify', '--dir', reqDir, '--strict', '--json'], { encoding: 'utf8' }));
+
+  // Probar fallo --strict ante FK rota (REQ-004) y jerga técnica (REQ-005)
+  const reqCsvPath = path.join(reqDir, 'docs', 'requerimientos', 'requerimientos_sistema.csv');
+  fs.writeFileSync(reqCsvPath, [
+    'Modulo,Codigo_Modulo,Nombre_Corto,Descripcion,Stakeholder_Vinculado,Trazabilidad_RF',
+    'Auth,MOD-01,Login,"Crear endpoint API REST con JWT y JSON",STK-999,RF-01',
+  ].join('\n') + '\n', 'utf8');
+
+  let reqBlockedDirty = false;
+  try {
+    execFileSync(process.execPath, [reqScript, 'verify', '--dir', reqDir, '--strict'], { stdio: 'pipe' });
+  } catch {
+    reqBlockedDirty = true;
+  }
+  const reqDirtyJson = JSON.parse(execFileSync(process.execPath, [reqScript, 'verify', '--dir', reqDir, '--json'], { encoding: 'utf8' }));
+
+  // Probar CSV coloquial válido con comas escapadas RFC 4180
+  fs.writeFileSync(reqCsvPath, [
+    'Modulo,Codigo_Modulo,Nombre_Corto,Descripcion,Stakeholder_Vinculado,Trazabilidad_RF',
+    'Registro,MOD-02,Alta de usuario,"La persona interesada necesita llenar su nombre, correo y telefono para crear su cuenta",STK-01,RF-02',
+  ].join('\n') + '\n', 'utf8');
+  const reqVerifyClean = JSON.parse(execFileSync(process.execPath, [reqScript, 'verify', '--dir', reqDir, '--strict', '--json'], { encoding: 'utf8' }));
+
+  check('Integración req-csv-cli.mjs: scan detecta RF-01/RF-02, init pasa verify --strict y bloquea FK rota (REQ-004) + jerga técnica (REQ-005)',
+    reqScan.rfCodes.includes('RF-01')
+    && reqScan.rfCodes.includes('RF-02')
+    && reqVerifyInit.passed === true
+    && reqBlockedDirty === true
+    && reqDirtyJson.errors.some((e) => e.includes('REQ-004'))
+    && reqDirtyJson.errors.some((e) => e.includes('REQ-005')));
+  check('Integración req-csv-cli.mjs: verify --strict aprueba CSV coloquial válido con comas RFC 4180',
+    reqVerifyClean.passed === true
+    && reqVerifyClean.requirementsCount === 1
+    && reqVerifyClean.errors.length === 0);
 } finally {
   fs.rmSync(tmpRoot, { recursive: true, force: true });
 }
