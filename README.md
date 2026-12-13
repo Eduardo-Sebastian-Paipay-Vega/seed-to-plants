@@ -4,7 +4,7 @@
 
 <h1 align="center">🚀 Developer Autopilot Skills — Enterprise & Fullstack AI Toolkit</h1>
 
-> **Kit integral de 46 skills de ingeniería de software, diseño visual, motion engineering, gobierno de cambios y DevOps para agentes de IA (Claude Code, Cursor, Antigravity, Gemini CLI, Windsurf).**  
+> **Kit integral de 52 skills de ingeniería de software, diseño visual, motion engineering, gobierno de cambios y DevOps para agentes de IA (Claude Code, Cursor, Antigravity, Gemini CLI, Windsurf).**  
 > Diseñado para que cualquier desarrollador pueda llegar a cualquier proyecto, empresa o cliente y disponer de un copiloto con estándares de clase mundial sin fricción ni configuraciones manuales.
 
 ---
@@ -18,7 +18,7 @@
 
 ## 🗺️ Ciclo de Vida Completo del Software (Flujo Natural con `/pt`, Spec Kit y OpenSpec)
 
-> De las **46 skills propias** (+ **24 externas oficiales de Cloudflare** y **2 librerías SDD read-only**: `spec-kit` + `openspec`), el núcleo operativo son **24 skills Core** organizadas en **6 dominios**.  
+> De las **52 skills propias** (+ **24 externas oficiales de Cloudflare** y **2 librerías SDD read-only**: `spec-kit` + `openspec`), el núcleo operativo son **30 skills Core** organizadas en **6 dominios**.  
 > **`/pt`** actúa como puerta de entrada táctica para todo el ciclo de vida del software: decide si usar **`spec-kit`** (proyecto nuevo) u **`OpenSpec`** (repo existente), arma prompts de 12 parámetros sin alucinaciones y coordina tus skills Core hasta producción.  
 > Ver **esquema normativo ISO/IEC/IEEE 29148 + 15288 + 25010 (Etapas `E0–E7` y Ciclos Macro/Meso/Micro)** en **[`docs/ARQUITECTURA_Y_FLUJO_SKILLS.md`](docs/ARQUITECTURA_Y_FLUJO_SKILLS.md#00--esquema-maestro-de-derivación-progresiva-y-ciclos-isoiecieee-291482018--152882023--250102023)**, **gráficas separadas por capa** ([Entrada/SDD](docs/ARQUITECTURA_Y_FLUJO_SKILLS.md#11--capa-de-entrada-táctica-onboarding-y-sdd) · [Backend & BD](docs/ARQUITECTURA_Y_FLUJO_SKILLS.md#12--capa-de-backend-apis-y-base-de-datos) · [Frontend SDD](docs/ARQUITECTURA_Y_FLUJO_SKILLS.md#13--capa-de-frontend-sdd-identidad-visual-y-uiux) · [Landing & SEO](docs/ARQUITECTURA_Y_FLUJO_SKILLS.md#14--capa-de-sitio-público-landing-seo-y-rendimiento) · [Docs & Gobernanza](docs/ARQUITECTURA_Y_FLUJO_SKILLS.md#15--capa-de-documentación-viva-y-gobierno-de-cambios-docs) · [Cloud & DevOps](docs/ARQUITECTURA_Y_FLUJO_SKILLS.md#16--capa-de-infraestructura-cloud-devops-y-git)) y jerarquía máquina en **[`skills-hierarchy.json`](skills-hierarchy.json)**.
 
@@ -57,16 +57,16 @@ flowchart TD
 ### 🁢 Mini-Orquestadores por Capa (Efecto Dominó · Pestañas Rápidas)
 
 <details>
-<summary><b>🁣 CAPA 0 · Arranque, Orquestación y Contexto (5 skills)</b></summary>
+<summary><b>🁣 CAPA 0 · Arranque, Orquestación y Requisitos ISO 29148 (9 skills)</b></summary>
 
-`Entrada` → `/pt` (`autopilot pt contexto`) → `/repo-playbook` *(si es ajeno/existente)* → `/iniciar-toolkit` (`toolkit.config.json`) → `/crear-plan-maestro` (`plan-maestro.md`) → `/generador-requerimientos-csv` (`stakeholders.csv` + `requerimientos_sistema.csv`) → **Gate C0** → *Dispara Capa 1*.
+`Entrada` → `/pt` (`autopilot pt contexto`) → `/repo-playbook` *(si es ajeno)* → `/iniciar-toolkit` → `/spec-conops` + `/spec-brs` *(Macro)* → `/spec-opscon` + `/spec-strs` *(Meso)* → `/crear-plan-maestro` → `/generador-requerimientos-csv` → **Gate C0** (`autopilot ciclo validar-doc`) → *Dispara Capa 1*.
 
 </details>
 
 <details>
-<summary><b>🁤 CAPA 1 · Contratos Técnicos — Fuentes Únicas (5 skills)</b></summary>
+<summary><b>🁤 CAPA 1 · Sistema Integrado, SRS y Contratos Técnicos (7 skills)</b></summary>
 
-`Desde Capa 0` → `/routes-architect` (`routes-map.json`) + `/db-guardian` (`DICCIONARIO_BD.md`, apoyado por `/support-db` y `/diccionario-datos`) + `/design-tokens-source` (`design-tokens.json`) → **Gate C1** → *Dispara Capa 2*.
+`Desde Capa 0` → `/spec-syrs` *(si HW/IoT/híbrido)* → `/spec-srs` (`04-SRS.md` + `ISO 25010`) → `/routes-architect` (`routes-map.json`) + `/db-guardian` (`DICCIONARIO_BD.md`, apoyado por `/support-db` y `/diccionario-datos`) + `/design-tokens-source` (`design-tokens.json`) → **Gate C1** (`autopilot ciclo auditar --strict`) → *Dispara Capa 2*.
 
 </details>
 
@@ -139,7 +139,7 @@ autopilot actualizar            # (sync)        Instala/actualiza el proyecto ac
 autopilot iniciar               # (init)        Detecta stack/UI/BD y crea toolkit.config.json en el proyecto actual
 autopilot escanear --strict     # (scan)        Escaneo anti-mock en el proyecto actual
 autopilot cambio metricas       # (chg metrics) Métricas SIGCS del registro de cambios del proyecto actual
-autopilot ciclo mapa            # (iso)         Muestra jerarquía ISO 29148/15288 de las 46 skills (iniciar|auditar|congelar|impacto)
+autopilot ciclo mapa            # (iso)         Muestra jerarquía ISO 29148/15288 de las 52 skills (validar-doc|auditar|congelar|impacto)
 autopilot externas --check      # (external)    Verifica si hay nueva versión de Cloudflare Skills
 autopilot nueva-skill mi-skill "Descripción clara de qué resuelve."
 autopilot verificar             # (verify)      Corre todas las pruebas automatizadas del toolkit
@@ -164,7 +164,7 @@ node .developer-autopilot/scripts/install.mjs --target claude-project
 ```bash
 node tests/verify-toolkit.mjs
 ```
-Valida frontmatter de las 46 skills propias, referencias internas, sintaxis JS/Python, archivos JSON, validadores MDES, CLIs integrados y `--dry-run` del instalador.
+Valida frontmatter de las 52 skills propias, referencias internas, sintaxis JS/Python, archivos JSON, validadores MDES, CLIs integrados y `--dry-run` del instalador.
 
 ---
 
@@ -202,7 +202,7 @@ Confirma que has asimilado estas reglas antes de comenzar a editar código.
 
 ---
 
-## 🧭 Catálogo Maestro de Skills (46 Propias + 24 Externas = 70 Totales)
+## 🧭 Catálogo Maestro de Skills (52 Propias + 24 Externas = 76 Totales)
 
 Organizado por **6 dominios funcionales** separando **🟢 Core** (motor diario), **🔵 Especialistas**, **🟡 Micro-patrones UI** y **🟠 Atajos**:
 
@@ -274,10 +274,16 @@ Organizado por **6 dominios funcionales** separando **🟢 Core** (motor diario)
 </details>
 
 <details>
-<summary><b>5. 📝 Documentación Viva, Requerimientos y Gobierno de Cambios (5 skills · 3 Core + 2 Especialistas)</b></summary>
+<summary><b>5. 📝 Documentación Viva, Requisitos ISO 29148 y Gobierno de Cambios (11 skills · 9 Core + 2 Especialistas)</b></summary>
 
 | Comando | Nivel | Descripción |
 | :--- | :---: | :--- |
+| **`/spec-brs`** | 🟢 Core | **Especificación de Requisitos de Negocio (`01-BRS.md` · Macro):** objetivos SMART (`OBJ-XX`), `KPI-XX`, alcance `In-Scope`/`Out-of-Scope` y `BR-XX` MoSCoW sin sesgo técnico. |
+| **`/spec-conops`** | 🟢 Core | **Concepto de Operaciones Organizacional (`01-ConOps.md` · Macro):** vista Caja Negra C4 Nivel 1 (`Inputs → Transformación → Outputs`), `CON-ESC-XX` e impactos (IEEE 1362). |
+| **`/spec-opscon`** | 🟢 Core | **Concepto Operacional del Sistema (`02-OpsCon.md` · Meso):** ISO 29148 Anexo A, 6 modos operacionales, clases de usuarios y escenarios paso a paso `OPS-XX`. |
+| **`/spec-strs`** | 🟢 Core | **Requisitos de los Interesados (`02-StRS.md` · Meso):** ISO 29148 Cláusula 9.3, stakeholders visibles/invisibles (`STK-XX`) y `STRS-XX` con `MoE` cuantificables. |
+| **`/spec-syrs`** | 🟢 Core | **Requisitos del Sistema Integrado (`03-SyRS.md` · Macro):** sistemas sociotécnicos (SW+HW+Comms+Factor Humano), ICDs y Matriz RTVM (`I\|A\|D\|T`); consolidable en SW puro. |
+| **`/spec-srs`** | 🟢 Core | **Requisitos de Software (`04-SRS.md` · Meso/Micro):** ISO 29148 + **ISO/IEC 25010:2023**, `RF-XX` con RFC 2119 + **EARS** + **Gherkin**, `RNF-XX` cuantificados y 0 `TBD` críticos. |
 | **`/generador-requerimientos-csv`** | 🟢 Core | **Requerimientos Coloquiales & Stakeholders CSV** (`autopilot requerimientos`): audita frontera del sitio (`IREB CPRE`), traduce `RF` a lenguaje cotidiano (`ISO 29148` / `BABOK v3`) y genera/valida `stakeholders.csv` y `requerimientos_sistema.csv` (`RFC 4180`). |
 | **`/change-governance`** | 🟢 Core | **SIGCS** (`autopilot cambio`): registro trazable `CHG-XXXX` en 15 dimensiones, métricas reales, `CHANGELOG_INTERNO.md` y commits convencionales. |
 | **`/actualizar-contexto`** | 🟢 Core | Analiza `git diff` al final de la sesión y actualiza `docs/arquitectura` sin perder historial. |

@@ -77,8 +77,13 @@ Consulta los 12 parámetros de ingeniería y puentes SDD en `references/prompt-1
 
 ## 5. Sincronización con el Ciclo Normativo ISO 29148 / 15288 (`autopilot ciclo`)
 
-Cuando orquestes proyectos medianos o empresariales, enruta respetando las **3 velocidades** y las **3 reglas operativas**:
-1. **Horizontes:** **Ciclo Macro** (`BRS + ConOps + Glosario` / `SyRS`) → **Ciclo Meso** (`StRS + OpsCon + SRS/ISO 25010 + RTM + Baseline`) → **Ciclo Micro** (deltas por sprint, `Gherkin` y `CHG-XXXX`).
+Cuando orquestes proyectos medianos o empresariales, encadena las **6 skills documentales Core** respetando las **3 velocidades** y las **3 reglas operativas**:
+1. **Horizontes y Skills Gestionadas por `/pt`:**
+   - **E1 · Ciclo Macro (`BRS + ConOps`):** `/spec-conops` (`01-ConOps.md`) + `/spec-brs` (`01-BRS.md`) → `autopilot ciclo validar-doc conops` y `brs`.
+   - **E2 · Ciclo Meso (`OpsCon + StRS`):** `/spec-opscon` (`02-OpsCon.md`) + `/spec-strs` (`02-StRS.md`) + `/generador-requerimientos-csv` → `autopilot ciclo validar-doc opscon` y `strs`.
+   - **E3 · Sistema Integrado (`SyRS` condicional):** `/spec-syrs` (`03-SyRS.md`) + `/infra-as-is-to-be` si hay HW/IoT/Edge/redes híbridas (`--con-syrs`); consolidado en `04-SRS.md` si es software puro.
+   - **E4 · Software y Calidad (`SRS + ISO 25010`):** `/spec-srs` (`04-SRS.md`) → contratos (`/routes-architect`, `/db-guardian`, `/design-tokens-source`, `/screen-designer-sdd`) → `autopilot ciclo validar-doc srs`.
+   - **E5–E6 · Inspección, Línea Base y Construcción:** `autopilot ciclo validar-doc todos --strict` + `autopilot ciclo auditar --strict` → `autopilot ciclo congelar --version <INC>` → construcción y `autopilot pt gate --strict` (incluye verificación ISO automática si existe `05-RTM.json`).
 2. **Regla 1 (Derivación descendente):** no generar un `RF` en el `SRS` si no existe su escenario en `OpsCon` o necesidad en `StRS` (`autopilot ciclo auditar --strict`).
 3. **Regla 2 (Actualización ascendente):** ante cambios técnicos que alteren reglas o flujos, ejecuta `autopilot ciclo impacto <ID>` y actualiza primero `OpsCon`/`StRS`, luego `SRS`, luego `RTM` y re-congela con `autopilot ciclo congelar`.
 4. **Regla 3 (Detalle progresivo):** detalla de forma granular solo el incremento `ACTIVO` (deja el resto como `DIFERIDO`).

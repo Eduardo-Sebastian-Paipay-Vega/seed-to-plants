@@ -3,11 +3,12 @@
  * Developer Autopilot Skills — Motor de Ciclo Normativo ISO/IEC/IEEE 29148:2018 + 15288:2023 + 25010:2023 (0 dependencias)
  *
  * Subcomandos (español o inglés):
- *   mapa     | map      [--stage <E0..E7>] [--ciclo <macro|meso|micro|transversal>] [--json]
- *   iniciar  | init     [--dir <ruta>] [--incremento <INC-01>] [--con-syrs] [--force]
- *   auditar  | audit    [--dir <ruta>] [--strict] [--json]
- *   congelar | baseline --version <v1.0|INC-01> [--dir <ruta>] [--json]
- *   impacto  | impact   <ID> [--dir <ruta>] [--json]
+ *   mapa        | map          [--stage <E0..E7>] [--ciclo <macro|meso|micro|transversal>] [--json]
+ *   iniciar     | init         [--dir <ruta>] [--incremento <INC-01>] [--con-syrs] [--force]
+ *   validar-doc | validate-doc <brs|conops|opscon|strs|syrs|srs|todos> [--dir <ruta>] [--strict] [--json]
+ *   auditar     | audit        [--dir <ruta>] [--strict] [--json]
+ *   congelar    | baseline     --version <v1.0|INC-01> [--dir <ruta>] [--json]
+ *   impacto     | impact       <ID> [--dir <ruta>] [--json]
  */
 
 import fs from 'node:fs';
@@ -21,6 +22,8 @@ const HIERARCHY_FILE = path.join(TOOLKIT_ROOT, 'skills-hierarchy.json');
 
 const VAGUE_TERMS_RE = /\b(rapido|rápido|amigable|intuitivo|facil|fácil|adecuado|optimo|óptimo|etc\.?|aproximadamente)\b/i;
 const MULTI_OBLIGATION_RE = /\by\s+adem[aá]s\s+debe\b/i;
+const TECH_BIAS_RE = /\b(CREATE\s+TABLE|SELECT\s+\*\s+FROM|INSERT\s+INTO|ALTER\s+TABLE)\b|\/api\/v?\d+/i;
+const TBD_CRITICO_RE = /\[TBD-CR[IÍ]TICO\]|\bTBD-CR[IÍ]TICO\b|<<TBD>>/i;
 
 function parseArgs(argv) {
   const opts = {
@@ -133,15 +136,125 @@ function cmdIniciar(opts) {
 
   const files = {
     '00-GLOSARIO.md': `# 00. Glosario del Dominio\n\n- **Fecha:** ${today}\n\n| Término | Definición Canónica |\n| :--- | :--- |\n| **Solicitud** | Trámite ingresado por un interesado para atención operativa. |\n`,
-    '01-BRS.md': `# 01. Especificación de Requisitos de Negocio (BRS — Ciclo Macro)\n\n- **Fecha:** ${today}\n\n## Objetivos de Negocio\n- **OBJ-01:** Reducir en 30% el tiempo de atención operativa de solicitudes.\n\n## Restricciones y Alcance Macro\n- Cumplimiento normativo aplicable y presupuesto aprobado.\n`,
-    '01-ConOps.md': `# 01. Concepto de Operaciones Organizacional (ConOps — Ciclo Macro)\n\n- **Fecha:** ${today}\n- **Vista:** Sistema como caja negra dentro de la organización.\n\n## Operación Actual y Esperada\n- Los interesados interactúan con el sistema para registrar y consultar trámites de manera trazable.\n`,
-    '02-StRS.md': `# 02. Especificación de Requisitos de Stakeholders (StRS — Ciclo Meso)\n\n- **Incremento:** ${inc}\n- **Enlace CSV:** \`docs/requerimientos/stakeholders.csv\` y \`docs/requerimientos/requerimientos_sistema.csv\`\n\n## Necesidades por Stakeholder\n- **STRS-01 (STK-01 -> OBJ-01):** Registrar y consultar solicitudes en línea sin trámites presenciales.\n`,
-    '02-OpsCon.md': `# 02. Concepto Operacional del Sistema (OpsCon — Ciclo Meso)\n\n- **Incremento:** ${inc}\n\n## Escenarios Paso a Paso\n- **OPS-01 (STRS-01):** El actor \`STK-01\` ingresa al portal, registra su solicitud y obtiene su código único de seguimiento.\n`,
-    '04-SRS.md': `# 04. Especificación de Requisitos de Software (SRS + ISO/IEC 25010:2023)\n\n- **Incremento Activo:** ${inc}\n- **SyRS:** ${opts.conSyrs ? 'Ver \`03-SyRS.md\`' : 'Consolidado en este SRS por tratarse de software puro.'}\n\n## Requisitos Activos (${inc})\n- **RF-01 [Adecuacion Funcional]:** El sistema debe registrar una solicitud asignando código único en menos de 2 segundos.\n  - **Gherkin:** Dado un solicitante autenticado, Cuando envía el formulario válido, Entonces recibe un código único de trámite.\n\n## Características de Calidad (ISO/IEC 25010:2023)\n1. Adecuación Funcional · 2. Eficiencia de Desempeño · 3. Compatibilidad · 4. Capacidad de Interacción · 5. Fiabilidad · 6. Seguridad · 7. Mantenibilidad · 8. Flexibilidad · 9. Protección (Safety).\n`,
+    '01-BRS.md': [
+      `# 01. Especificación de Requisitos de Negocio (BRS — Ciclo Macro)`,
+      '',
+      `- **Fecha:** ${today}`,
+      '',
+      '## Objetivos de Negocio (SMART)',
+      '- **OBJ-01:** Reducir en 30% el tiempo de atención operativa de solicitudes en 90 días.',
+      '',
+      '## Indicadores Clave (KPI)',
+      '- **KPI-01:** Tiempo promedio de atención (Línea base: 48h -> Meta: <= 33h, Fuente: Registro operativo, Plazo: 90 días).',
+      '',
+      '## Requisitos de Negocio',
+      '- **BR-01 [Must -> OBJ-01]:** Permitir el registro y seguimiento trazable de solicitudes de los interesados.',
+      '',
+      '## Alcance',
+      '- **Dentro del Alcance (In-Scope):** Registro y seguimiento digital de solicitudes.',
+      '- **Fuera del Alcance (Out-of-Scope):** Pasarelas de cobro comercial y trámites presenciales no digitalizados.',
+      '',
+      '## Supuestos, Dependencias y Riesgos',
+      '- **SUP-01:** Los solicitantes disponen de acceso web.',
+      '- **DEP-01:** Validación de identidad institucional.',
+      '- **RSK-01:** Baja adopción inicial (Mitigación: mesa de ayuda y guía rápida).',
+      '',
+    ].join('\n'),
+    '01-ConOps.md': [
+      `# 01. Concepto de Operaciones Organizacional (ConOps — Ciclo Macro)`,
+      '',
+      `- **Fecha:** ${today}`,
+      '- **Vista:** Sistema como Caja Negra (C4 Nivel 1: Inputs -> Transformación -> Outputs -> Fronteras).',
+      '',
+      '## Situación Actual (As-Is) y Propuesta (To-Be)',
+      '- **As-Is:** Atención manual dispersa sin trazabilidad centralizada.',
+      '- **To-Be:** Los interesados interactúan con la caja negra del sistema enviando solicitudes (Inputs) y recibiendo códigos de seguimiento y resoluciones (Outputs).',
+      '',
+      '## Escenarios Operativos Estratégicos',
+      '- **CON-ESC-01 (OBJ-01 / BR-01):** Recepción, validación y resolución trazable de solicitudes entre solicitantes y mesa operativa.',
+      '',
+      '## Resumen de Impactos',
+      '- **Impacto Operativo, Organizacional y Financiero:** Reducción de tiempos de atención y trazabilidad auditable.',
+      '',
+    ].join('\n'),
+    '02-StRS.md': [
+      `# 02. Especificación de Requisitos de Stakeholders (StRS — Ciclo Meso)`,
+      '',
+      `- **Incremento:** ${inc}`,
+      '- **Enlace CSV:** docs/requerimientos/stakeholders.csv y docs/requerimientos/requerimientos_sistema.csv',
+      '',
+      '## Catálogo de Stakeholders',
+      '- **STK-01:** Usuario Solicitante (Directo).',
+      '- **STK-02:** Soporte / Operaciones (Invisible).',
+      '',
+      '## Necesidades por Stakeholder',
+      '- **STRS-01 (STK-01 -> BR-01 / OBJ-01):** Registrar y consultar solicitudes en línea sin trámites presenciales. **MoE:** >= 95% de envíos exitosos en <= 3 min sin asistencia.',
+      '',
+      '## Restricciones',
+      '- **REST-01:** Cumplir accesibilidad WCAG 2.2 AA y normativa vigente de datos personales.',
+      '',
+    ].join('\n'),
+    '02-OpsCon.md': [
+      `# 02. Concepto Operacional del Sistema (OpsCon — Ciclo Meso)`,
+      '',
+      `- **Incremento:** ${inc}`,
+      '',
+      '## Situación Actual (As-Is) y Concepto Propuesto (To-Be)',
+      '- **As-Is:** Gestión manual sin modos de contingencia documentados.',
+      '- **To-Be:** Sistema de Interés (SoI) con operación continua y trazable.',
+      '',
+      '## Clases de Usuarios y Modos Operacionales',
+      '- **Clases de Usuarios:** STK-01 (frecuencia diaria, web/móvil) y STK-02 (soporte continuo).',
+      '- **Modos:** Normal, Pico, Degradado, Emergencia, Mantenimiento, Capacitación.',
+      '',
+      '## Escenarios Paso a Paso',
+      '- **OPS-01 (STRS-01):** Quién: STK-01 | Qué: Registra solicitud | Cuándo: Bajo demanda | Dónde: Portal | Por qué: Iniciar trámite | Cómo: Formulario guiado.',
+      '  - Precondición: Usuario autenticado. Flujo: Ingresa datos y envía. Excepción: Datos inválidos -> corrección guiada. Postcondición: Código único emitido.',
+      '',
+    ].join('\n'),
+    '04-SRS.md': [
+      `# 04. Especificación de Requisitos de Software (SRS + ISO/IEC 25010:2023)`,
+      '',
+      `- **Incremento Activo:** ${inc}`,
+      `- **SyRS:** ${opts.conSyrs ? 'Ver 03-SyRS.md' : 'Consolidado en este SRS por tratarse de software puro.'}`,
+      '',
+      '## 1. Alcance e Introducción',
+      '- Alineado a In-Scope / Out-of-Scope de 01-BRS.md.',
+      '',
+      `## 2. Requisitos Funcionales Activos (${inc})`,
+      '- **RF-01 [Adecuacion Funcional · Origen STRS-01 / OPS-01]:** Cuando un solicitante autenticado envía una solicitud válida, el sistema DEBE registrarla asignando código único en <= 2 segundos.',
+      '  - **RN-01:** No permitir duplicados activos en la misma fecha.',
+      '  - **Gherkin:** Dado un solicitante autenticado, Cuando envía el formulario válido, Entonces recibe un código único de trámite.',
+      '',
+      '## 3. Requisitos No Funcionales (ISO/IEC 25010:2023)',
+      '- **RNF-01 [Eficiencia de Desempeno]:** El p95 de respuesta en consulta DEBE ser <= 300 ms con 200 usuarios concurrentes (Verificación: Prueba de carga).',
+      '',
+      '## 4. Apéndices y TBD',
+      '- Cero TBD críticos abiertos para el incremento activo.',
+      '',
+    ].join('\n'),
   };
 
   if (opts.conSyrs) {
-    files['03-SyRS.md'] = `# 03. Especificación del Sistema Integrado (SyRS — Ciclo Macro)\n\n- **Fecha:** ${today}\n\n## Fronteras e Interfaces Externas\n- Integración de subsistemas, red/Edge, servicios administrados y observabilidad.\n`;
+    files['03-SyRS.md'] = [
+      `# 03. Especificación del Sistema Integrado (SyRS — Ciclo Macro)`,
+      '',
+      `- **Fecha:** ${today}`,
+      '',
+      '## 3.1 Frontera del Sistema (System Boundary)',
+      '- Integración de Software, Edge/Redes, Servicios Administrados y Factor Humano.',
+      '',
+      '## 3.3 Requisitos del Sistema',
+      '- **SYS-FUNC-001 (Origen STRS-01):** El sistema integrado DEBE procesar solicitudes de extremo a extremo con trazabilidad.',
+      '- **SYS-INT-001:** La frontera perimetral DEBE aceptar tráfico HTTPS TLS 1.3.',
+      '- **SYS-PERF-001:** Latencia end-to-end p95 <= 500 ms.',
+      '',
+      '## 3.4 Matriz RTVM',
+      '| ID Sistema | Origen StRS | Método (I/A/D/T) | Criterio |',
+      '| :--- | :---: | :---: | :--- |',
+      '| SYS-FUNC-001 | STRS-01 | T | Prueba de integración end-to-end |',
+      '',
+    ].join('\n');
   }
 
   for (const [name, content] of Object.entries(files)) {
@@ -158,12 +271,18 @@ function cmdIniciar(opts) {
     businessObjectives: [
       { id: 'OBJ-01', title: 'Objetivo estratégico inicial', metric: 'Reducción de 30% en tiempo operativo' },
     ],
+    businessRequirements: [
+      { id: 'BR-01', priority: 'Must', businessObjectiveId: 'OBJ-01', description: 'Registro y seguimiento trazable de solicitudes' },
+    ],
     stakeholderNeeds: [
-      { id: 'STRS-01', stakeholderId: 'STK-01', businessObjectiveId: 'OBJ-01', need: 'Registrar y consultar solicitudes en línea sin trámites presenciales' },
+      { id: 'STRS-01', stakeholderId: 'STK-01', businessObjectiveId: 'OBJ-01', businessRequirementId: 'BR-01', moe: '>= 95% en <= 3 min', need: 'Registrar y consultar solicitudes en línea sin trámites presenciales' },
     ],
     operationalScenarios: [
       { id: 'OPS-01', stRsId: 'STRS-01', title: 'Flujo principal de registro y seguimiento', actor: 'STK-01' },
     ],
+    systemRequirements: opts.conSyrs
+      ? [{ id: 'SYS-FUNC-001', category: 'FUNC', upstreamStRs: ['STRS-01'], verificationMethod: 'T', statement: 'El sistema integrado DEBE procesar solicitudes de extremo a extremo.' }]
+      : [],
     softwareRequirements: [
       {
         id: 'RF-01',
@@ -228,8 +347,28 @@ function evaluateAudit(targetDir, { checkBaseline = true } = {}) {
   }
 
   if (rtm) {
-    if (rtm.syrsConsolidated === false && !fs.existsSync(path.join(reqDir, '03-SyRS.md'))) {
-      errors.push('[ISO-001] syrsConsolidated=false requiere docs/requisitos/03-SyRS.md.');
+    if (rtm.syrsConsolidated === false) {
+      if (!fs.existsSync(path.join(reqDir, '03-SyRS.md'))) {
+        errors.push('[ISO-001] syrsConsolidated=false requiere docs/requisitos/03-SyRS.md.');
+      }
+      const stSet = new Set((rtm.stakeholderNeeds || []).map((s) => s.id));
+      for (const sys of rtm.systemRequirements || []) {
+        const hasUp = (sys.upstreamStRs || []).some((id) => stSet.has(id));
+        if (!hasUp) {
+          errors.push(`[ISO-002] Requisito de sistema "${sys.id}" no enlaza a ningún StRS válido.`);
+        }
+        if (!['I', 'A', 'D', 'T'].includes((sys.verificationMethod || '').toUpperCase())) {
+          errors.push(`[ISO-003] Requisito de sistema "${sys.id}" exige método RTVM válido (I, A, D o T).`);
+        }
+      }
+    }
+
+    const srsDocPath = path.join(reqDir, '04-SRS.md');
+    if (fs.existsSync(srsDocPath)) {
+      const srsText = fs.readFileSync(srsDocPath, 'utf8');
+      if (TBD_CRITICO_RE.test(srsText)) {
+        errors.push('[ISO-006] docs/requisitos/04-SRS.md contiene marcadores [TBD-CRITICO] o <<TBD>> abiertos; resuélvelos antes de auditar o congelar.');
+      }
     }
 
     const objIds = new Set((rtm.businessObjectives || []).map((o) => o.id));
@@ -299,6 +438,146 @@ function evaluateAudit(targetDir, { checkBaseline = true } = {}) {
     warnings,
     rtm,
   };
+}
+
+const DOC_FILE_MAP = {
+  brs: '01-BRS.md',
+  conops: '01-ConOps.md',
+  opscon: '02-OpsCon.md',
+  strs: '02-StRS.md',
+  syrs: '03-SyRS.md',
+  srs: '04-SRS.md',
+};
+
+function validateSingleDoc(reqDir, docKey, rtm, { explicit = false } = {}) {
+  const fileName = DOC_FILE_MAP[docKey];
+  const filePath = path.join(reqDir, fileName);
+  const errors = [];
+  const warnings = [];
+
+  if (docKey === 'syrs' && !fs.existsSync(filePath)) {
+    if (!explicit && (!rtm || rtm.syrsConsolidated !== false)) {
+      return { doc: docKey, file: fileName, status: 'SKIPPED', passed: true, errors: [], warnings: ['03-SyRS.md consolidado en 04-SRS.md (software puro).'] };
+    }
+    errors.push('[DOC-SYRS-001] Falta docs/requisitos/03-SyRS.md.');
+    return { doc: docKey, file: fileName, status: 'FAIL', passed: false, errors, warnings };
+  }
+
+  if (!fs.existsSync(filePath)) {
+    errors.push(`[DOC-${docKey.toUpperCase()}-001] Falta docs/requisitos/${fileName}.`);
+    return { doc: docKey, file: fileName, status: 'FAIL', passed: false, errors, warnings };
+  }
+
+  const txt = fs.readFileSync(filePath, 'utf8');
+
+  if (docKey === 'brs') {
+    if (!/\bOBJ-\d+\b/.test(txt)) errors.push('[DOC-BRS-OBJ] Falta al menos un objetivo SMART (OBJ-XX).');
+    if (!/\bKPI-\d+\b/.test(txt)) errors.push('[DOC-BRS-KPI] Falta al menos un indicador KPI (KPI-XX).');
+    if (!/\bBR-\d+\b/.test(txt)) errors.push('[DOC-BRS-BR] Falta al menos un requisito de negocio (BR-XX).');
+    if (!/(In-Scope|Dentro del Alcance)/i.test(txt) || !/(Out-of-Scope|Fuera del Alcance)/i.test(txt)) {
+      errors.push('[DOC-BRS-SCOPE] El BRS debe delimitar explícitamente In-Scope y Out-of-Scope.');
+    }
+    if (TECH_BIAS_RE.test(txt)) {
+      errors.push('[DOC-BRS-TECH] Sesgo técnico detectado en 01-BRS.md (SQL/endpoints/tablas prohibidos en BRS).');
+    }
+  } else if (docKey === 'conops') {
+    if (!/As-Is/i.test(txt) || !/To-Be/i.test(txt)) errors.push('[DOC-CONOPS-FLOW] 01-ConOps.md debe contrastar As-Is y To-Be.');
+    if (!/\bCON-ESC-\d+\b/.test(txt)) errors.push('[DOC-CONOPS-ESC] Falta al menos un escenario estratégico CON-ESC-XX.');
+    if (!/Impacto/i.test(txt)) errors.push('[DOC-CONOPS-IMP] Falta sección de Resumen de Impactos.');
+    if (TECH_BIAS_RE.test(txt)) {
+      errors.push('[DOC-CONOPS-TECH] Sesgo técnico detectado en 01-ConOps.md (mantener vista Caja Negra).');
+    }
+  } else if (docKey === 'opscon') {
+    if (!/As-Is/i.test(txt) || !/To-Be/i.test(txt)) errors.push('[DOC-OPSCON-FLOW] 02-OpsCon.md debe incluir As-Is y To-Be.');
+    if (!/Normal/i.test(txt) || !/Degradado/i.test(txt)) errors.push('[DOC-OPSCON-MODES] 02-OpsCon.md debe definir modos operacionales (al menos Normal y Degradado).');
+    if (!/(Clases de Usuarios|Perfiles)/i.test(txt)) errors.push('[DOC-OPSCON-USERS] Falta sección de Clases de Usuarios / Perfiles.');
+    if (!/\b(?:OPS-(?:ESC-)?|ESC-)\d+\b/.test(txt)) errors.push('[DOC-OPSCON-ESC] Falta al menos un escenario operacional OPS-XX / OPS-ESC-XX.');
+  } else if (docKey === 'strs') {
+    if (!/\bSTK-\d+\b/.test(txt)) errors.push('[DOC-STRS-STK] Falta catálogo de stakeholders (STK-XX).');
+    if (!/\bSTRS-\d+\b/i.test(txt)) errors.push('[DOC-STRS-REQ] Falta al menos una necesidad STRS-XX.');
+    if (!/\bMoE\b/i.test(txt)) errors.push('[DOC-STRS-MOE] Cada StRS debe incluir Medida de Efectividad (MoE) cuantificable.');
+    if (TECH_BIAS_RE.test(txt)) {
+      errors.push('[DOC-STRS-TECH] Sesgo técnico detectado en 02-StRS.md (mantener lenguaje de dominio).');
+    }
+  } else if (docKey === 'syrs') {
+    if (!/(System Boundary|Frontera del Sistema)/i.test(txt)) errors.push('[DOC-SYRS-BND] Falta definición de Frontera del Sistema (System Boundary).');
+    if (!/\bSYS-(?:FUNC|INT|PERF|HUM|ENV|REQ)?-?\d+\b/.test(txt)) errors.push('[DOC-SYRS-REQ] Falta al menos un requisito SYS-*-XXX.');
+    if (!/\bRTVM\b/i.test(txt) || !/\b(I|A|D|T|Inspecci[oó]n|An[aá]lisis|Demostraci[oó]n|Prueba)\b/.test(txt)) {
+      errors.push('[DOC-SYRS-RTVM] Falta Matriz RTVM con método de verificación formal (I/A/D/T).');
+    }
+  } else if (docKey === 'srs') {
+    if (!/\bRF-\d+\b/.test(txt)) errors.push('[DOC-SRS-RF] Falta al menos un Requisito Funcional (RF-XX).');
+    if (!/\bRNF-\d+\b/.test(txt)) errors.push('[DOC-SRS-RNF] Falta al menos un Requisito No Funcional cuantificado (RNF-XX).');
+    if (!/\b(DEBE|NO DEBE|DEBER[IÍ]A|PUEDE|SHALL|MUST)\b/.test(txt)) errors.push('[DOC-SRS-RFC2119] Usa verbos normativos RFC 2119 (DEBE/SHALL).');
+    if (!(/\b(Dado|Given)\b/i.test(txt) && /\b(Cuando|When)\b/i.test(txt) && /\b(Entonces|Then)\b/i.test(txt))) {
+      errors.push('[DOC-SRS-GHERKIN] Falta criterio de aceptación Gherkin (Dado/Cuando/Entonces).');
+    }
+    if (!/25010/.test(txt)) warnings.push('Se recomienda referenciar explícitamente ISO/IEC 25010:2023 en RNF.');
+    if (TBD_CRITICO_RE.test(txt)) {
+      errors.push('[DOC-SRS-TBD] 04-SRS.md contiene [TBD-CRITICO] o <<TBD>> abiertos.');
+    }
+  }
+
+  return {
+    doc: docKey,
+    file: fileName,
+    status: errors.length === 0 ? 'PASS' : 'FAIL',
+    passed: errors.length === 0,
+    errors,
+    warnings,
+  };
+}
+
+function cmdValidarDoc(opts) {
+  const target = (opts.positional[0] || 'todos').toLowerCase();
+  const validTargets = ['brs', 'conops', 'opscon', 'strs', 'syrs', 'srs', 'todos', 'all'];
+  if (!validTargets.includes(target)) {
+    console.error(`❌ Tipo de documento desconocido "${target}". Usa: ${validTargets.join('|')}`);
+    process.exit(2);
+  }
+
+  const reqDir = path.join(opts.dir, 'docs', 'requisitos');
+  let rtm = null;
+  const rtmPath = path.join(reqDir, '05-RTM.json');
+  if (fs.existsSync(rtmPath)) {
+    try {
+      rtm = JSON.parse(fs.readFileSync(rtmPath, 'utf8'));
+    } catch {
+      rtm = null;
+    }
+  }
+
+  const keys = (target === 'todos' || target === 'all')
+    ? ['brs', 'conops', 'opscon', 'strs', 'syrs', 'srs']
+    : [target];
+
+  const results = keys.map((k) => validateSingleDoc(reqDir, k, rtm, { explicit: keys.length === 1 }));
+  const allErrors = results.flatMap((r) => r.errors);
+  const allWarnings = results.flatMap((r) => r.warnings);
+  const passed = results.every((r) => r.passed);
+
+  const payload = {
+    dir: opts.dir,
+    target,
+    passed,
+    documents: results,
+    errors: allErrors,
+    warnings: allWarnings,
+  };
+
+  if (opts.json) {
+    console.log(JSON.stringify(payload, null, 2));
+  } else {
+    console.log(`📑 Validación Normativa de Documentos ISO 29148/15288 — ${opts.dir}`);
+    for (const r of results) {
+      const icon = r.status === 'PASS' ? '✅' : r.status === 'SKIPPED' ? '⏭️' : '❌';
+      console.log(`  ${icon} ${r.doc.toUpperCase()} (${r.file}): ${r.status}`);
+      for (const e of r.errors) console.log(`      ❌ ${e}`);
+      for (const w of r.warnings) console.log(`      ⚠️  ${w}`);
+    }
+  }
+
+  if (opts.strict && !passed) process.exit(1);
 }
 
 function cmdAuditar(opts) {
@@ -460,6 +739,9 @@ function cmdImpacto(opts) {
   const out = {
     target: targetId,
     upwardPropagation: {
+      syRs: (rtm.systemRequirements || [])
+        .filter((sys) => (sys.upstreamStRs || []).some((sid) => upStRs.some((u) => u.id === sid)))
+        .map((sys) => ({ id: sys.id, method: sys.verificationMethod, file: 'docs/requisitos/03-SyRS.md' })),
       opsCon: upOps.map((o) => ({ id: o.id, title: o.title, file: 'docs/requisitos/02-OpsCon.md' })),
       stRs: upStRs.map((s) => ({ id: s.id, need: s.need, file: 'docs/requisitos/02-StRS.md' })),
       brs: upObj.map((b) => ({ id: b.id, title: b.title, file: 'docs/requisitos/01-BRS.md' })),
@@ -473,7 +755,7 @@ function cmdImpacto(opts) {
     requiredActions: [
       '1. Actualizar primero OpsCon (02-OpsCon.md) y StRS (02-StRS.md) si cambia el comportamiento operativo.',
       '2. Actualizar 04-SRS.md y 05-RTM.json agregando entrada en changeHistory (CHG-XXXX).',
-      '3. Re-ejecutar pruebas QA afectadas y `autopilot ciclo auditar --strict`.',
+      '3. Re-ejecutar pruebas QA afectadas, `autopilot ciclo validar-doc todos --strict` y `autopilot ciclo auditar --strict`.',
       '4. Congelar nueva revisión con `autopilot ciclo congelar --version <vX.Y>`.',
     ],
   };
@@ -490,17 +772,19 @@ function cmdImpacto(opts) {
 }
 
 function printHelp() {
-  console.log('Uso: node iso-lifecycle-cli.mjs <mapa|iniciar|auditar|congelar|impacto> [opciones]');
-  console.log('  mapa     [--stage <E0..E7>] [--ciclo <macro|meso|micro>] [--json]  Muestra jerarquía de las 46 skills');
-  console.log('  iniciar  [--dir <ruta>] [--incremento <INC-01>] [--con-syrs]        Crea docs/requisitos/ (BRS, ConOps, StRS, OpsCon, SRS, RTM)');
-  console.log('  auditar  [--dir <ruta>] [--strict] [--json]                       Valida Regla 1 (derivación), Regla 3 (detalle progresivo) e ISO 29148');
-  console.log('  congelar --version <v1.0> [--dir <ruta>] [--json]                 Congela línea base con hashes SHA-256');
-  console.log('  impacto  <ID> [--dir <ruta>] [--json]                             Calcula propagación ascendente (Regla 2) e impacto QA');
+  console.log('Uso: node iso-lifecycle-cli.mjs <mapa|iniciar|validar-doc|auditar|congelar|impacto> [opciones]');
+  console.log('  mapa        [--stage <E0..E7>] [--ciclo <macro|meso|micro>] [--json]  Muestra jerarquía de las 52 skills');
+  console.log('  iniciar     [--dir <ruta>] [--incremento <INC-01>] [--con-syrs]        Crea docs/requisitos/ (BRS, ConOps, StRS, OpsCon, SRS, RTM)');
+  console.log('  validar-doc <brs|conops|opscon|strs|syrs|srs|todos> [--strict] [--json] Valida estructura y calidad normativa por documento');
+  console.log('  auditar     [--dir <ruta>] [--strict] [--json]                       Valida Regla 1 (derivación), Regla 3 (detalle progresivo) e ISO 29148');
+  console.log('  congelar    --version <v1.0> [--dir <ruta>] [--json]                 Congela línea base con hashes SHA-256');
+  console.log('  impacto     <ID> [--dir <ruta>] [--json]                             Calcula propagación ascendente (Regla 2) e impacto QA');
 }
 
 const opts = parseArgs(process.argv);
 if (opts.cmd === 'mapa' || opts.cmd === 'map') cmdMapa(opts);
 else if (opts.cmd === 'iniciar' || opts.cmd === 'init') cmdIniciar(opts);
+else if (opts.cmd === 'validar-doc' || opts.cmd === 'validate-doc') cmdValidarDoc(opts);
 else if (opts.cmd === 'auditar' || opts.cmd === 'audit') cmdAuditar(opts);
 else if (opts.cmd === 'congelar' || opts.cmd === 'baseline') cmdCongelar(opts);
 else if (opts.cmd === 'impacto' || opts.cmd === 'impact') cmdImpacto(opts);

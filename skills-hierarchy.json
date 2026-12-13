@@ -102,15 +102,21 @@
     { "name": "pt", "stage": "E0", "tier": "core", "cycle": "TRANSVERSAL" },
     { "name": "iniciar-toolkit", "stage": "E0", "tier": "core", "cycle": "TRANSVERSAL" },
 
+    { "name": "spec-brs", "stage": "E1", "tier": "core", "cycle": "MACRO" },
+    { "name": "spec-conops", "stage": "E1", "tier": "core", "cycle": "MACRO" },
     { "name": "repo-playbook", "stage": "E1", "tier": "core", "cycle": "MACRO" },
     { "name": "crear-plan-maestro", "stage": "E1", "tier": "core", "cycle": "MACRO" },
 
+    { "name": "spec-opscon", "stage": "E2", "tier": "core", "cycle": "MESO" },
+    { "name": "spec-strs", "stage": "E2", "tier": "core", "cycle": "MESO" },
     { "name": "generador-requerimientos-csv", "stage": "E2", "tier": "core", "cycle": "MESO" },
     { "name": "screen-spec-architect", "stage": "E2", "tier": "core", "cycle": "MESO" },
 
+    { "name": "spec-syrs", "stage": "E3", "tier": "core", "cycle": "MACRO" },
     { "name": "infra-as-is-to-be", "stage": "E3", "tier": "core", "cycle": "MACRO" },
     { "name": "cl-flare", "stage": "E3", "tier": "core", "cycle": "MACRO" },
 
+    { "name": "spec-srs", "stage": "E4", "tier": "core", "cycle": "MESO" },
     { "name": "routes-architect", "stage": "E4", "tier": "core", "cycle": "MESO" },
     { "name": "db-guardian", "stage": "E4", "tier": "core", "cycle": "MESO" },
     { "name": "support-db", "stage": "E4", "tier": "specialist", "cycle": "MESO" },

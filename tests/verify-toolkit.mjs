@@ -1133,6 +1133,47 @@ try {
     && isoImpact.upwardPropagation.stRs.some((s) => s.id === 'STRS-01')
     && isoImpact.upwardPropagation.opsCon.some((o) => o.id === 'OPS-01')
     && isoImpact.upwardPropagation.brs.some((b) => b.id === 'OBJ-01'));
+
+  // 7.25 Prueba real de validar-doc (6 documentos ISO) + integración en pt-cli.mjs gate
+  const isoDocsDir = path.join(tmpRoot, 'iso-docs-app');
+  fs.mkdirSync(path.join(isoDocsDir, 'tests'), { recursive: true });
+  fs.writeFileSync(path.join(isoDocsDir, 'tests', 'solicitudes.spec.ts'), "it('ok', () => { expect(1 + 1).toBe(2); });\n", 'utf8');
+  execFileSync(process.execPath, [isoScript, 'iniciar', '--dir', isoDocsDir, '--incremento', 'INC-01', '--con-syrs'], { stdio: 'pipe' });
+  const valAllOk = JSON.parse(execFileSync(process.execPath, [isoScript, 'validar-doc', 'todos', '--dir', isoDocsDir, '--strict', '--json'], { encoding: 'utf8' }));
+  const ptGateIsoOk = JSON.parse(execFileSync(process.execPath, [ptScript, 'gate', '--dir', isoDocsDir, '--strict', '--json'], { encoding: 'utf8' }));
+
+  // Contaminar BRS con sesgo técnico, quitar MoE de StRS e inyectar [TBD-CRITICO] en SRS
+  fs.writeFileSync(path.join(isoDocsDir, 'docs', 'requisitos', '01-BRS.md'), '# BRS\nOBJ-01\nKPI-01\nBR-01\nIn-Scope\nOut-of-Scope\nCREATE TABLE users (id int);\n', 'utf8');
+  fs.writeFileSync(path.join(isoDocsDir, 'docs', 'requisitos', '02-StRS.md'), '# StRS\nSTK-01\nSTRS-01 sin criterio medible\n', 'utf8');
+  fs.writeFileSync(path.join(isoDocsDir, 'docs', 'requisitos', '04-SRS.md'), '# SRS\nRF-01 DEBE validar.\nRNF-01 <= 200 ms.\nDado a Cuando b Entonces c\n[TBD-CRITICO] definir regla.\n', 'utf8');
+
+  let valBlockedDirty = false;
+  try {
+    execFileSync(process.execPath, [isoScript, 'validar-doc', 'todos', '--dir', isoDocsDir, '--strict'], { stdio: 'pipe' });
+  } catch {
+    valBlockedDirty = true;
+  }
+  const valDirtyJson = JSON.parse(execFileSync(process.execPath, [isoScript, 'validar-doc', 'todos', '--dir', isoDocsDir, '--json'], { encoding: 'utf8' }));
+
+  let ptGateIsoBlocked = false;
+  try {
+    execFileSync(process.execPath, [ptScript, 'gate', '--dir', isoDocsDir, '--strict'], { stdio: 'pipe' });
+  } catch {
+    ptGateIsoBlocked = true;
+  }
+
+  check('Integración iso-lifecycle-cli.mjs validar-doc: aprueba los 6 documentos limpios y bloquea sesgo técnico (BRS), falta de MoE (StRS) y [TBD-CRITICO] (SRS)',
+    valAllOk.passed === true
+    && valAllOk.documents.length === 6
+    && valAllOk.documents.every((d) => d.status === 'PASS')
+    && valBlockedDirty === true
+    && valDirtyJson.errors.some((e) => e.includes('DOC-BRS-TECH'))
+    && valDirtyJson.errors.some((e) => e.includes('DOC-STRS-MOE'))
+    && valDirtyJson.errors.some((e) => e.includes('DOC-SRS-TBD')));
+  check('Integración pt-cli.mjs gate + iso-lifecycle: aprueba ciclo limpio y bloquea automáticamente si docs/requisitos/ tiene incumplimientos ISO',
+    ptGateIsoOk.passed === true
+    && ptGateIsoOk.checks.some((c) => c.id === 'iso-lifecycle' && c.passed === true)
+    && ptGateIsoBlocked === true);
 } finally {
   fs.rmSync(tmpRoot, { recursive: true, force: true });
 }

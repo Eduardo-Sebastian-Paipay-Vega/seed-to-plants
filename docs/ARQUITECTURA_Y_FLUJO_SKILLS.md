@@ -1,6 +1,6 @@
 # 🗺️ Arquitectura, Flujo Natural y Auditoría Completa de Skills
 
-> **Inventario auditado:** **46 skills propias** (`.claude/skills/`) + **24 skills externas oficiales de Cloudflare** (`external/cloudflare-skills/`, read-only) = **70 skills instalables** + **2 librerías SDD de plantillas read-only** (`external/spec-kit` y `external/openspec`, consumidas por `/pt`).  
+> **Inventario auditado:** **52 skills propias** (`.claude/skills/`) + **24 skills externas oficiales de Cloudflare** (`external/cloudflare-skills/`, read-only) = **76 skills instalables** + **2 librerías SDD de plantillas read-only** (`external/spec-kit` y `external/openspec`, consumidas por `/pt`).  
 > **Objetivo:** Ordenar el ecosistema por **necesidad real**, transparentar qué skills alimentan a qué otras skills (grafo de artefactos), y separar con honestidad qué es **Core**, qué es **Especialista**, qué es **Micro-patrón UI** y qué son **Atajos/Wrappers candidatos a consolidar**.
 
 ---
@@ -14,10 +14,10 @@
 flowchart TD
     E0["⚡ E0 · Transversal: /pt + /iniciar-toolkit<br/>(Contexto + Orquestación sin alucinaciones)"]
 
-    E1["1️⃣ E1 · Estrategia y Operación Global [MACRO]<br/>BRS + ConOps + Glosario<br/>(/repo-playbook · /crear-plan-maestro)"]
-    E2["2️⃣ E2 · Necesidades y Escenarios [MESO]<br/>StRS + OpsCon<br/>(/generador-requerimientos-csv · /screen-spec-architect)"]
-    E3["3️⃣ E3 · Sistema Integrado [MACRO · opcional en SW puro]<br/>SyRS<br/>(/infra-as-is-to-be · /cl-flare)"]
-    E4["4️⃣ E4 · Requisitos SW y Calidad [MESO]<br/>SRS + ISO/IEC 25010:2023 + Contratos<br/>(/routes-architect · /db-guardian · /design-tokens-source · /screen-designer-sdd)"]
+    E1["1️⃣ E1 · Estrategia y Operación Global [MACRO]<br/>BRS + ConOps + Glosario<br/>(/spec-brs · /spec-conops · /repo-playbook · /crear-plan-maestro)"]
+    E2["2️⃣ E2 · Necesidades y Escenarios [MESO]<br/>StRS + OpsCon<br/>(/spec-opscon · /spec-strs · /generador-requerimientos-csv · /screen-spec-architect)"]
+    E3["3️⃣ E3 · Sistema Integrado [MACRO · opcional en SW puro]<br/>SyRS<br/>(/spec-syrs · /infra-as-is-to-be · /cl-flare)"]
+    E4["4️⃣ E4 · Requisitos SW y Calidad [MESO]<br/>SRS + ISO/IEC 25010:2023 + Contratos<br/>(/spec-srs · /routes-architect · /db-guardian · /design-tokens-source · /screen-designer-sdd)"]
     E5["5️⃣ E5 · Trazabilidad e Inspección [MESO]<br/>RTM (05-RTM.json) + Auditoría ISO 29148<br/>(autopilot ciclo auditar --strict · /appsec-engineering · /engineering-qa · /mock-free-audit)"]
     E6["6️⃣ E6 · Línea Base y Construcción [MESO/MICRO]<br/>Requirements Baseline (SHA-256) + Código Real<br/>(autopilot ciclo congelar · /backend-architect · /screen-builder-sdd · Landing)"]
     E7["7️⃣ E7 · Bucle Cíclico y Evolución [MICRO/MESO]<br/>Change Governance + Contexto + Deploy<br/>(/change-governance · /actualizar-contexto · Guías/Manuales · Staging)"]
@@ -42,27 +42,27 @@ flowchart TD
 2. **Actualización ascendente ante cambios (`ISO-005` + `autopilot ciclo impacto`):** Si un ajuste técnico altera reglas o flujos, se actualiza primero `OpsCon`/`StRS`, luego `SRS` y finalmente la `RTM` (`changeHistory` + nueva línea base).
 3. **Detalle progresivo *"justo a tiempo"* (`ISO-003`):** `BRS + ConOps` cubren el 100% macro; `OpsCon + SRS + RTM` se detallan con precisión granular (`Gherkin`, `module`, `qaVerification`) solo para el incremento `ACTIVO` (el resto queda `DIFERIDO`).
 
-### Jerarquía de las 46 Skills por Etapa Normativa (`E0..E7`)
+### Jerarquía de las 52 Skills por Etapa Normativa (`E0..E7`)
 
 <details>
 <summary><b>⚡ E0 · Orquestación y Contexto Transversal (2 skills)</b></summary>
 `/pt` *(Core)* · `/iniciar-toolkit` *(Core)*
 </details>
 <details>
-<summary><b>1️⃣ E1 · Estrategia y Operación Global — BRS + ConOps + Glosario (2 skills · Ciclo Macro)</b></summary>
-`/repo-playbook` *(Core)* · `/crear-plan-maestro` *(Core)*
+<summary><b>1️⃣ E1 · Estrategia y Operación Global — BRS + ConOps + Glosario (4 skills · Ciclo Macro)</b></summary>
+`/spec-brs` *(Core)* · `/spec-conops` *(Core)* · `/repo-playbook` *(Core)* · `/crear-plan-maestro` *(Core)*
 </details>
 <details>
-<summary><b>2️⃣ E2 · Necesidades y Escenarios de Uso — StRS + OpsCon (2 skills · Ciclo Meso)</b></summary>
-`/generador-requerimientos-csv` *(Core)* · `/screen-spec-architect` *(Core)*
+<summary><b>2️⃣ E2 · Necesidades y Escenarios de Uso — StRS + OpsCon (4 skills · Ciclo Meso)</b></summary>
+`/spec-opscon` *(Core)* · `/spec-strs` *(Core)* · `/generador-requerimientos-csv` *(Core)* · `/screen-spec-architect` *(Core)*
 </details>
 <details>
-<summary><b>3️⃣ E3 · Sistema Integrado — SyRS condicional (2 skills · Ciclo Macro)</b></summary>
-`/infra-as-is-to-be` *(Core)* · `/cl-flare` *(Core · orquesta 24 skills externas Cloudflare)*
+<summary><b>3️⃣ E3 · Sistema Integrado — SyRS condicional (3 skills · Ciclo Macro)</b></summary>
+`/spec-syrs` *(Core)* · `/infra-as-is-to-be` *(Core)* · `/cl-flare` *(Core · orquesta 24 skills externas Cloudflare)*
 </details>
 <details>
-<summary><b>4️⃣ E4 · Requisitos SW, Calidad ISO 25010 y Contratos (6 skills · Ciclo Meso)</b></summary>
-`/routes-architect` *(Core)* · `/db-guardian` *(Core)* · `/support-db` *(Especialista)* · `/diccionario-datos` *(Especialista)* · `/design-tokens-source` *(Core)* · `/screen-designer-sdd` *(Core)*
+<summary><b>4️⃣ E4 · Requisitos SW, Calidad ISO 25010 y Contratos (7 skills · Ciclo Meso)</b></summary>
+`/spec-srs` *(Core)* · `/routes-architect` *(Core)* · `/db-guardian` *(Core)* · `/support-db` *(Especialista)* · `/diccionario-datos` *(Especialista)* · `/design-tokens-source` *(Core)* · `/screen-designer-sdd` *(Core)*
 </details>
 <details>
 <summary><b>5️⃣ E5 · Trazabilidad Bidireccional e Inspección — RTM + Calidad (3 skills · Ciclo Meso/Micro)</b></summary>

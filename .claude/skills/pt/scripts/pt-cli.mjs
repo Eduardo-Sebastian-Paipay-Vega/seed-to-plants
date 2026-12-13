@@ -129,6 +129,12 @@ function inspectProject(targetDir) {
     designTokens: check('docs/diseno/design-tokens.json'),
     dbDictionary: check('docs/bd/DICCIONARIO_BD.md'),
     changeRegistry: check('docs/cambios/change-registry.json'),
+    isoBrs: check('docs/requisitos/01-BRS.md'),
+    isoConOps: check('docs/requisitos/01-ConOps.md'),
+    isoOpsCon: check('docs/requisitos/02-OpsCon.md'),
+    isoStRs: check('docs/requisitos/02-StRS.md'),
+    isoSyRs: check('docs/requisitos/03-SyRS.md'),
+    isoSrs: check('docs/requisitos/04-SRS.md'),
     isoBrsConOps: check('docs/requisitos/01-BRS.md') && check('docs/requisitos/01-ConOps.md'),
     isoRtm: check('docs/requisitos/05-RTM.json'),
     isoBaseline: check('docs/requisitos/baselines/current-baseline.json'),
@@ -302,6 +308,46 @@ function runSubAuditor(id, scriptRelPath, args) {
   }
 }
 
+function runIsoLifecycleAuditor(targetDir) {
+  const rtmPath = path.join(targetDir, 'docs', 'requisitos', '05-RTM.json');
+  if (!fs.existsSync(rtmPath)) return null;
+  const scriptPath = path.join(TOOLKIT_ROOT, 'scripts', 'iso-lifecycle-cli.mjs');
+  if (!fs.existsSync(scriptPath)) return null;
+
+  const findings = [];
+  for (const args of [['auditar', '--dir', targetDir, '--json'], ['validar-doc', 'todos', '--dir', targetDir, '--json']]) {
+    try {
+      const raw = execFileSync(process.execPath, [scriptPath, ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+      const parsed = JSON.parse(raw);
+      for (const errMsg of parsed.errors || []) {
+        const codeMatch = errMsg.match(/^\[([A-Z0-9-]+)\]/);
+        findings.push({
+          rule: codeMatch ? codeMatch[1] : 'ISO-GATE',
+          severity: 'HIGH',
+          file: args[0] === 'auditar' ? 'docs/requisitos/05-RTM.json' : 'docs/requisitos/',
+          line: 1,
+          message: errMsg,
+        });
+      }
+    } catch (err) {
+      findings.push({
+        rule: 'ISO-ERR',
+        severity: 'HIGH',
+        file: 'docs/requisitos/',
+        line: 1,
+        message: err.message,
+      });
+    }
+  }
+  return {
+    id: 'iso-lifecycle',
+    available: true,
+    passed: findings.length === 0,
+    criticalOrHighCount: findings.length,
+    findings,
+  };
+}
+
 function cmdGate(opts) {
   const checks = [
     runSubAuditor('backend-architect', '.claude/skills/backend-architect/scripts/backend-cli.mjs', ['audit', '--dir', opts.dir, '--json']),
@@ -309,6 +355,8 @@ function cmdGate(opts) {
     runSubAuditor('engineering-qa', '.claude/skills/engineering-qa/scripts/qa-cli.mjs', ['audit', '--dir', opts.dir, '--json']),
     runSubAuditor('mock-free-audit', '.claude/skills/mock-free-audit/scripts/scan-mocks.mjs', [opts.dir, '--json']),
   ];
+  const isoCheck = runIsoLifecycleAuditor(opts.dir);
+  if (isoCheck) checks.push(isoCheck);
 
   const totalCriticalOrHigh = checks.reduce((acc, c) => acc + c.criticalOrHighCount, 0);
   const passed = checks.every((c) => c.passed);
