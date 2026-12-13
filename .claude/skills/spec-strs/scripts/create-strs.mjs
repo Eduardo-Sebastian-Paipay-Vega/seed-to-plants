@@ -28,7 +28,7 @@ for (let i = 0; i < args.length; i++) {
 }
 
 const res = createComponentArtifacts(opts.dir, 'strs', opts);
-const validation = opts.verify ? validateSingleDoc(path.join(opts.dir, 'docs', 'requisitos'), 'strs', null, { explicit: true }) : null;
+const validation = opts.verify ? validateSingleDoc(opts.dir, 'strs', null, { explicit: true }) : null;
 
 if (opts.json) {
   console.log(JSON.stringify({ ...res, validation }, null, 2));

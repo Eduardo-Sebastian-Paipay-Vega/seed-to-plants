@@ -32,7 +32,7 @@ for (let i = 0; i < args.length; i++) {
 
 const comp = opts.id ? 'esc' : 'opscon';
 const res = createComponentArtifacts(opts.dir, comp, opts);
-const validation = opts.verify ? validateSingleDoc(path.join(opts.dir, 'docs', 'requisitos'), 'opscon', null, { explicit: true }) : null;
+const validation = opts.verify ? validateSingleDoc(opts.dir, 'opscon', null, { explicit: true }) : null;
 
 if (opts.json) {
   console.log(JSON.stringify({ ...res, validation }, null, 2));

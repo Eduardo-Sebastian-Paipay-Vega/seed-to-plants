@@ -1,6 +1,16 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import {
+  RF_STATES,
+  CANONICAL_STAKEHOLDER_HEADERS,
+  CANONICAL_RTM_HEADERS,
+  serializeCsvRow,
+  parseCsv,
+  parseYamlFrontmatter,
+  updateYamlFrontmatter,
+  validateReferentialIntegrity,
+} from './iso-referential-validator.mjs';
 
 export const TOKEN_CEILINGS = {
   glossary: 1800,
@@ -106,16 +116,17 @@ function buildRfMarkdown(rf) {
     '---',
     `id: ${rf.id}`,
     `title: ${rf.title}`,
-    `status: ${rf.status || 'approved'}`,
+    `rationale: ${rf.rationale || 'Garantizar operación trazable y verificable alineada al objetivo de negocio.'}`,
+    `status: ${rf.status || 'draft'}`,
     `priority: ${rf.priority || 'high'}`,
     `source_brs: ${rf.sourceBrs || 'OBJ-01'}`,
     `opscon_ref: ${rf.opsconRef || 'ESC-001'}`,
-    `stakeholders: [${(rf.stakeholders || ['SOLICITANTE', 'OPERADOR']).join(', ')}]`,
+    `stakeholders: [${(rf.stakeholders || ['STK-01', 'STK-02']).join(', ')}]`,
     'contracts:',
-    `  api: ${rf.api || 'POST /api/v1/requests'}`,
+    `  api: ${rf.api || 'TBD'}`,
     `  schema: ${rf.schema || 'ServiceRequestResult'}`,
     `rnf_refs: [${(rf.rnfRefs || ['RNF-PERF-01', 'RNF-SEC-01']).join(', ')}]`,
-    'verification: test',
+    `verification: ${rf.verification || 'test'}`,
     `feature_file: ${rf.featureFile || `docs/requirements/04-verification/features/${rf.id}.feature`}`,
     '---',
     '',
@@ -156,11 +167,11 @@ function buildFeatureContent(rf) {
 
 function buildRtmCsvLine(rf) {
   const rnfs = (rf.rnfRefs || ['RNF-PERF-01', 'RNF-SEC-01']).join('|');
-  const ep = rf.api || 'POST /api/v1/requests';
-  const mod = rf.module || `src/modules/${slugify(rf.title)}/handler.ts`;
-  const testFile = rf.testFile || `docs/requirements/04-verification/features/${rf.id}.feature`;
-  const status = rf.status || 'approved';
-  return `${rf.id},${rf.sourceBrs || 'OBJ-01'},${rf.opsconRef || 'ESC-001'},"${rnfs}",${ep},${mod},${testFile},${status}`;
+  const ep = rf.api || 'TBD';
+  const mod = rf.module || 'TBD';
+  const testFile = rf.testFile || 'TBD';
+  const status = rf.status || 'draft';
+  return serializeCsvRow([rf.id, rf.sourceBrs || 'OBJ-01', rf.opsconRef || 'ESC-001', rnfs, ep, mod, testFile, status]);
 }
 
 function renderIndexMd(catalog) {
@@ -273,9 +284,9 @@ export function createComponentArtifacts(targetDir, component, opts = {}) {
 
   if (runAll || comp === 'strs') {
     const csv = [
-      'stakeholder_id,role_name,rbac_role,category,visibility,primary_need,moe_acceptance',
-      'STK-01,Usuario Solicitante,USER,Operativo,Directo,Registrar y consultar trámites en línea,>= 95% de envíos en <= 3 min sin soporte',
-      'STK-02,Mesa de Soporte,SUPPORT,Soporte,Invisible,Diagnosticar estado de solicitudes,>= 98% de consultas resueltas en <= 15 s',
+      serializeCsvRow(CANONICAL_STAKEHOLDER_HEADERS),
+      serializeCsvRow(['STK-01', 'SOLICITANTE', 'Usuario Solicitante', 'Operativo', 'Alto', 'Medio', '>= 95% de envíos en <= 3 min sin soporte']),
+      serializeCsvRow(['STK-02', 'OPERADOR', 'Mesa de Soporte', 'Soporte', 'Medio', 'Alto', '>= 98% de consultas resueltas en <= 15 s']),
       '',
     ].join('\n');
     const csvPath = path.join(opDir, 'stakeholders.csv');
@@ -392,13 +403,13 @@ export function createComponentArtifacts(targetDir, component, opts = {}) {
       requirements: [
         {
           id: 'RNF-PERF-01',
-          characteristic: 'Eficiencia de Desempeno',
+          characteristic: 'performance_efficiency',
           statement: 'El percentil 95 de respuesta en consulta DEBE ser <= 300 ms con 200 usuarios concurrentes.',
           verification: 'test',
         },
         {
           id: 'RNF-SEC-01',
-          characteristic: 'Seguridad',
+          characteristic: 'security',
           statement: 'Toda ruta protegida DEBE exigir sesión válida en cookie HttpOnly y autorización RBAC server-side.',
           verification: 'inspection',
         },
@@ -467,15 +478,17 @@ export function createComponentArtifacts(targetDir, component, opts = {}) {
     const rfSpec = {
       id: (opts.id || 'RF-001').toUpperCase(),
       title: opts.title || 'Registro de solicitud trazable',
-      status: 'approved',
-      priority: 'high',
+      rationale: opts.rationale || 'Garantizar operación trazable y verificable alineada al objetivo de negocio.',
+      status: opts.status || 'draft',
+      priority: opts.priority || 'high',
       sourceBrs: opts.brs || 'OBJ-01',
       opsconRef: opts.esc || 'ESC-001',
       stakeholders: ['STK-01', 'STK-02'],
-      api: opts.api || 'POST /api/v1/requests',
-      schema: 'ServiceRequestResult',
+      api: opts.api || 'TBD',
+      schema: opts.schema || 'ServiceRequestResult',
       rnfRefs: ['RNF-PERF-01', 'RNF-SEC-01'],
-      module: opts.module || `src/modules/${slugify(opts.title || 'requests')}/handler.ts`,
+      module: opts.module || 'TBD',
+      testFile: opts.testFile || 'TBD',
       featureFile: `docs/requirements/04-verification/features/${(opts.id || 'RF-001').toUpperCase()}.feature`,
     };
 
@@ -519,13 +532,15 @@ export function createComponentArtifacts(targetDir, component, opts = {}) {
     fs.writeFileSync(indexPath, renderIndexMd(catalog), 'utf8');
     if (!created.includes(indexPath)) created.push(indexPath);
 
-    // Sincronizar rtm.csv
+    // Sincronizar rtm.csv (RFC 4180 real)
     const rtmCsvPath = path.join(verDir, 'rtm.csv');
-    const csvHeader = 'req_id,brs_id,opscon_id,rnf_ids,api_endpoint,code_module,test_file,status';
+    const csvHeader = serializeCsvRow(CANONICAL_RTM_HEADERS);
     let lines = [csvHeader];
     if (fs.existsSync(rtmCsvPath) && !force) {
-      lines = fs.readFileSync(rtmCsvPath, 'utf8').split(/\r?\n/).filter(Boolean);
-      if (lines.length === 0) lines = [csvHeader];
+      const parsedCsv = parseCsv(fs.readFileSync(rtmCsvPath, 'utf8'));
+      if (parsedCsv.valid && parsedCsv.rawRows.length > 0) {
+        lines = parsedCsv.rawRows.map((r) => serializeCsvRow(r));
+      }
     }
     const newRow = buildRtmCsvLine(rfSpec);
     const rowIdx = lines.findIndex((l, i) => i > 0 && l.startsWith(`${rfSpec.id},`));
@@ -536,7 +551,274 @@ export function createComponentArtifacts(targetDir, component, opts = {}) {
     if (!created.includes(rtmCsvPath)) created.push(rtmCsvPath);
   }
 
+  syncDerivedRtmJson(targetDir);
   return { dir: reqAiDir, component: comp, created };
+}
+
+export function syncDerivedRtmJson(targetDir) {
+  const legacyDir = path.join(targetDir, 'docs', 'requisitos');
+  const reqAiDir = path.join(targetDir, 'docs', 'requirements');
+  if (!fs.existsSync(legacyDir) || !fs.existsSync(reqAiDir)) return null;
+
+  const rtmJsonPath = path.join(legacyDir, '05-RTM.json');
+  let rtm = {
+    version: '1.0.0',
+    activeIncrement: 'INC-01',
+    syrsConsolidated: !fs.existsSync(path.join(reqAiDir, '03-system-software', 'syrs.md')),
+    businessObjectives: [],
+    businessRequirements: [],
+    stakeholderNeeds: [{ id: 'STRS-01', stakeholderId: 'STK-01', businessObjectiveId: 'OBJ-01', need: 'Necesidad base' }],
+    operationalScenarios: [],
+    systemRequirements: [],
+    softwareRequirements: [],
+    changeHistory: [],
+  };
+  if (fs.existsSync(rtmJsonPath)) {
+    try {
+      rtm = JSON.parse(fs.readFileSync(rtmJsonPath, 'utf8'));
+    } catch { /* mantener default */ }
+  }
+
+  // Sincronizar objectives desde scope-constraints.json
+  const scopePath = path.join(reqAiDir, '01-business', 'scope-constraints.json');
+  if (fs.existsSync(scopePath)) {
+    try {
+      const sc = JSON.parse(fs.readFileSync(scopePath, 'utf8'));
+      for (const obj of sc.objectives || []) {
+        if (!rtm.businessObjectives.some((o) => o.id === obj.id)) {
+          rtm.businessObjectives.push({ id: obj.id, title: obj.smart_goal || obj.id, metric: obj.smart_goal || '' });
+        }
+      }
+    } catch { /* ignorar */ }
+  }
+
+  // Sincronizar operationalScenarios desde opscon/ESC-*.md
+  const opsDir = path.join(reqAiDir, '02-operational', 'opscon');
+  if (fs.existsSync(opsDir)) {
+    for (const f of fs.readdirSync(opsDir).filter((n) => n.endsWith('.md'))) {
+      const parsed = parseYamlFrontmatter(fs.readFileSync(path.join(opsDir, f), 'utf8'));
+      if (parsed.hasFrontmatter && parsed.data.id) {
+        const eid = parsed.data.id;
+        const stRsId = Array.isArray(parsed.data.strs_refs) && parsed.data.strs_refs[0] ? parsed.data.strs_refs[0] : 'STRS-01';
+        const actor = Array.isArray(parsed.data.actors) && parsed.data.actors[0] ? parsed.data.actors[0] : 'STK-01';
+        if (!rtm.operationalScenarios.some((o) => o.id === eid)) {
+          rtm.operationalScenarios.push({ id: eid, stRsId, title: parsed.data.title || eid, actor });
+        }
+      }
+    }
+  }
+
+  // Sincronizar softwareRequirements desde rf-catalog.json + rf/*.md + rtm.csv
+  const catalogPath = path.join(reqAiDir, '03-system-software', 'rf-catalog.json');
+  const rtmCsvPath = path.join(reqAiDir, '04-verification', 'rtm.csv');
+  const rtmRows = new Map();
+  if (fs.existsSync(rtmCsvPath)) {
+    const csv = parseCsv(fs.readFileSync(rtmCsvPath, 'utf8'));
+    if (csv.valid) csv.rows.forEach((r) => rtmRows.set(r.req_id, r));
+  }
+
+  if (fs.existsSync(catalogPath)) {
+    try {
+      const cat = JSON.parse(fs.readFileSync(catalogPath, 'utf8'));
+      for (const entry of cat.requirements || []) {
+        const rfAbs = path.join(reqAiDir, '03-system-software', 'rf', `${entry.id}.md`);
+        const fm = fs.existsSync(rfAbs) ? parseYamlFrontmatter(fs.readFileSync(rfAbs, 'utf8')).data : {};
+        const csvRow = rtmRows.get(entry.id) || {};
+        const legacyStatus = ['approved', 'implemented', 'verified'].includes(entry.status) ? 'ACTIVO' : 'EN_ESPECIFICACION';
+        const item = {
+          id: entry.id,
+          type: 'RF',
+          increment: rtm.activeIncrement || 'INC-01',
+          status: legacyStatus,
+          aiStatus: entry.status,
+          iso25010: 'Adecuacion Funcional',
+          statement: entry.title || entry.id,
+          upstreamStRs: ['STRS-01'],
+          upstreamOpsCon: [fm.opscon_ref || entry.opscon_ref || 'ESC-001'],
+          module: csvRow.code_module && csvRow.code_module !== 'TBD' ? csvRow.code_module : 'MOD-SSOT',
+          contracts: [fm.contracts?.api || csvRow.api_endpoint || 'TBD'],
+          gherkin: 'Dado un actor autorizado, Cuando ejecuta la operación, Entonces recibe resultado verificable.',
+          qaVerification: csvRow.test_file && csvRow.test_file !== 'TBD' ? csvRow.test_file : entry.feature_file,
+        };
+        const idx = (rtm.softwareRequirements || []).findIndex((r) => r.id === entry.id);
+        if (idx >= 0) rtm.softwareRequirements[idx] = { ...rtm.softwareRequirements[idx], ...item };
+        else rtm.softwareRequirements.push(item);
+      }
+    } catch { /* ignorar */ }
+  }
+
+  fs.writeFileSync(rtmJsonPath, JSON.stringify(rtm, null, 2) + '\n', 'utf8');
+  return rtmJsonPath;
+}
+
+export function transitionRfStatus(targetDir, rfIdRaw, targetStatusRaw, opts = {}) {
+  const rfId = (rfIdRaw || '').toUpperCase();
+  const targetStatus = (targetStatusRaw || '').toLowerCase();
+  const reqAiDir = path.join(targetDir, 'docs', 'requirements');
+  const sysDir = path.join(reqAiDir, '03-system-software');
+  const rfPath = path.join(sysDir, 'rf', `${rfId}.md`);
+  const verDir = path.join(reqAiDir, '04-verification');
+  const rtmCsvPath = path.join(verDir, 'rtm.csv');
+  const catalogPath = path.join(sysDir, 'rf-catalog.json');
+  const errors = [];
+
+  if (!RF_STATES.includes(targetStatus)) {
+    return { passed: false, rfId, targetStatus, errors: [`[STATE-INVALID] Estado destino inválido "${targetStatus}". Permitidos: ${RF_STATES.join(', ')}.`] };
+  }
+  if (!fs.existsSync(rfPath)) {
+    return { passed: false, rfId, targetStatus, errors: [`[STATE-NOT-FOUND] No existe ${rfPath}.`] };
+  }
+
+  let rfText = fs.readFileSync(rfPath, 'utf8');
+  const updates = {};
+  if (opts.api) updates['contracts.api'] = opts.api;
+  if (opts.schema) updates['contracts.schema'] = opts.schema;
+  if (Object.keys(updates).length > 0) {
+    rfText = updateYamlFrontmatter(rfText, updates);
+    fs.writeFileSync(rfPath, rfText, 'utf8');
+  }
+
+  // Actualizar rtm.csv si se pasan --api, --module o --test-file
+  let rtmRows = [];
+  if (fs.existsSync(rtmCsvPath)) {
+    const parsedCsv = parseCsv(fs.readFileSync(rtmCsvPath, 'utf8'));
+    if (parsedCsv.valid) rtmRows = parsedCsv.rows;
+  }
+  let rtmRow = rtmRows.find((r) => r.req_id === rfId);
+  if (rtmRow && (opts.api || opts.module || opts.testFile)) {
+    if (opts.api) rtmRow.api_endpoint = opts.api;
+    if (opts.module) rtmRow.code_module = opts.module;
+    if (opts.testFile) rtmRow.test_file = opts.testFile;
+    const csvLines = [serializeCsvRow(CANONICAL_RTM_HEADERS), ...rtmRows.map((r) => serializeCsvRow(CANONICAL_RTM_HEADERS.map((h) => r[h] ?? '')))];
+    fs.writeFileSync(rtmCsvPath, csvLines.join('\n') + '\n', 'utf8');
+  }
+
+  const parsedRf = parseYamlFrontmatter(rfText);
+  const fm = parsedRf.data;
+  const currentStatus = (fm.status || 'draft').toLowerCase();
+  const curIdx = RF_STATES.indexOf(currentStatus);
+  const tgtIdx = RF_STATES.indexOf(targetStatus);
+
+  if (tgtIdx !== curIdx && tgtIdx !== curIdx + 1) {
+    return {
+      passed: false,
+      rfId,
+      from: currentStatus,
+      to: targetStatus,
+      errors: [`[STATE-INVALID-JUMP] Transición no permitida "${currentStatus} -> ${targetStatus}". Orden obligatorio: ${RF_STATES.join(' -> ')}.`],
+    };
+  }
+
+  // Evaluar compuerta de entrada al estado destino
+  if (targetStatus === 'specified' || tgtIdx >= 1) {
+    if (!fm.rationale || /^TBD$/i.test(String(fm.rationale).trim())) {
+      errors.push(`[GATE-SPECIFIED] ${rfId} exige rationale no vacío.`);
+    }
+    const scopePath = path.join(reqAiDir, '01-business', 'scope-constraints.json');
+    if (fs.existsSync(scopePath)) {
+      const sc = JSON.parse(fs.readFileSync(scopePath, 'utf8'));
+      const objs = new Set([...(sc.objectives || []).map((o) => o.id), ...(sc.business_requirements || []).map((b) => b.id)]);
+      if (!objs.has(fm.source_brs)) errors.push(`[GATE-SPECIFIED] source_brs="${fm.source_brs}" no existe en scope-constraints.json.`);
+    }
+    const opsDir = path.join(reqAiDir, '02-operational', 'opscon');
+    const opsFiles = fs.existsSync(opsDir) ? fs.readdirSync(opsDir).filter((n) => n.endsWith('.md')) : [];
+    if (!fm.opscon_ref || !opsFiles.some((f) => f.toUpperCase().startsWith(String(fm.opscon_ref).toUpperCase()))) {
+      errors.push(`[GATE-SPECIFIED] opscon_ref="${fm.opscon_ref}" no existe en 02-operational/opscon/.`);
+    }
+    if (!/\bRN-[A-Z0-9.-]+\b/.test(parsedRf.body)) {
+      errors.push(`[GATE-SPECIFIED] ${rfId}.md debe incluir al menos una regla de negocio RN-XXX.1.`);
+    }
+    if (!/Excepciones|Errores/i.test(parsedRf.body)) {
+      errors.push(`[GATE-SPECIFIED] ${rfId}.md debe incluir sección de Excepciones y Errores Esperados.`);
+    }
+  }
+
+  if (targetStatus === 'contracted' || tgtIdx >= 2) {
+    const apiVal = fm.contracts && fm.contracts.api ? String(fm.contracts.api).trim() : 'TBD';
+    if (!apiVal || /^TBD$/i.test(apiVal)) {
+      errors.push(`[GATE-CONTRACTED] ${rfId} exige contracts.api distinto de TBD.`);
+    } else {
+      const apiPath = apiVal.split(/\s+/).find((p) => p.startsWith('/')) || apiVal;
+      const openapiPath = path.join(sysDir, 'contracts', 'openapi.yaml');
+      const openapiTxt = fs.existsSync(openapiPath) ? fs.readFileSync(openapiPath, 'utf8') : '';
+      if (!openapiTxt.includes(apiPath)) {
+        errors.push(`[GATE-CONTRACTED] Endpoint "${apiPath}" no está declarado en contracts/openapi.yaml.`);
+      }
+    }
+    if (!Array.isArray(fm.rnf_refs) || fm.rnf_refs.length === 0) {
+      errors.push(`[GATE-CONTRACTED] ${rfId} exige al menos un rnf_refs válido.`);
+    }
+  }
+
+  if (targetStatus === 'approved' || tgtIdx >= 3) {
+    const featPath = path.join(verDir, 'features', `${rfId}.feature`);
+    if (!fs.existsSync(featPath)) {
+      errors.push(`[GATE-APPROVED] Falta ${featPath}.`);
+    } else {
+      const featTxt = fs.readFileSync(featPath, 'utf8');
+      if (!(/\b(Dado|Given)\b/i.test(featTxt) && /\b(Cuando|When)\b/i.test(featTxt) && /\b(Entonces|Then)\b/i.test(featTxt))) {
+        errors.push(`[GATE-APPROVED] ${rfId}.feature debe contener escenarios Dado/Cuando/Entonces.`);
+      }
+    }
+    const refCheck = validateReferentialIntegrity(targetDir);
+    if (!refCheck.passed) {
+      errors.push(...refCheck.errors.map((e) => `[GATE-APPROVED] ${e}`));
+    }
+  }
+
+  if (targetStatus === 'implemented' || tgtIdx >= 4) {
+    const modPath = rtmRow && rtmRow.code_module ? String(rtmRow.code_module).trim() : 'TBD';
+    if (!modPath || /^TBD$/i.test(modPath) || !fs.existsSync(path.join(targetDir, modPath))) {
+      errors.push(`[GATE-IMPLEMENTED] ${rfId} exige code_module real existente en disco (actual: "${modPath}").`);
+    }
+  }
+
+  if (targetStatus === 'verified') {
+    const testPath = rtmRow && rtmRow.test_file ? String(rtmRow.test_file).trim() : 'TBD';
+    if (!testPath || /^TBD$/i.test(testPath) || !fs.existsSync(path.join(targetDir, testPath))) {
+      errors.push(`[GATE-VERIFIED] ${rfId} exige test_file real existente en disco (actual: "${testPath}").`);
+    }
+    if (rtmRow) {
+      for (const h of CANONICAL_RTM_HEADERS) {
+        if (!rtmRow[h] || /^TBD$/i.test(String(rtmRow[h]).trim())) {
+          errors.push(`[GATE-VERIFIED] Columna "${h}" en rtm.csv para ${rfId} sigue vacía o en TBD.`);
+        }
+      }
+    }
+  }
+
+  if (errors.length > 0) {
+    return { passed: false, rfId, from: currentStatus, to: targetStatus, errors };
+  }
+
+  // Persistir nuevo estado atómicamente en RF-XXX.md, rf-catalog.json, index.md, rtm.csv y 05-RTM.json
+  const updatedRf = updateYamlFrontmatter(rfText, { status: targetStatus });
+  fs.writeFileSync(rfPath, updatedRf, 'utf8');
+
+  if (fs.existsSync(catalogPath)) {
+    const cat = JSON.parse(fs.readFileSync(catalogPath, 'utf8'));
+    const entry = (cat.requirements || []).find((r) => r.id === rfId);
+    if (entry) {
+      entry.status = targetStatus;
+      entry.est_tokens = estimateTokens(updatedRf);
+    }
+    fs.writeFileSync(catalogPath, JSON.stringify(cat, null, 2) + '\n', 'utf8');
+    fs.writeFileSync(path.join(sysDir, 'index.md'), renderIndexMd(cat), 'utf8');
+  }
+
+  if (rtmRow) {
+    rtmRow.status = targetStatus;
+    const csvLines = [serializeCsvRow(CANONICAL_RTM_HEADERS), ...rtmRows.map((r) => serializeCsvRow(CANONICAL_RTM_HEADERS.map((h) => r[h] ?? '')))];
+    fs.writeFileSync(rtmCsvPath, csvLines.join('\n') + '\n', 'utf8');
+  }
+
+  syncDerivedRtmJson(targetDir);
+  let baselineFile = null;
+  if (targetStatus === 'verified') {
+    baselineFile = syncGovernanceBaseline(targetDir, opts.version || `verified-${rfId}`);
+  }
+
+  return { passed: true, rfId, from: currentStatus, to: targetStatus, baselineFile, errors: [] };
 }
 
 export function syncGovernanceBaseline(targetDir, version = '1.0.0') {
@@ -544,6 +826,18 @@ export function syncGovernanceBaseline(targetDir, version = '1.0.0') {
   if (!fs.existsSync(reqAiDir)) return null;
   const govDir = path.join(reqAiDir, '00-governance');
   fs.mkdirSync(govDir, { recursive: true });
+
+  const chgPath = path.join(govDir, 'CHANGELOG-REQ.md');
+  const entry = `- **${new Date().toISOString().slice(0, 10)} · ${version}:** Línea base congelada.\n`;
+  if (fs.existsSync(chgPath)) {
+    const prev = fs.readFileSync(chgPath, 'utf8');
+    if (!prev.includes(`· ${version}:`)) fs.writeFileSync(chgPath, prev + entry, 'utf8');
+  } else {
+    fs.writeFileSync(chgPath, `# CHANGELOG-REQ — Historial de Requisitos\n\n${entry}`, 'utf8');
+  }
+  const changelogEntryCount = fs.readFileSync(chgPath, 'utf8')
+    .split(/\r?\n/)
+    .filter((l) => /^\s*-\s+\*\*/.test(l)).length;
 
   const artifacts = {};
   const walk = (dir) => {
@@ -562,20 +856,12 @@ export function syncGovernanceBaseline(targetDir, version = '1.0.0') {
   const baseline = {
     version,
     frozenAt: new Date().toISOString(),
+    changelogEntryCount,
     tokenBudgetPerTurn: { min: 4000, max: TOKEN_CEILINGS.turnContextPack },
     artifacts,
   };
   const basePath = path.join(govDir, 'baseline.json');
   fs.writeFileSync(basePath, JSON.stringify(baseline, null, 2) + '\n', 'utf8');
-
-  const chgPath = path.join(govDir, 'CHANGELOG-REQ.md');
-  const entry = `- **${new Date().toISOString().slice(0, 10)} · ${version}:** Línea base congelada (${Object.keys(artifacts).length} artefactos verificados).\n`;
-  if (fs.existsSync(chgPath)) {
-    const prev = fs.readFileSync(chgPath, 'utf8');
-    if (!prev.includes(`· ${version}:`)) fs.writeFileSync(chgPath, prev + entry, 'utf8');
-  } else {
-    fs.writeFileSync(chgPath, `# CHANGELOG-REQ — Historial de Requisitos\n\n${entry}`, 'utf8');
-  }
   return basePath;
 }
 
@@ -601,6 +887,10 @@ export function auditTokenBudgets(targetDir) {
 
   if (fs.existsSync(path.join(reqAiDir, '00-governance', 'glossary.json'))) {
     checkBudget('Glossary', ['00-governance/glossary.json'], measure('00-governance/glossary.json'), TOKEN_CEILINGS.glossary);
+  }
+  if (fs.existsSync(path.join(reqAiDir, '00-governance', 'baseline.json'))) {
+    const t = measure('00-governance/baseline.json') + measure('00-governance/CHANGELOG-REQ.md');
+    checkBudget('Governance Bundle', ['00-governance/baseline.json', '00-governance/CHANGELOG-REQ.md'], t, TOKEN_CEILINGS.governance);
   }
   if (fs.existsSync(path.join(reqAiDir, '01-business', 'brs.md'))) {
     const t = measure('01-business/brs.md') + measure('01-business/scope-constraints.json');
@@ -641,6 +931,17 @@ export function auditTokenBudgets(targetDir) {
     for (const f of fs.readdirSync(rfDir).filter((n) => n.endsWith('.md'))) {
       const rel = `03-system-software/rf/${f}`;
       checkBudget(`Ficha ${f}`, [rel], measure(rel), TOKEN_CEILINGS.rfCard);
+    }
+  }
+
+  const contractsDir = path.join(reqAiDir, '03-system-software', 'contracts');
+  if (fs.existsSync(contractsDir)) {
+    for (const f of fs.readdirSync(contractsDir)) {
+      const abs = path.join(contractsDir, f);
+      if (fs.statSync(abs).isFile()) {
+        const rel = `03-system-software/contracts/${f}`;
+        checkBudget(`Contract ${f}`, [rel], measure(rel), TOKEN_CEILINGS.contractFile);
+      }
     }
   }
 
@@ -688,12 +989,19 @@ export function buildTaskContextPack(targetDir, rfIds = []) {
     addIfExists(`04-verification/features/${rfId}.feature`);
     const rfAbs = path.join(reqAiDir, '03-system-software', 'rf', `${rfId}.md`);
     if (fs.existsSync(rfAbs)) {
-      const m = fs.readFileSync(rfAbs, 'utf8').match(/opscon_ref:\s*([A-Z0-9-]+)/i);
-      if (m) {
-        const escPrefix = m[1].toUpperCase();
+      const parsed = parseYamlFrontmatter(fs.readFileSync(rfAbs, 'utf8'));
+      const fm = parsed.data || {};
+      if (fm.opscon_ref) {
+        const escPrefix = String(fm.opscon_ref).toUpperCase();
         for (const ef of escFiles) {
           if (ef.toUpperCase().startsWith(escPrefix)) addIfExists(`02-operational/opscon/${ef}`);
         }
+      }
+      if (fm.contracts && fm.contracts.api && !/^TBD$/i.test(String(fm.contracts.api))) {
+        addIfExists('03-system-software/contracts/openapi.yaml');
+      }
+      if (fm.contracts && fm.contracts.schema && !/^TBD$/i.test(String(fm.contracts.schema))) {
+        addIfExists('03-system-software/contracts/schema.sql');
       }
     }
   }
@@ -737,9 +1045,14 @@ export function validateAiRequirementsDoc(targetDir, docKey) {
   } else if (docKey === 'strs') {
     const csvPath = path.join(reqAiDir, '02-operational', 'stakeholders.csv');
     if (fs.existsSync(csvPath)) {
-      const firstLine = fs.readFileSync(csvPath, 'utf8').split(/\r?\n/)[0] || '';
-      if (!firstLine.includes('stakeholder_id') || !firstLine.includes('moe_acceptance')) {
-        errors.push('[DOC-STRS-AI] stakeholders.csv debe incluir columnas stakeholder_id y moe_acceptance.');
+      const csv = parseCsv(fs.readFileSync(csvPath, 'utf8'));
+      if (!csv.valid) {
+        errors.push(csv.error);
+      } else {
+        const ok = CANONICAL_STAKEHOLDER_HEADERS.every((h, i) => csv.headers[i] === h);
+        if (!ok || csv.headers.length !== CANONICAL_STAKEHOLDER_HEADERS.length) {
+          errors.push(`[DOC-STRS-AI] stakeholders.csv debe incluir columnas: ${CANONICAL_STAKEHOLDER_HEADERS.join(',')}`);
+        }
       }
     }
   } else if (docKey === 'opscon') {
@@ -758,14 +1071,14 @@ export function validateAiRequirementsDoc(targetDir, docKey) {
       errors.push('[DOC-SYRS-AI] system-interfaces.yaml debe definir protocol:.');
     }
   } else if (docKey === 'srs') {
+    const refRes = validateReferentialIntegrity(targetDir);
+    errors.push(...refRes.errors);
+    warnings.push(...refRes.warnings);
+
     const rfDir = path.join(reqAiDir, '03-system-software', 'rf');
     if (fs.existsSync(rfDir)) {
       for (const f of fs.readdirSync(rfDir).filter((n) => n.endsWith('.md'))) {
         const abs = path.join(rfDir, f);
-        const txt = fs.readFileSync(abs, 'utf8');
-        if (!/^---\r?\n[\s\S]*?\r?\n---/.test(txt)) {
-          errors.push(`[DOC-SRS-AI] docs/requirements/03-system-software/rf/${f} debe iniciar con YAML frontmatter.`);
-        }
         if (estimateTokens(abs) > TOKEN_CEILINGS.rfCard) {
           errors.push(`[DOC-TOKEN-LIMIT] docs/requirements/03-system-software/rf/${f} excede ${TOKEN_CEILINGS.rfCard} tokens.`);
         }

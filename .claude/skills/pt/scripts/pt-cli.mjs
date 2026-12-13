@@ -13,7 +13,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const TOOLKIT_ROOT = path.resolve(__dirname, '..', '..', '..', '..');
@@ -46,6 +46,7 @@ function parseArgs(argv) {
     max: 5,
     status: '',
     note: '',
+    rf: '',
   };
   const raw = argv.slice(2);
   if (raw.length > 0 && !raw[0].startsWith('-')) {
@@ -58,6 +59,7 @@ function parseArgs(argv) {
     else if (a === '--max' && raw[i + 1]) opts.max = Math.max(1, parseInt(raw[++i], 10) || 5);
     else if (a === '--status' && raw[i + 1]) opts.status = raw[++i].toUpperCase();
     else if (a === '--note' && raw[i + 1]) opts.note = raw[++i];
+    else if (a === '--rf' && raw[i + 1]) opts.rf = raw[++i];
     else if (a === '--json') opts.json = true;
     else if (a === '--strict') opts.strict = true;
     else if (a === '-h' || a === '--help') opts.cmd = 'help';
@@ -310,13 +312,20 @@ function runSubAuditor(id, scriptRelPath, args) {
 }
 
 function runIsoLifecycleAuditor(targetDir) {
-  const rtmPath = path.join(targetDir, 'docs', 'requisitos', '05-RTM.json');
-  if (!fs.existsSync(rtmPath)) return null;
+  const hasSsot = fs.existsSync(path.join(targetDir, 'docs', 'requirements'));
+  const hasLegacy = fs.existsSync(path.join(targetDir, 'docs', 'requisitos', '05-RTM.json'));
+  if (!hasSsot && !hasLegacy) return null;
   const scriptPath = path.join(TOOLKIT_ROOT, 'scripts', 'iso-lifecycle-cli.mjs');
   if (!fs.existsSync(scriptPath)) return null;
 
   const findings = [];
-  for (const args of [['auditar', '--dir', targetDir, '--json'], ['validar-doc', 'todos', '--dir', targetDir, '--json']]) {
+  const passes = [
+    ['auditar', '--dir', targetDir, '--json'],
+    ['validar-doc', 'todos', '--dir', targetDir, '--json'],
+  ];
+  if (hasSsot) passes.push(['tokens', '--dir', targetDir, '--json']);
+
+  for (const args of passes) {
     try {
       const raw = execFileSync(process.execPath, [scriptPath, ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
       const parsed = JSON.parse(raw);
@@ -325,7 +334,7 @@ function runIsoLifecycleAuditor(targetDir) {
         findings.push({
           rule: codeMatch ? codeMatch[1] : 'ISO-GATE',
           severity: 'HIGH',
-          file: args[0] === 'auditar' ? 'docs/requisitos/05-RTM.json' : 'docs/requisitos/',
+          file: args[0] === 'auditar' ? (hasSsot ? 'docs/requirements/' : 'docs/requisitos/05-RTM.json') : (args[0] === 'tokens' ? 'docs/requirements/' : 'docs/requisitos/'),
           line: 1,
           message: errMsg,
         });
@@ -334,7 +343,7 @@ function runIsoLifecycleAuditor(targetDir) {
       findings.push({
         rule: 'ISO-ERR',
         severity: 'HIGH',
-        file: 'docs/requisitos/',
+        file: hasSsot ? 'docs/requirements/' : 'docs/requisitos/',
         line: 1,
         message: err.message,
       });
@@ -400,7 +409,46 @@ function cmdGate(opts) {
   if (opts.strict && !passed) process.exit(1);
 }
 
-function cmdLoop(opts) {
+async function resolveLoopContextForRfs(targetDir, rfList) {
+  if (!rfList || rfList.length === 0) return { ok: true, rfIds: [], allowed_context_files: [], context_token_budget: null };
+  const isoMod = await import(pathToFileURL(path.join(TOOLKIT_ROOT, 'scripts', 'iso-lifecycle-cli.mjs')).href);
+  const valMod = await import(pathToFileURL(path.join(TOOLKIT_ROOT, 'scripts', 'iso-referential-validator.mjs')).href);
+
+  const allowedStatuses = new Set(['approved', 'implemented', 'verified']);
+  for (const rfId of rfList) {
+    const rfPath = path.join(targetDir, 'docs', 'requirements', '03-system-software', 'rf', `${rfId}.md`);
+    if (!fs.existsSync(rfPath)) {
+      return { ok: false, error: `[PT-LOOP-RF-MISSING] No existe ${rfPath}.` };
+    }
+    const fm = valMod.parseYamlFrontmatter(fs.readFileSync(rfPath, 'utf8')).data || {};
+    if (!allowedStatuses.has(fm.status)) {
+      return {
+        ok: false,
+        error: `[PT-LOOP-RF-UNAPPROVED] ${rfId} está en status="${fm.status}". Debe estar como mínimo en "approved" (usa \`autopilot ciclo transicionar-rf ${rfId} --to ...\`).`,
+      };
+    }
+  }
+
+  const pack = isoMod.buildTaskContextPack(targetDir, rfList);
+  if (!pack.passed) {
+    return {
+      ok: false,
+      error: `[PT-LOOP-TOKEN-BUDGET] ${pack.errors.join(' ')}`,
+    };
+  }
+  return {
+    ok: true,
+    rfIds: pack.rfIds,
+    allowed_context_files: pack.files.map((f) => f.path),
+    context_token_budget: {
+      totalTokens: pack.totalTokens,
+      ceiling: pack.budget.ceiling,
+      files: pack.files,
+    },
+  };
+}
+
+async function cmdLoop(opts) {
   const action = (opts.positional[0] || 'status').toLowerCase();
   const stateDir = path.join(opts.dir, 'docs', 'pt');
   const statePath = path.join(stateDir, 'loop-state.json');
@@ -412,6 +460,13 @@ function cmdLoop(opts) {
   };
 
   if (action === 'init' || action === 'iniciar') {
+    const rfList = opts.rf ? opts.rf.split(',').map((s) => s.trim().toUpperCase()).filter(Boolean) : [];
+    const ctx = await resolveLoopContextForRfs(opts.dir, rfList);
+    if (!ctx.ok) {
+      console.error(`❌ ${ctx.error}`);
+      process.exit(1);
+    }
+
     const state = {
       version: '1.0',
       goal: opts.goal || 'Tarea autónoma /pt #auto',
@@ -421,6 +476,9 @@ function cmdLoop(opts) {
       consecutiveFailures: 0,
       circuitBreakerThreshold: 3,
       circuitBreakerTripped: false,
+      rfIds: ctx.rfIds,
+      allowed_context_files: ctx.allowed_context_files,
+      context_token_budget: ctx.context_token_budget,
       startedAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
       history: [],
@@ -448,6 +506,19 @@ function cmdLoop(opts) {
       if (opts.json) console.log(JSON.stringify(state, null, 2));
       else console.error('🛑 Circuit Breaker activado: el loop está detenido y requiere intervención humana.');
       process.exit(1);
+    }
+    const stepRfs = opts.rf
+      ? opts.rf.split(',').map((s) => s.trim().toUpperCase()).filter(Boolean)
+      : (state.rfIds || []);
+    if (stepRfs.length > 0) {
+      const ctx = await resolveLoopContextForRfs(opts.dir, stepRfs);
+      if (!ctx.ok) {
+        console.error(`❌ ${ctx.error}`);
+        process.exit(1);
+      }
+      state.rfIds = ctx.rfIds;
+      state.allowed_context_files = ctx.allowed_context_files;
+      state.context_token_budget = ctx.context_token_budget;
     }
     const stepStatus = opts.status || 'PASS';
     state.iteration += 1;
@@ -502,5 +573,5 @@ if (opts.cmd === 'context' || opts.cmd === 'contexto') cmdContext(opts);
 else if (opts.cmd === 'templates' || opts.cmd === 'plantillas') cmdTemplates(opts);
 else if (opts.cmd === 'verify' || opts.cmd === 'verificar') cmdVerify(opts);
 else if (opts.cmd === 'gate' || opts.cmd === 'compuerta') cmdGate(opts);
-else if (opts.cmd === 'loop' || opts.cmd === 'bucle') cmdLoop(opts);
+else if (opts.cmd === 'loop' || opts.cmd === 'bucle') await cmdLoop(opts);
 else printHelp();

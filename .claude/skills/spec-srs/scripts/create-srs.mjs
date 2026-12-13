@@ -18,7 +18,7 @@ if (!enginePath) {
 const { createComponentArtifacts, validateSingleDoc } = await import(pathToFileURL(enginePath).href);
 
 const args = process.argv.slice(2);
-const opts = { dir: process.cwd(), force: false, json: false, verify: false, id: '', title: '', brs: '', esc: '', api: '', module: '' };
+const opts = { dir: process.cwd(), force: false, json: false, verify: false, id: '', title: '', brs: '', esc: '', api: '', module: '', rationale: '' };
 for (let i = 0; i < args.length; i++) {
   if (args[i] === '--dir' && args[i + 1]) opts.dir = path.resolve(args[++i]);
   else if (args[i] === '--id' && args[i + 1]) opts.id = args[++i];
@@ -27,6 +27,7 @@ for (let i = 0; i < args.length; i++) {
   else if (args[i] === '--esc' && args[i + 1]) opts.esc = args[++i];
   else if (args[i] === '--api' && args[i + 1]) opts.api = args[++i];
   else if (args[i] === '--module' && args[i + 1]) opts.module = args[++i];
+  else if (args[i] === '--rationale' && args[i + 1]) opts.rationale = args[++i];
   else if (args[i] === '--force') opts.force = true;
   else if (args[i] === '--json') opts.json = true;
   else if (args[i] === '--verify') opts.verify = true;
@@ -34,7 +35,7 @@ for (let i = 0; i < args.length; i++) {
 
 const comp = opts.id ? 'rf' : 'srs';
 const res = createComponentArtifacts(opts.dir, comp, opts);
-const validation = opts.verify ? validateSingleDoc(path.join(opts.dir, 'docs', 'requisitos'), 'srs', null, { explicit: true }) : null;
+const validation = opts.verify ? validateSingleDoc(opts.dir, 'srs', null, { explicit: true }) : null;
 
 if (opts.json) {
   console.log(JSON.stringify({ ...res, validation }, null, 2));

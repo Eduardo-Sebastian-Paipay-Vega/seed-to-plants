@@ -1222,6 +1222,122 @@ try {
     && tokPackOk.turnContextPack.files.some((f) => f.path.endsWith('RF-014.md'))
     && tokBlocked === true
     && tokDirtyJson.errors.some((e) => e.includes('DOC-TOKEN-LIMIT')));
+
+  // 7.27 Prueba integral de remediación: SSOT, create-brs --verify, validador referencial, máquina de 7 fases, forbidden_aliases, anti-drift y pt loop --rf
+  const remDir = path.join(tmpRoot, 'iso-remediation-app');
+  fs.mkdirSync(path.join(remDir, 'tests'), { recursive: true });
+  fs.mkdirSync(path.join(remDir, 'src', 'modules', 'penalties'), { recursive: true });
+  fs.writeFileSync(path.join(remDir, 'tests', 'base.spec.ts'), "it('ok', () => { expect(1).toBe(1); });\n", 'utf8');
+
+  // 1) create-brs --verify en proyecto limpio sin docs/requisitos/
+  const brsVerifyOk = JSON.parse(execFileSync(process.execPath, [path.join(SKILLS_DIR, 'spec-brs', 'scripts', 'create-brs.mjs'), '--dir', remDir, '--verify', '--json'], { encoding: 'utf8' }));
+  execFileSync(process.execPath, [path.join(SKILLS_DIR, 'spec-conops', 'scripts', 'create-conops.mjs'), '--dir', remDir], { stdio: 'pipe' });
+  execFileSync(process.execPath, [path.join(SKILLS_DIR, 'spec-strs', 'scripts', 'create-strs.mjs'), '--dir', remDir], { stdio: 'pipe' });
+  execFileSync(process.execPath, [path.join(SKILLS_DIR, 'spec-opscon', 'scripts', 'create-opscon.mjs'), '--dir', remDir], { stdio: 'pipe' });
+  execFileSync(process.execPath, [path.join(SKILLS_DIR, 'spec-srs', 'scripts', 'create-srs.mjs'), '--dir', remDir], { stdio: 'pipe' });
+  execFileSync(process.execPath, [path.join(SKILLS_DIR, 'spec-srs', 'scripts', 'create-srs.mjs'), '--dir', remDir, '--id', 'RF-020', '--title', 'Cálculo de penalidad', '--brs', 'OBJ-01', '--esc', 'ESC-001', '--rationale', 'Evitar incumplimientos de entrega'], { stdio: 'pipe' });
+
+  // Verificar que RF-020 nace en draft y api: TBD
+  const rf20InitTxt = fs.readFileSync(path.join(remDir, 'docs', 'requirements', '03-system-software', 'rf', 'RF-020.md'), 'utf8');
+  const rf20StartsDraft = /status:\s*draft\b/.test(rf20InitTxt) && /api:\s*TBD\b/.test(rf20InitTxt);
+
+  // Verificar que syncDerivedRtmJson sincroniza cuando existe docs/requisitos/ e impacto RF-020 funciona
+  fs.mkdirSync(path.join(remDir, 'docs', 'requisitos'), { recursive: true });
+  execFileSync(process.execPath, [path.join(SKILLS_DIR, 'spec-srs', 'scripts', 'create-srs.mjs'), '--dir', remDir, '--id', 'RF-020', '--title', 'Cálculo de penalidad', '--brs', 'OBJ-01', '--esc', 'ESC-001', '--rationale', 'Evitar incumplimientos de entrega'], { stdio: 'pipe' });
+  const derivedRtm = JSON.parse(fs.readFileSync(path.join(remDir, 'docs', 'requisitos', '05-RTM.json'), 'utf8'));
+  const impRf20 = JSON.parse(execFileSync(process.execPath, [isoScript, 'impacto', 'RF-020', '--dir', remDir, '--json'], { encoding: 'utf8' }));
+  fs.rmSync(path.join(remDir, 'docs', 'requisitos'), { recursive: true, force: true });
+
+  // 2) Máquina de estados: bloquear salto draft -> approved y probar progresión completa
+  let blockedJump = false;
+  try {
+    execFileSync(process.execPath, [isoScript, 'transicionar-rf', 'RF-020', '--to', 'approved', '--dir', remDir], { stdio: 'pipe' });
+  } catch { blockedJump = true; }
+
+  execFileSync(process.execPath, [isoScript, 'transicionar-rf', 'RF-020', '--to', 'specified', '--dir', remDir], { stdio: 'pipe' });
+
+  let blockedContractNoOpenapi = false;
+  try {
+    execFileSync(process.execPath, [isoScript, 'transicionar-rf', 'RF-020', '--to', 'contracted', '--api', 'POST /api/v1/penalties', '--dir', remDir], { stdio: 'pipe' });
+  } catch { blockedContractNoOpenapi = true; }
+
+  // Registrar /api/v1/penalties en openapi.yaml y avanzar a contracted -> approved
+  const oaPath = path.join(remDir, 'docs', 'requirements', '03-system-software', 'contracts', 'openapi.yaml');
+  fs.appendFileSync(oaPath, '  /api/v1/penalties:\n    post:\n      summary: RF-020\n', 'utf8');
+  execFileSync(process.execPath, [isoScript, 'transicionar-rf', 'RF-020', '--to', 'contracted', '--api', 'POST /api/v1/penalties', '--dir', remDir], { stdio: 'pipe' });
+  execFileSync(process.execPath, [isoScript, 'transicionar-rf', 'RF-020', '--to', 'approved', '--dir', remDir], { stdio: 'pipe' });
+
+  let blockedImplNoFile = false;
+  try {
+    execFileSync(process.execPath, [isoScript, 'transicionar-rf', 'RF-020', '--to', 'implemented', '--module', 'src/modules/penalties/calc.ts', '--dir', remDir], { stdio: 'pipe' });
+  } catch { blockedImplNoFile = true; }
+
+  fs.writeFileSync(path.join(remDir, 'src', 'modules', 'penalties', 'calc.ts'), 'export function calcPenalty() { return 0; }\n', 'utf8');
+  execFileSync(process.execPath, [isoScript, 'transicionar-rf', 'RF-020', '--to', 'implemented', '--module', 'src/modules/penalties/calc.ts', '--dir', remDir], { stdio: 'pipe' });
+
+  let blockedVerNoTest = false;
+  try {
+    execFileSync(process.execPath, [isoScript, 'transicionar-rf', 'RF-020', '--to', 'verified', '--test-file', 'tests/rf020.spec.ts', '--dir', remDir], { stdio: 'pipe' });
+  } catch { blockedVerNoTest = true; }
+
+  fs.writeFileSync(path.join(remDir, 'tests', 'rf020.spec.ts'), "it('rf020', () => { expect(1).toBe(1); });\n", 'utf8');
+  const verifiedRes = JSON.parse(execFileSync(process.execPath, [isoScript, 'transicionar-rf', 'RF-020', '--to', 'verified', '--test-file', 'tests/rf020.spec.ts', '--dir', remDir, '--json'], { encoding: 'utf8' }));
+
+  // 3) pt loop --rf rechaza RF-001 (draft) y aprueba RF-020 (verified) guardando allowed_context_files
+  let loopBlockedDraft = false;
+  try {
+    execFileSync(process.execPath, [ptScript, 'loop', 'init', '--dir', remDir, '--goal', 'Impl RF-001', '--rf', 'RF-001'], { stdio: 'pipe' });
+  } catch { loopBlockedDraft = true; }
+  execFileSync(process.execPath, [ptScript, 'loop', 'init', '--dir', remDir, '--goal', 'Impl RF-020', '--rf', 'RF-020'], { stdio: 'pipe' });
+  const loopStateRem = JSON.parse(fs.readFileSync(path.join(remDir, 'docs', 'pt', 'loop-state.json'), 'utf8'));
+
+  // 4) Anti-drift ISO-005 sobre baseline.json + linter forbidden_aliases + bloqueo de referencias rotas + pt gate tokens
+  const rf20Path = path.join(remDir, 'docs', 'requirements', '03-system-software', 'rf', 'RF-020.md');
+  const rf20Clean = fs.readFileSync(rf20Path, 'utf8');
+  fs.writeFileSync(rf20Path, `${rf20Clean}\nNota extra con Multa prohibida.\n`, 'utf8');
+  const auditDriftJson = JSON.parse(execFileSync(process.execPath, [isoScript, 'auditar', '--dir', remDir, '--json'], { encoding: 'utf8' }));
+
+  // Restaurar RF-020 y probar FKs rotas + ISO 25010 obsoleto
+  fs.writeFileSync(rf20Path, rf20Clean.replace('source_brs: OBJ-01', 'source_brs: OBJ-999').replace('opscon_ref: ESC-001', 'opscon_ref: ESC-999'), 'utf8');
+  const rnfPathRem = path.join(remDir, 'docs', 'requirements', '03-system-software', 'rnf-iso25010.json');
+  const rnfClean = fs.readFileSync(rnfPathRem, 'utf8');
+  const rnfBroken = JSON.parse(rnfClean);
+  rnfBroken.requirements[0].characteristic = 'portability';
+  fs.writeFileSync(rnfPathRem, JSON.stringify(rnfBroken, null, 2), 'utf8');
+  const auditFkJson = JSON.parse(execFileSync(process.execPath, [isoScript, 'auditar', '--dir', remDir, '--json'], { encoding: 'utf8' }));
+
+  // Restaurar y probar exceso de tokens bloqueado por pt gate --strict
+  fs.writeFileSync(rnfPathRem, rnfClean, 'utf8');
+  fs.writeFileSync(rf20Path, `${rf20Clean}\n${'Regla extra detallada. '.repeat(280)}\n`, 'utf8');
+  let gateBlockedTokens = false;
+  try {
+    execFileSync(process.execPath, [ptScript, 'gate', '--dir', remDir, '--strict'], { stdio: 'pipe' });
+  } catch { gateBlockedTokens = true; }
+
+  check('Remediación SSOT: create-brs --verify pasa sin docs/requisitos/, RF-020 nace en draft y syncDerivedRtmJson sincroniza 05-RTM.json',
+    brsVerifyOk.validation.passed === true
+    && rf20StartsDraft === true
+    && derivedRtm.softwareRequirements.some((r) => r.id === 'RF-020')
+    && impRf20.downwardImpact.some((d) => d.id === 'RF-020'));
+  check('Remediación Máquina de 7 Fases: transicionar-rf bloquea saltos/faltantes y completa draft->specified->contracted->approved->implemented->verified',
+    blockedJump === true
+    && blockedContractNoOpenapi === true
+    && blockedImplNoFile === true
+    && blockedVerNoTest === true
+    && verifiedRes.passed === true
+    && verifiedRes.to === 'verified');
+  check('Remediación /pt loop --rf: rechaza RF en draft, aprueba RF verified y persiste allowed_context_files <= 9000 tokens',
+    loopBlockedDraft === true
+    && Array.isArray(loopStateRem.allowed_context_files)
+    && loopStateRem.allowed_context_files.some((f) => f.endsWith('RF-020.md'))
+    && loopStateRem.context_token_budget.totalTokens <= 9000);
+  check('Remediación Integridad, Alias, Anti-Drift y Gate: bloquea ISO-005, REF-GLOSSARY-FORBIDDEN, REF-FK-*, REF-ISO25010-ENUM y DOC-TOKEN-LIMIT en pt gate',
+    auditDriftJson.errors.some((e) => e.includes('ISO-005'))
+    && auditDriftJson.errors.some((e) => e.includes('REF-GLOSSARY-FORBIDDEN'))
+    && auditFkJson.errors.some((e) => e.includes('REF-FK-BRS'))
+    && auditFkJson.errors.some((e) => e.includes('REF-FK-OPSCON'))
+    && auditFkJson.errors.some((e) => e.includes('REF-ISO25010-ENUM'))
+    && gateBlockedTokens === true);
 } finally {
   fs.rmSync(tmpRoot, { recursive: true, force: true });
 }

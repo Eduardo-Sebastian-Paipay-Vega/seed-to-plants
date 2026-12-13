@@ -3,14 +3,15 @@
  * Developer Autopilot Skills — Motor de Ciclo Normativo ISO/IEC/IEEE 29148:2018 + 15288:2023 + 25010:2023 (0 dependencias)
  *
  * Subcomandos (español o inglés):
- *   mapa        | map          [--stage <E0..E7>] [--ciclo <macro|meso|micro|transversal>] [--json]
- *   iniciar     | init         [--dir <ruta>] [--incremento <INC-01>] [--con-syrs] [--force]
- *   crear       | create       <brs|conops|opscon|strs|syrs|srs|rf|esc|todos> [--id ...] [--json]
- *   tokens      | paquete      [--dir <ruta>] [--rf RF-001,RF-002] [--strict] [--json]
- *   validar-doc | validate-doc <brs|conops|opscon|strs|syrs|srs|todos> [--dir <ruta>] [--strict] [--json]
- *   auditar     | audit        [--dir <ruta>] [--strict] [--json]
- *   congelar    | baseline     --version <v1.0|INC-01> [--dir <ruta>] [--json]
- *   impacto     | impact       <ID> [--dir <ruta>] [--json]
+ *   mapa           | map          [--stage <E0..E7>] [--ciclo <macro|meso|micro|transversal>] [--json]
+ *   iniciar        | init         [--dir <ruta>] [--incremento <INC-01>] [--con-syrs] [--force]
+ *   crear          | create       <brs|conops|opscon|strs|syrs|srs|rf|esc|todos> [--id ...] [--json]
+ *   transicionar-rf| transition-rf <RF-XXX> --to <specified|contracted|approved|implemented|verified>
+ *   tokens         | paquete      [--dir <ruta>] [--rf RF-001,RF-002] [--strict] [--json]
+ *   validar-doc    | validate-doc <brs|conops|opscon|strs|syrs|srs|todos> [--dir <ruta>] [--strict] [--json]
+ *   auditar        | audit        [--dir <ruta>] [--strict] [--json]
+ *   congelar       | baseline     --version <v1.0|INC-01> [--dir <ruta>] [--json]
+ *   impacto        | impact       <ID> [--dir <ruta>] [--json]
  */
 
 import fs from 'node:fs';
@@ -24,13 +25,22 @@ import {
   buildTaskContextPack,
   validateAiRequirementsDoc,
   syncGovernanceBaseline,
+  syncDerivedRtmJson,
+  transitionRfStatus,
 } from './iso-ai-artifacts.mjs';
+import {
+  validateReferentialIntegrity,
+  parseCsv,
+  parseYamlFrontmatter,
+} from './iso-referential-validator.mjs';
 
 export {
   createComponentArtifacts,
   estimateTokens,
   auditTokenBudgets,
   buildTaskContextPack,
+  syncDerivedRtmJson,
+  transitionRfStatus,
 };
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -58,6 +68,10 @@ function parseArgs(argv) {
     esc: '',
     api: '',
     module: '',
+    schema: '',
+    testFile: '',
+    rationale: '',
+    to: '',
     rf: '',
     conSyrs: false,
     force: false,
@@ -80,6 +94,10 @@ function parseArgs(argv) {
     else if (a === '--esc' && raw[i + 1]) opts.esc = raw[++i];
     else if (a === '--api' && raw[i + 1]) opts.api = raw[++i];
     else if (a === '--module' && raw[i + 1]) opts.module = raw[++i];
+    else if (a === '--schema' && raw[i + 1]) opts.schema = raw[++i];
+    else if ((a === '--test-file' || a === '--test') && raw[i + 1]) opts.testFile = raw[++i];
+    else if (a === '--rationale' && raw[i + 1]) opts.rationale = raw[++i];
+    else if (a === '--to' && raw[i + 1]) opts.to = raw[++i];
     else if (a === '--rf' && raw[i + 1]) opts.rf = raw[++i];
     else if (a === '--con-syrs') opts.conSyrs = true;
     else if (a === '--force') opts.force = true;
@@ -365,13 +383,97 @@ function cmdIniciar(opts) {
 
 function evaluateAudit(targetDir, { checkBaseline = true } = {}) {
   const reqDir = path.join(targetDir, 'docs', 'requisitos');
+  const reqAiDir = path.join(targetDir, 'docs', 'requirements');
+  const hasSsot = fs.existsSync(reqAiDir);
+  const hasLegacy = fs.existsSync(path.join(reqDir, '05-RTM.json'));
   const errors = [];
   const warnings = [];
 
-  const requiredDocs = ['00-GLOSARIO.md', '01-BRS.md', '01-ConOps.md', '02-StRS.md', '02-OpsCon.md', '04-SRS.md', '05-RTM.json'];
-  for (const f of requiredDocs) {
-    if (!fs.existsSync(path.join(reqDir, f))) {
-      errors.push(`[ISO-001] Falta archivo obligatorio: docs/requisitos/${f} (ejecuta \`autopilot ciclo iniciar\`)`);
+  // 1. Auditoría SSOT (docs/requirements/)
+  let ssotReqCount = 0;
+  if (hasSsot) {
+    const ssotMandatory = [
+      '00-governance/glossary.json',
+      '01-business/brs.md',
+      '01-business/scope-constraints.json',
+      '01-business/conops.md',
+      '02-operational/stakeholders.csv',
+      '03-system-software/rf-catalog.json',
+      '03-system-software/rnf-iso25010.json',
+      '04-verification/rtm.csv',
+    ];
+    for (const rel of ssotMandatory) {
+      if (!fs.existsSync(path.join(reqAiDir, rel))) {
+        errors.push(`[ISO-001] Falta artefacto SSOT obligatorio: docs/requirements/${rel}`);
+      }
+    }
+
+    const refRes = validateReferentialIntegrity(targetDir);
+    errors.push(...refRes.errors);
+    warnings.push(...refRes.warnings);
+
+    // ISO-004 sobre descripciones de RF-*.md
+    const rfDir = path.join(reqAiDir, '03-system-software', 'rf');
+    if (fs.existsSync(rfDir)) {
+      const rfFiles = fs.readdirSync(rfDir).filter((n) => /^RF-.*\.md$/i.test(n));
+      ssotReqCount = rfFiles.length;
+      for (const f of rfFiles) {
+        const parsed = parseYamlFrontmatter(fs.readFileSync(path.join(rfDir, f), 'utf8'));
+        const descMatch = parsed.body.match(/##\s*Descripci[oó]n\s*\r?\n([\s\S]*?)(?:\r?\n##\s|$)/i);
+        const stmt = descMatch ? descMatch[1].trim() : '';
+        if (VAGUE_TERMS_RE.test(stmt) && !/\d+/.test(stmt)) {
+          errors.push(`[ISO-004] Ficha ${f} usa término ambiguo sin métrica numérica verificable: "${stmt}"`);
+        }
+        if (MULTI_OBLIGATION_RE.test(stmt)) {
+          errors.push(`[ISO-004] Ficha ${f} viola singularidad ("y además debe").`);
+        }
+      }
+    }
+
+    // ISO-005 Anti-Drift real contra 00-governance/baseline.json
+    if (checkBaseline) {
+      const govBasePath = path.join(reqAiDir, '00-governance', 'baseline.json');
+      const chgPath = path.join(reqAiDir, '00-governance', 'CHANGELOG-REQ.md');
+      if (fs.existsSync(govBasePath)) {
+        try {
+          const base = JSON.parse(fs.readFileSync(govBasePath, 'utf8'));
+          const artifacts = base.artifacts || {};
+          const keysToCheck = Object.keys(artifacts).filter((rel) =>
+            /^03-system-software\/rf\/RF-.*\.md$/i.test(rel)
+            || /^02-operational\/opscon\/ESC-.*\.md$/i.test(rel)
+            || rel === '03-system-software/rnf-iso25010.json',
+          );
+          if (base.frozenAt && keysToCheck.length > 0) {
+            const changedFiles = [];
+            for (const rel of keysToCheck) {
+              const abs = path.join(reqAiDir, rel);
+              if (!fs.existsSync(abs) || sha256File(abs) !== artifacts[rel].sha256) {
+                changedFiles.push(rel);
+              }
+            }
+            if (changedFiles.length > 0) {
+              const curEntries = fs.existsSync(chgPath)
+                ? fs.readFileSync(chgPath, 'utf8').split(/\r?\n/).filter((l) => /^\s*-\s+\*\*/.test(l)).length
+                : 0;
+              if (curEntries <= (base.changelogEntryCount || 0)) {
+                errors.push(`[ISO-005] Drift detectado respecto a 00-governance/baseline.json en [${changedFiles.join(', ')}] sin nueva entrada en CHANGELOG-REQ.md.`);
+              }
+            }
+          }
+        } catch {
+          errors.push('[ISO-005] docs/requirements/00-governance/baseline.json no es JSON válido.');
+        }
+      }
+    }
+  }
+
+  // 2. Auditoría Legada / Derivada (docs/requisitos/)
+  if (!hasSsot || hasLegacy) {
+    const requiredDocs = ['00-GLOSARIO.md', '01-BRS.md', '01-ConOps.md', '02-StRS.md', '02-OpsCon.md', '04-SRS.md', '05-RTM.json'];
+    for (const f of requiredDocs) {
+      if (!fs.existsSync(path.join(reqDir, f))) {
+        errors.push(`[ISO-001] Falta archivo obligatorio: docs/requisitos/${f} (ejecuta \`autopilot ciclo iniciar\`)`);
+      }
     }
   }
 
@@ -414,7 +516,6 @@ function evaluateAudit(targetDir, { checkBaseline = true } = {}) {
     const stRsIds = new Set((rtm.stakeholderNeeds || []).map((s) => s.id));
     const opsIds = new Set((rtm.operationalScenarios || []).map((o) => o.id));
 
-    // ISO-002: Derivación descendente estricta (Regla 1)
     for (const s of rtm.stakeholderNeeds || []) {
       if (!s.businessObjectiveId || !objIds.has(s.businessObjectiveId)) {
         errors.push(`[ISO-002] StRS "${s.id}" no enlaza a un businessObjectiveId válido del BRS.`);
@@ -432,16 +533,14 @@ function evaluateAudit(targetDir, { checkBaseline = true } = {}) {
         errors.push(`[ISO-002] Requisito "${r.id}" es huérfano: debe derivar de al menos un StRS u OpsCon válido (Regla 1).`);
       }
 
-      const isActive = r.status === 'ACTIVO' || (r.increment === rtm.activeIncrement && r.status !== 'DIFERIDO');
+      const isActive = r.status === 'ACTIVO' || (r.increment === rtm.activeIncrement && r.status !== 'DIFERIDO' && r.status !== 'EN_ESPECIFICACION');
       if (isActive) {
-        // ISO-003: Detalle progresivo para incremento activo (Regla 3)
         if (!r.module || !r.gherkin || !r.qaVerification) {
           errors.push(`[ISO-003] Requisito activo "${r.id}" incompleto: exige module, gherkin y qaVerification.`);
         } else if (!(/\b(dado|given)\b/i.test(r.gherkin) && /\b(entonces|then)\b/i.test(r.gherkin))) {
           errors.push(`[ISO-003] Requisito activo "${r.id}" tiene gherkin sin estructura verificable (Dado/Given ... Entonces/Then).`);
         }
 
-        // ISO-004: Calidad ISO 29148 (no ambigüedad y singularidad)
         const stmt = r.statement || '';
         if (VAGUE_TERMS_RE.test(stmt) && !/\d+/.test(stmt)) {
           errors.push(`[ISO-004] Requisito activo "${r.id}" usa término ambiguo sin métrica numérica verificable: "${stmt}"`);
@@ -452,7 +551,6 @@ function evaluateAudit(targetDir, { checkBaseline = true } = {}) {
       }
     }
 
-    // ISO-005: Control de Línea Base / Regla 2
     if (checkBaseline) {
       const curBasePath = path.join(reqDir, 'baselines', 'current-baseline.json');
       if (fs.existsSync(curBasePath)) {
@@ -471,8 +569,8 @@ function evaluateAudit(targetDir, { checkBaseline = true } = {}) {
   return {
     dir: targetDir,
     passed: errors.length === 0,
-    activeIncrement: rtm ? rtm.activeIncrement : null,
-    requirementsCount: rtm ? (rtm.softwareRequirements || []).length : 0,
+    activeIncrement: rtm ? rtm.activeIncrement : 'INC-01',
+    requirementsCount: ssotReqCount > 0 ? ssotReqCount : (rtm ? (rtm.softwareRequirements || []).length : 0),
     errors,
     warnings,
     rtm,
@@ -488,82 +586,130 @@ const DOC_FILE_MAP = {
   srs: '04-SRS.md',
 };
 
-export function validateSingleDoc(reqDir, docKey, rtm, { explicit = false } = {}) {
+export function validateSingleDoc(dirOrReqDir, docKey, rtm, { explicit = false } = {}) {
+  const normalized = path.resolve(dirOrReqDir);
+  const isLegacyReqDir = path.basename(normalized) === 'requisitos' && path.basename(path.dirname(normalized)) === 'docs';
+  const projectRoot = isLegacyReqDir ? path.resolve(normalized, '..', '..') : normalized;
+  const reqDir = isLegacyReqDir ? normalized : path.join(projectRoot, 'docs', 'requisitos');
+  const reqAiDir = path.join(projectRoot, 'docs', 'requirements');
+  const hasSsot = fs.existsSync(reqAiDir);
+
   const fileName = DOC_FILE_MAP[docKey];
   const filePath = path.join(reqDir, fileName);
   const errors = [];
   const warnings = [];
 
-  if (docKey === 'syrs' && !fs.existsSync(filePath)) {
+  if (docKey === 'syrs' && !fs.existsSync(filePath) && !fs.existsSync(path.join(reqAiDir, '03-system-software', 'syrs.md'))) {
     if (!explicit && (!rtm || rtm.syrsConsolidated !== false)) {
       return { doc: docKey, file: fileName, status: 'SKIPPED', passed: true, errors: [], warnings: ['03-SyRS.md consolidado en 04-SRS.md (software puro).'] };
     }
-    errors.push('[DOC-SYRS-001] Falta docs/requisitos/03-SyRS.md.');
+    errors.push('[DOC-SYRS-001] Falta 03-SyRS.md o docs/requirements/03-system-software/syrs.md.');
     return { doc: docKey, file: fileName, status: 'FAIL', passed: false, errors, warnings };
   }
 
-  if (!fs.existsSync(filePath)) {
+  // Validar artefactos SSOT cuando existe docs/requirements/
+  if (hasSsot) {
+    if (docKey === 'brs') {
+      const brsAi = path.join(reqAiDir, '01-business', 'brs.md');
+      if (!fs.existsSync(brsAi)) errors.push('[DOC-BRS-001] Falta docs/requirements/01-business/brs.md.');
+      else {
+        const txt = fs.readFileSync(brsAi, 'utf8');
+        if (!/\bOBJ-\d+\b/.test(txt)) errors.push('[DOC-BRS-OBJ] Falta al menos un objetivo SMART (OBJ-XX) en brs.md.');
+        if (TECH_BIAS_RE.test(txt)) errors.push('[DOC-BRS-TECH] Sesgo técnico detectado en brs.md.');
+      }
+    } else if (docKey === 'conops') {
+      const conopsAi = path.join(reqAiDir, '01-business', 'conops.md');
+      if (!fs.existsSync(conopsAi)) errors.push('[DOC-CONOPS-001] Falta docs/requirements/01-business/conops.md.');
+      else if (TECH_BIAS_RE.test(fs.readFileSync(conopsAi, 'utf8'))) {
+        errors.push('[DOC-CONOPS-TECH] Sesgo técnico detectado en conops.md.');
+      }
+    } else if (docKey === 'strs') {
+      const strsAi = path.join(reqAiDir, '02-operational', 'strs-rules.md');
+      if (!fs.existsSync(strsAi)) errors.push('[DOC-STRS-001] Falta docs/requirements/02-operational/strs-rules.md.');
+      else {
+        const txt = fs.readFileSync(strsAi, 'utf8');
+        if (!/\bMoE\b/i.test(txt)) errors.push('[DOC-STRS-MOE] strs-rules.md debe incluir MoE cuantificable.');
+        if (TECH_BIAS_RE.test(txt)) errors.push('[DOC-STRS-TECH] Sesgo técnico detectado en strs-rules.md.');
+      }
+    } else if (docKey === 'opscon') {
+      const opsDir = path.join(reqAiDir, '02-operational', 'opscon');
+      const escFiles = fs.existsSync(opsDir) ? fs.readdirSync(opsDir).filter((n) => n.endsWith('.md')) : [];
+      if (escFiles.length === 0) errors.push('[DOC-OPSCON-001] Falta al menos un escenario ESC-XXX.md en docs/requirements/02-operational/opscon/.');
+    } else if (docKey === 'srs') {
+      const rfDir = path.join(reqAiDir, '03-system-software', 'rf');
+      const rfFiles = fs.existsSync(rfDir) ? fs.readdirSync(rfDir).filter((n) => /^RF-.*\.md$/i.test(n)) : [];
+      if (rfFiles.length === 0) errors.push('[DOC-SRS-RF] Falta al menos una ficha RF-XXX.md en docs/requirements/03-system-software/rf/.');
+      for (const f of rfFiles) {
+        if (TBD_CRITICO_RE.test(fs.readFileSync(path.join(rfDir, f), 'utf8'))) {
+          errors.push(`[DOC-SRS-TBD] ${f} contiene [TBD-CRITICO] o <<TBD>> abiertos.`);
+        }
+      }
+    }
+  }
+
+  if (!hasSsot && !fs.existsSync(filePath)) {
     errors.push(`[DOC-${docKey.toUpperCase()}-001] Falta docs/requisitos/${fileName}.`);
     return { doc: docKey, file: fileName, status: 'FAIL', passed: false, errors, warnings };
   }
 
-  const txt = fs.readFileSync(filePath, 'utf8');
-
-  if (docKey === 'brs') {
-    if (!/\bOBJ-\d+\b/.test(txt)) errors.push('[DOC-BRS-OBJ] Falta al menos un objetivo SMART (OBJ-XX).');
-    if (!/\bKPI-\d+\b/.test(txt)) errors.push('[DOC-BRS-KPI] Falta al menos un indicador KPI (KPI-XX).');
-    if (!/\bBR-\d+\b/.test(txt)) errors.push('[DOC-BRS-BR] Falta al menos un requisito de negocio (BR-XX).');
-    if (!/(In-Scope|Dentro del Alcance)/i.test(txt) || !/(Out-of-Scope|Fuera del Alcance)/i.test(txt)) {
-      errors.push('[DOC-BRS-SCOPE] El BRS debe delimitar explícitamente In-Scope y Out-of-Scope.');
-    }
-    if (TECH_BIAS_RE.test(txt)) {
-      errors.push('[DOC-BRS-TECH] Sesgo técnico detectado en 01-BRS.md (SQL/endpoints/tablas prohibidos en BRS).');
-    }
-  } else if (docKey === 'conops') {
-    if (!/As-Is/i.test(txt) || !/To-Be/i.test(txt)) errors.push('[DOC-CONOPS-FLOW] 01-ConOps.md debe contrastar As-Is y To-Be.');
-    if (!/\bCON-ESC-\d+\b/.test(txt)) errors.push('[DOC-CONOPS-ESC] Falta al menos un escenario estratégico CON-ESC-XX.');
-    if (!/Impacto/i.test(txt)) errors.push('[DOC-CONOPS-IMP] Falta sección de Resumen de Impactos.');
-    if (TECH_BIAS_RE.test(txt)) {
-      errors.push('[DOC-CONOPS-TECH] Sesgo técnico detectado en 01-ConOps.md (mantener vista Caja Negra).');
-    }
-  } else if (docKey === 'opscon') {
-    if (!/As-Is/i.test(txt) || !/To-Be/i.test(txt)) errors.push('[DOC-OPSCON-FLOW] 02-OpsCon.md debe incluir As-Is y To-Be.');
-    if (!/Normal/i.test(txt) || !/Degradado/i.test(txt)) errors.push('[DOC-OPSCON-MODES] 02-OpsCon.md debe definir modos operacionales (al menos Normal y Degradado).');
-    if (!/(Clases de Usuarios|Perfiles)/i.test(txt)) errors.push('[DOC-OPSCON-USERS] Falta sección de Clases de Usuarios / Perfiles.');
-    if (!/\b(?:OPS-(?:ESC-)?|ESC-)\d+\b/.test(txt)) errors.push('[DOC-OPSCON-ESC] Falta al menos un escenario operacional OPS-XX / OPS-ESC-XX.');
-  } else if (docKey === 'strs') {
-    if (!/\bSTK-\d+\b/.test(txt)) errors.push('[DOC-STRS-STK] Falta catálogo de stakeholders (STK-XX).');
-    if (!/\bSTRS-\d+\b/i.test(txt)) errors.push('[DOC-STRS-REQ] Falta al menos una necesidad STRS-XX.');
-    if (!/\bMoE\b/i.test(txt)) errors.push('[DOC-STRS-MOE] Cada StRS debe incluir Medida de Efectividad (MoE) cuantificable.');
-    if (TECH_BIAS_RE.test(txt)) {
-      errors.push('[DOC-STRS-TECH] Sesgo técnico detectado en 02-StRS.md (mantener lenguaje de dominio).');
-    }
-  } else if (docKey === 'syrs') {
-    if (!/(System Boundary|Frontera del Sistema)/i.test(txt)) errors.push('[DOC-SYRS-BND] Falta definición de Frontera del Sistema (System Boundary).');
-    if (!/\bSYS-(?:FUNC|INT|PERF|HUM|ENV|REQ)?-?\d+\b/.test(txt)) errors.push('[DOC-SYRS-REQ] Falta al menos un requisito SYS-*-XXX.');
-    if (!/\bRTVM\b/i.test(txt) || !/\b(I|A|D|T|Inspecci[oó]n|An[aá]lisis|Demostraci[oó]n|Prueba)\b/.test(txt)) {
-      errors.push('[DOC-SYRS-RTVM] Falta Matriz RTVM con método de verificación formal (I/A/D/T).');
-    }
-  } else if (docKey === 'srs') {
-    if (!/\bRF-\d+\b/.test(txt)) errors.push('[DOC-SRS-RF] Falta al menos un Requisito Funcional (RF-XX).');
-    if (!/\bRNF-\d+\b/.test(txt)) errors.push('[DOC-SRS-RNF] Falta al menos un Requisito No Funcional cuantificado (RNF-XX).');
-    if (!/\b(DEBE|NO DEBE|DEBER[IÍ]A|PUEDE|SHALL|MUST)\b/.test(txt)) errors.push('[DOC-SRS-RFC2119] Usa verbos normativos RFC 2119 (DEBE/SHALL).');
-    if (!(/\b(Dado|Given)\b/i.test(txt) && /\b(Cuando|When)\b/i.test(txt) && /\b(Entonces|Then)\b/i.test(txt))) {
-      errors.push('[DOC-SRS-GHERKIN] Falta criterio de aceptación Gherkin (Dado/Cuando/Entonces).');
-    }
-    if (!/25010/.test(txt)) warnings.push('Se recomienda referenciar explícitamente ISO/IEC 25010:2023 en RNF.');
-    if (TBD_CRITICO_RE.test(txt)) {
-      errors.push('[DOC-SRS-TBD] 04-SRS.md contiene [TBD-CRITICO] o <<TBD>> abiertos.');
+  if (fs.existsSync(filePath)) {
+    const txt = fs.readFileSync(filePath, 'utf8');
+    if (docKey === 'brs') {
+      if (!/\bOBJ-\d+\b/.test(txt)) errors.push('[DOC-BRS-OBJ] Falta al menos un objetivo SMART (OBJ-XX).');
+      if (!/\bKPI-\d+\b/.test(txt)) errors.push('[DOC-BRS-KPI] Falta al menos un indicador KPI (KPI-XX).');
+      if (!/\bBR-\d+\b/.test(txt)) errors.push('[DOC-BRS-BR] Falta al menos un requisito de negocio (BR-XX).');
+      if (!/(In-Scope|Dentro del Alcance)/i.test(txt) || !/(Out-of-Scope|Fuera del Alcance)/i.test(txt)) {
+        errors.push('[DOC-BRS-SCOPE] El BRS debe delimitar explícitamente In-Scope y Out-of-Scope.');
+      }
+      if (TECH_BIAS_RE.test(txt)) {
+        errors.push('[DOC-BRS-TECH] Sesgo técnico detectado en 01-BRS.md (SQL/endpoints/tablas prohibidos en BRS).');
+      }
+    } else if (docKey === 'conops') {
+      if (!/As-Is/i.test(txt) || !/To-Be/i.test(txt)) errors.push('[DOC-CONOPS-FLOW] 01-ConOps.md debe contrastar As-Is y To-Be.');
+      if (!/\bCON-ESC-\d+\b/.test(txt)) errors.push('[DOC-CONOPS-ESC] Falta al menos un escenario estratégico CON-ESC-XX.');
+      if (!/Impacto/i.test(txt)) errors.push('[DOC-CONOPS-IMP] Falta sección de Resumen de Impactos.');
+      if (TECH_BIAS_RE.test(txt)) {
+        errors.push('[DOC-CONOPS-TECH] Sesgo técnico detectado en 01-ConOps.md (mantener vista Caja Negra).');
+      }
+    } else if (docKey === 'opscon') {
+      if (!/As-Is/i.test(txt) || !/To-Be/i.test(txt)) errors.push('[DOC-OPSCON-FLOW] 02-OpsCon.md debe incluir As-Is y To-Be.');
+      if (!/Normal/i.test(txt) || !/Degradado/i.test(txt)) errors.push('[DOC-OPSCON-MODES] 02-OpsCon.md debe definir modos operacionales (al menos Normal y Degradado).');
+      if (!/(Clases de Usuarios|Perfiles)/i.test(txt)) errors.push('[DOC-OPSCON-USERS] Falta sección de Clases de Usuarios / Perfiles.');
+      if (!/\b(?:OPS-(?:ESC-)?|ESC-)\d+\b/.test(txt)) errors.push('[DOC-OPSCON-ESC] Falta al menos un escenario operacional OPS-XX / OPS-ESC-XX.');
+    } else if (docKey === 'strs') {
+      if (!/\bSTK-\d+\b/.test(txt)) errors.push('[DOC-STRS-STK] Falta catálogo de stakeholders (STK-XX).');
+      if (!/\bSTRS-\d+\b/i.test(txt)) errors.push('[DOC-STRS-REQ] Falta al menos una necesidad STRS-XX.');
+      if (!/\bMoE\b/i.test(txt)) errors.push('[DOC-STRS-MOE] Cada StRS debe incluir Medida de Efectividad (MoE) cuantificable.');
+      if (TECH_BIAS_RE.test(txt)) {
+        errors.push('[DOC-STRS-TECH] Sesgo técnico detectado en 02-StRS.md (mantener lenguaje de dominio).');
+      }
+    } else if (docKey === 'syrs') {
+      if (!/(System Boundary|Frontera del Sistema)/i.test(txt)) errors.push('[DOC-SYRS-BND] Falta definición de Frontera del Sistema (System Boundary).');
+      if (!/\bSYS-(?:FUNC|INT|PERF|HUM|ENV|REQ)?-?\d+\b/.test(txt)) errors.push('[DOC-SYRS-REQ] Falta al menos un requisito SYS-*-XXX.');
+      if (!/\bRTVM\b/i.test(txt) || !/\b(I|A|D|T|Inspecci[oó]n|An[aá]lisis|Demostraci[oó]n|Prueba)\b/.test(txt)) {
+        errors.push('[DOC-SYRS-RTVM] Falta Matriz RTVM con método de verificación formal (I/A/D/T).');
+      }
+    } else if (docKey === 'srs') {
+      if (!/\bRF-\d+\b/.test(txt)) errors.push('[DOC-SRS-RF] Falta al menos un Requisito Funcional (RF-XX).');
+      if (!/\bRNF-\d+\b/.test(txt)) errors.push('[DOC-SRS-RNF] Falta al menos un Requisito No Funcional cuantificado (RNF-XX).');
+      if (!/\b(DEBE|NO DEBE|DEBER[IÍ]A|PUEDE|SHALL|MUST)\b/.test(txt)) errors.push('[DOC-SRS-RFC2119] Usa verbos normativos RFC 2119 (DEBE/SHALL).');
+      if (!(/\b(Dado|Given)\b/i.test(txt) && /\b(Cuando|When)\b/i.test(txt) && /\b(Entonces|Then)\b/i.test(txt))) {
+        errors.push('[DOC-SRS-GHERKIN] Falta criterio de aceptación Gherkin (Dado/Cuando/Entonces).');
+      }
+      if (!/25010/.test(txt)) warnings.push('Se recomienda referenciar explícitamente ISO/IEC 25010:2023 en RNF.');
+      if (TBD_CRITICO_RE.test(txt)) {
+        errors.push('[DOC-SRS-TBD] 04-SRS.md contiene [TBD-CRITICO] o <<TBD>> abiertos.');
+      }
     }
   }
 
-  const aiRes = validateAiRequirementsDoc(path.resolve(reqDir, '..', '..'), docKey);
+  const aiRes = validateAiRequirementsDoc(projectRoot, docKey);
   errors.push(...aiRes.errors);
   warnings.push(...aiRes.warnings);
 
   return {
     doc: docKey,
-    file: fileName,
+    file: hasSsot && !fs.existsSync(filePath) ? `docs/requirements/ (${docKey})` : fileName,
     status: errors.length === 0 ? 'PASS' : 'FAIL',
     passed: errors.length === 0,
     errors,
@@ -594,7 +740,7 @@ function cmdValidarDoc(opts) {
     ? ['brs', 'conops', 'opscon', 'strs', 'syrs', 'srs']
     : [target];
 
-  const results = keys.map((k) => validateSingleDoc(reqDir, k, rtm, { explicit: keys.length === 1 }));
+  const results = keys.map((k) => validateSingleDoc(opts.dir, k, rtm, { explicit: keys.length === 1 }));
   const allErrors = results.flatMap((r) => r.errors);
   const allWarnings = results.flatMap((r) => r.warnings);
   const passed = results.every((r) => r.passed);
@@ -702,6 +848,66 @@ function cmdCongelar(opts) {
   else console.log(`🧊 Línea base congelada (${ver}) en ${verPath}`);
 }
 
+function buildSsotRtmView(targetDir) {
+  const reqAiDir = path.join(targetDir, 'docs', 'requirements');
+  if (!fs.existsSync(reqAiDir)) return null;
+
+  const businessObjectives = [];
+  const scopePath = path.join(reqAiDir, '01-business', 'scope-constraints.json');
+  if (fs.existsSync(scopePath)) {
+    try {
+      const sc = JSON.parse(fs.readFileSync(scopePath, 'utf8'));
+      for (const o of sc.objectives || []) {
+        businessObjectives.push({ id: o.id, title: o.smart_goal || o.id });
+      }
+    } catch { /* ignorar */ }
+  }
+
+  const operationalScenarios = [];
+  const opsDir = path.join(reqAiDir, '02-operational', 'opscon');
+  if (fs.existsSync(opsDir)) {
+    for (const f of fs.readdirSync(opsDir).filter((n) => n.endsWith('.md'))) {
+      const parsed = parseYamlFrontmatter(fs.readFileSync(path.join(opsDir, f), 'utf8'));
+      if (parsed.hasFrontmatter && parsed.data.id) {
+        const stRsId = Array.isArray(parsed.data.strs_refs) && parsed.data.strs_refs[0] ? parsed.data.strs_refs[0] : 'STRS-01';
+        operationalScenarios.push({ id: parsed.data.id, stRsId, title: parsed.data.title || parsed.data.id, file: `docs/requirements/02-operational/opscon/${f}` });
+      }
+    }
+  }
+
+  const softwareRequirements = [];
+  const rtmCsvPath = path.join(reqAiDir, '04-verification', 'rtm.csv');
+  const csvMap = new Map();
+  if (fs.existsSync(rtmCsvPath)) {
+    const csv = parseCsv(fs.readFileSync(rtmCsvPath, 'utf8'));
+    if (csv.valid) csv.rows.forEach((r) => csvMap.set(r.req_id, r));
+  }
+  const rfDir = path.join(reqAiDir, '03-system-software', 'rf');
+  if (fs.existsSync(rfDir)) {
+    for (const f of fs.readdirSync(rfDir).filter((n) => /^RF-.*\.md$/i.test(n))) {
+      const fm = parseYamlFrontmatter(fs.readFileSync(path.join(rfDir, f), 'utf8')).data || {};
+      const row = csvMap.get(fm.id) || {};
+      softwareRequirements.push({
+        id: fm.id || f.replace(/\.md$/i, ''),
+        upstreamStRs: ['STRS-01'],
+        upstreamOpsCon: fm.opscon_ref ? [fm.opscon_ref] : [],
+        sourceBrs: fm.source_brs || row.brs_id || 'OBJ-01',
+        module: row.code_module || 'POR_DEFINIR',
+        contracts: fm.contracts?.api ? [fm.contracts.api] : [],
+        qaVerification: row.test_file || fm.feature_file || 'POR_DEFINIR',
+      });
+    }
+  }
+
+  return {
+    businessObjectives,
+    stakeholderNeeds: [{ id: 'STRS-01', businessObjectiveId: businessObjectives[0]?.id || 'OBJ-01', need: 'Ver docs/requirements/02-operational/strs-rules.md' }],
+    operationalScenarios,
+    systemRequirements: [],
+    softwareRequirements,
+  };
+}
+
 function cmdImpacto(opts) {
   const targetId = opts.positional[0];
   if (!targetId) {
@@ -709,11 +915,18 @@ function cmdImpacto(opts) {
     process.exit(2);
   }
   const rtmPath = path.join(opts.dir, 'docs', 'requisitos', '05-RTM.json');
-  if (!fs.existsSync(rtmPath)) {
-    console.error(`❌ No existe ${rtmPath}. Ejecuta primero: autopilot ciclo iniciar`);
+  const ssotView = buildSsotRtmView(opts.dir);
+  if (!fs.existsSync(rtmPath) && !ssotView) {
+    console.error(`❌ No existe ${rtmPath} ni docs/requirements/. Ejecuta primero: autopilot ciclo iniciar`);
     process.exit(2);
   }
-  const rtm = JSON.parse(fs.readFileSync(rtmPath, 'utf8'));
+  const legacyRtm = fs.existsSync(rtmPath) ? JSON.parse(fs.readFileSync(rtmPath, 'utf8')) : null;
+  const rtm = legacyRtm || ssotView;
+  if (legacyRtm && ssotView) {
+    for (const o of ssotView.businessObjectives) if (!rtm.businessObjectives.some((x) => x.id === o.id)) rtm.businessObjectives.push(o);
+    for (const op of ssotView.operationalScenarios) if (!rtm.operationalScenarios.some((x) => x.id === op.id)) rtm.operationalScenarios.push(op);
+    for (const rq of ssotView.softwareRequirements) if (!rtm.softwareRequirements.some((x) => x.id === rq.id)) rtm.softwareRequirements.push(rq);
+  }
   const upper = targetId.toUpperCase();
 
   const objMap = new Map((rtm.businessObjectives || []).map((o) => [o.id.toUpperCase(), o]));
@@ -859,16 +1072,35 @@ function cmdTokens(opts) {
   if (opts.strict && !passed) process.exit(1);
 }
 
+function cmdTransicionarRf(opts) {
+  const rfId = opts.positional[0] || opts.id;
+  if (!rfId || !opts.to) {
+    console.error('❌ Uso: autopilot ciclo transicionar-rf <RF-XXX> --to <specified|contracted|approved|implemented|verified>');
+    process.exit(2);
+  }
+  const res = transitionRfStatus(opts.dir, rfId, opts.to, opts);
+  if (opts.json) {
+    console.log(JSON.stringify(res, null, 2));
+  } else if (res.passed) {
+    console.log(`🚦 ${res.rfId}: transición exitosa ${res.from} -> ${res.to}${res.baselineFile ? ` (baseline: ${path.basename(res.baselineFile)})` : ''}`);
+  } else {
+    console.error(`❌ Transición bloqueada para ${res.rfId} (-> ${res.to}):`);
+    for (const e of res.errors) console.error(`  - ${e}`);
+  }
+  if (!res.passed) process.exit(1);
+}
+
 function printHelp() {
-  console.log('Uso: node iso-lifecycle-cli.mjs <mapa|iniciar|crear|tokens|validar-doc|auditar|congelar|impacto> [opciones]');
-  console.log('  mapa        [--stage <E0..E7>] [--ciclo <macro|meso|micro>] [--json]  Muestra jerarquía de las 52 skills');
-  console.log('  iniciar     [--dir <ruta>] [--incremento <INC-01>] [--con-syrs]        Crea docs/requisitos/ y docs/requirements/ (multi-formato)');
-  console.log('  crear       <brs|conops|opscon|strs|syrs|srs|rf|esc|todos> [--id ...] Crea artefactos híbridos (.md+.json/.yaml/.csv/.mmd/.feature)');
-  console.log('  tokens      [--dir <ruta>] [--rf RF-001,RF-014] [--strict] [--json]    Audita presupuesto de tokens y arma paquete por turno');
-  console.log('  validar-doc <brs|conops|opscon|strs|syrs|srs|todos> [--strict] [--json] Valida estructura y calidad normativa por documento');
-  console.log('  auditar     [--dir <ruta>] [--strict] [--json]                       Valida Regla 1 (derivación), Regla 3 (detalle progresivo) e ISO 29148');
-  console.log('  congelar    --version <v1.0> [--dir <ruta>] [--json]                 Congela línea base con hashes SHA-256');
-  console.log('  impacto     <ID> [--dir <ruta>] [--json]                             Calcula propagación ascendente (Regla 2) e impacto QA');
+  console.log('Uso: node iso-lifecycle-cli.mjs <mapa|iniciar|crear|transicionar-rf|tokens|validar-doc|auditar|congelar|impacto> [opciones]');
+  console.log('  mapa            [--stage <E0..E7>] [--ciclo <macro|meso|micro>] [--json]  Muestra jerarquía de las 52 skills');
+  console.log('  iniciar         [--dir <ruta>] [--incremento <INC-01>] [--con-syrs]        Crea docs/requisitos/ y docs/requirements/ (SSOT)');
+  console.log('  crear           <brs|conops|opscon|strs|syrs|srs|rf|esc|todos> [--id ...] Crea artefactos híbridos (.md+.json/.yaml/.csv/.mmd/.feature)');
+  console.log('  transicionar-rf <RF-XXX> --to <estado> [--api ...] [--module ...]         Avanza máquina de estados de 7 fases con compuertas');
+  console.log('  tokens          [--dir <ruta>] [--rf RF-001,RF-014] [--strict] [--json]    Audita presupuesto de tokens y arma paquete por turno');
+  console.log('  validar-doc     <brs|conops|opscon|strs|syrs|srs|todos> [--strict] [--json] Valida estructura y calidad normativa por documento');
+  console.log('  auditar         [--dir <ruta>] [--strict] [--json]                       Valida integridad SSOT, anti-drift e ISO 29148');
+  console.log('  congelar        --version <v1.0> [--dir <ruta>] [--json]                 Congela línea base con hashes SHA-256');
+  console.log('  impacto         <ID> [--dir <ruta>] [--json]                             Calcula propagación ascendente e impacto QA');
 }
 
 const isDirectEntry = (() => {
@@ -885,6 +1117,7 @@ if (isDirectEntry) {
   if (opts.cmd === 'mapa' || opts.cmd === 'map') cmdMapa(opts);
   else if (opts.cmd === 'iniciar' || opts.cmd === 'init') cmdIniciar(opts);
   else if (opts.cmd === 'crear' || opts.cmd === 'create') cmdCrear(opts);
+  else if (opts.cmd === 'transicionar-rf' || opts.cmd === 'transition-rf') cmdTransicionarRf(opts);
   else if (opts.cmd === 'tokens' || opts.cmd === 'presupuesto' || opts.cmd === 'paquete' || opts.cmd === 'pack') cmdTokens(opts);
   else if (opts.cmd === 'validar-doc' || opts.cmd === 'validate-doc') cmdValidarDoc(opts);
   else if (opts.cmd === 'auditar' || opts.cmd === 'audit') cmdAuditar(opts);

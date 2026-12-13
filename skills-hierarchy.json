@@ -55,37 +55,37 @@
       "id": "E1",
       "name": "Estrategia y Operación Global (BRS + ConOps + Glosario)",
       "cycle": "MACRO",
-      "deliverables": ["00-GLOSARIO.md", "01-BRS.md", "01-ConOps.md", "PROJECT_PLAYBOOK.md", "plan-maestro.md"]
+      "deliverables": ["docs/requirements/00-governance/glossary.json", "docs/requirements/01-business/brs.md", "docs/requirements/01-business/scope-constraints.json", "docs/requirements/01-business/conops.md", "docs/requirements/01-business/context-map.mmd", "PROJECT_PLAYBOOK.md"]
     },
     {
       "id": "E2",
       "name": "Necesidades y Escenarios de Uso (StRS + OpsCon)",
       "cycle": "MESO",
-      "deliverables": ["02-StRS.md", "02-OpsCon.md", "stakeholders.csv", "requerimientos_sistema.csv", "SCR-XXX"]
+      "deliverables": ["docs/requirements/02-operational/stakeholders.csv", "docs/requirements/02-operational/strs-rules.md", "docs/requirements/02-operational/opscon/ESC-XXX.md", "docs/requerimientos/requerimientos_sistema.csv", "SCR-XXX"]
     },
     {
       "id": "E3",
       "name": "Especificación del Sistema Integrado (SyRS — consolidable en software puro)",
       "cycle": "MACRO",
-      "deliverables": ["03-SyRS.md", "INFRA_AS_IS.md", "INFRA_TO_BE.md", "docs/cloudflare/*.md"]
+      "deliverables": ["docs/requirements/03-system-software/syrs.md", "docs/requirements/03-system-software/system-interfaces.yaml", "INFRA_AS_IS.md", "INFRA_TO_BE.md", "docs/cloudflare/*.md"]
     },
     {
       "id": "E4",
       "name": "Requisitos de Software, Calidad (SRS + ISO/IEC 25010:2023) y Contratos",
       "cycle": "MESO",
-      "deliverables": ["04-SRS.md", "routes-map.json", "DICCIONARIO_BD.md", "design-tokens.json", "00_relacional.md", "01_frontend.md"]
+      "deliverables": ["docs/requirements/03-system-software/index.md", "docs/requirements/03-system-software/rf-catalog.json", "docs/requirements/03-system-software/rf/RF-XXX.md", "docs/requirements/03-system-software/rnf-iso25010.json", "routes-map.json", "DICCIONARIO_BD.md", "design-tokens.json"]
     },
     {
       "id": "E5",
       "name": "Trazabilidad Bidireccional e Inspección (RTM + Auditoría ISO 29148)",
       "cycle": "MESO",
-      "deliverables": ["05-RTM.json", "05-RTM.md", "APPSEC_BASELINE.md", "QA_STRATEGY.md"]
+      "deliverables": ["docs/requirements/04-verification/rtm.csv", "docs/requirements/04-verification/features/RF-XXX.feature", "docs/requisitos/05-RTM.json", "APPSEC_BASELINE.md", "QA_STRATEGY.md"]
     },
     {
       "id": "E6",
       "name": "Línea Base (Requirements Baseline) y Construcción Controlada",
       "cycle": "MESO/MICRO",
-      "deliverables": ["baselines/current-baseline.json", "BACKEND_ARCHITECTURE.md", "Código Real"]
+      "deliverables": ["docs/requirements/00-governance/baseline.json", "docs/requirements/00-governance/CHANGELOG-REQ.md", "BACKEND_ARCHITECTURE.md", "Código Real"]
     },
     {
       "id": "E7",
