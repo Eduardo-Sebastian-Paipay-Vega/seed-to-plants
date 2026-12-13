@@ -55,3 +55,4 @@ autopilot infra verificar [--strict] [--json] # Audita estructura AS-IS/TO-BE, 6
 ```
 
 Consulta las matrices completas de decisión, caché de 4 niveles y fases `1..6` en `references/reference-architecture-6-layers.md`.
+- **Alineación ISO/IEC/IEEE 15288:2023 (Etapa 3 · `SyRS`):** En sistemas híbridos o con múltiples subsistemas, redes y Edge, `INFRA_AS_IS.md` + `INFRA_TO_BE.md` alimentan la **Especificación del Sistema Integrado (`03-SyRS.md`)** mediante `autopilot ciclo iniciar --con-syrs` (en software puro se consolida directo en el SRS).

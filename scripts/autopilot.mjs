@@ -168,6 +168,7 @@ function printHelp() {
   console.log('  autopilot infra             (as-is-to-be) Infraestructura AS-IS / TO-BE: escanear|iniciar|verificar (6 capas, caché 4 niveles, roadmap)');
   console.log('  autopilot clonar            (cloner)      Landing Cloner (DevTools + Playwright): iniciar|estado|autorizar|verificar (docs/landing-clone/)');
   console.log('  autopilot requerimientos    (req-csv)     Requerimientos coloquiales & Stakeholders CSV: escanear|iniciar|verificar (RFC 4180, ISO 29148)');
+  console.log('  autopilot ciclo             (iso)         Ciclo ISO 29148/15288/25010: mapa|iniciar|auditar|congelar|impacto (BRS→StRS→SRS→RTM→Baseline)');
   console.log('  autopilot externas          (external)    Comprueba/actualiza externas read-only (Cloudflare + Spec Kit + OpenSpec) [--check]');
   console.log('  autopilot nueva-skill       (new-skill)   Crea nueva skill validada en la fuente única');
   console.log('  autopilot verificar         (verify)      Ejecuta la suite completa de verificación');
@@ -265,6 +266,10 @@ function main() {
     const hasDir = rest.includes('--dir');
     const reqArgs = hasDir ? rest : [...rest, '--dir', CALLER_CWD];
     runNode('.claude/skills/generador-requerimientos-csv/scripts/req-csv-cli.mjs', reqArgs, CALLER_CWD);
+  } else if (cmd === 'ciclo' || cmd === 'iso' || cmd === 'rtm' || cmd === 'jerarquia') {
+    const hasDir = rest.includes('--dir');
+    const isoArgs = hasDir ? rest : [...rest, '--dir', CALLER_CWD];
+    runNode('scripts/iso-lifecycle-cli.mjs', isoArgs, CALLER_CWD);
   } else if (cmd === 'external' || cmd === 'externas') {
     runNode('scripts/sync-external.mjs', rest);
   } else if (cmd === 'new-skill' || cmd === 'nueva-skill') {

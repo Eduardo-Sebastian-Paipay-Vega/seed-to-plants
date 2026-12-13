@@ -1071,6 +1071,68 @@ try {
     reqVerifyClean.passed === true
     && reqVerifyClean.requirementsCount === 1
     && reqVerifyClean.errors.length === 0);
+
+  // 7.24 Prueba real de skills-hierarchy.json (paridad 1:1 con 46 skills) e iso-lifecycle-cli.mjs (mapa + iniciar + auditar + congelar + impacto)
+  const hierarchyPath = path.join(REPO_ROOT, 'skills-hierarchy.json');
+  const hierarchy = JSON.parse(fs.readFileSync(hierarchyPath, 'utf8'));
+  const hierarchyNames = (hierarchy.skills || []).map((s) => s.name).sort();
+  const parityOk = hierarchyNames.length === skillDirs.length
+    && hierarchyNames.every((n, i) => n === skillDirs[i]);
+  check('Integración skills-hierarchy.json: mapea 1:1 exactamente todas las skills del repositorio',
+    parityOk && (hierarchy.stages || []).length === 8);
+
+  const isoScript = path.join(REPO_ROOT, 'scripts', 'iso-lifecycle-cli.mjs');
+  const isoMapa = JSON.parse(execFileSync(process.execPath, [isoScript, 'mapa', '--json'], { encoding: 'utf8' }));
+
+  const isoDir = path.join(tmpRoot, 'iso-lifecycle-app');
+  fs.mkdirSync(isoDir, { recursive: true });
+  execFileSync(process.execPath, [isoScript, 'iniciar', '--dir', isoDir, '--incremento', 'INC-01'], { stdio: 'pipe' });
+  const isoAuditOk = JSON.parse(execFileSync(process.execPath, [isoScript, 'auditar', '--dir', isoDir, '--strict', '--json'], { encoding: 'utf8' }));
+
+  // Probar fallo --strict ante requisito huérfano (ISO-002) y ambiguo sin métrica (ISO-004)
+  const rtmFile = path.join(isoDir, 'docs', 'requisitos', '05-RTM.json');
+  const rtmDirty = JSON.parse(fs.readFileSync(rtmFile, 'utf8'));
+  rtmDirty.softwareRequirements.push({
+    id: 'RF-99',
+    type: 'RF',
+    increment: 'INC-01',
+    status: 'ACTIVO',
+    iso25010: 'Eficiencia de Desempeno',
+    statement: 'El sistema debe ser rápido y amigable, etc.',
+    upstreamStRs: [],
+    upstreamOpsCon: [],
+    module: 'MOD-99',
+    contracts: [],
+    gherkin: 'Dado algo, Entonces algo.',
+    qaVerification: 'tests/rf99.spec.ts',
+  });
+  fs.writeFileSync(rtmFile, JSON.stringify(rtmDirty, null, 2), 'utf8');
+
+  let isoBlockedDirty = false;
+  try {
+    execFileSync(process.execPath, [isoScript, 'auditar', '--dir', isoDir, '--strict'], { stdio: 'pipe' });
+  } catch {
+    isoBlockedDirty = true;
+  }
+  const isoAuditDirtyJson = JSON.parse(execFileSync(process.execPath, [isoScript, 'auditar', '--dir', isoDir, '--json'], { encoding: 'utf8' }));
+
+  // Restaurar limpio, congelar línea base v1.0 y probar análisis de impacto bidireccional
+  execFileSync(process.execPath, [isoScript, 'iniciar', '--dir', isoDir, '--incremento', 'INC-01', '--force'], { stdio: 'pipe' });
+  const isoFreeze = JSON.parse(execFileSync(process.execPath, [isoScript, 'congelar', '--dir', isoDir, '--version', 'v1.0', '--json'], { encoding: 'utf8' }));
+  const isoImpact = JSON.parse(execFileSync(process.execPath, [isoScript, 'impacto', 'RF-01', '--dir', isoDir, '--json'], { encoding: 'utf8' }));
+
+  check('Integración iso-lifecycle-cli.mjs: iniciar + auditar --strict aprueba (activo + DIFERIDO) y bloquea huérfano (ISO-002) + ambiguo (ISO-004)',
+    isoMapa.skillsCount === skillDirs.length
+    && isoAuditOk.passed === true
+    && isoBlockedDirty === true
+    && isoAuditDirtyJson.errors.some((e) => e.includes('ISO-002'))
+    && isoAuditDirtyJson.errors.some((e) => e.includes('ISO-004')));
+  check('Integración iso-lifecycle-cli.mjs: congelar v1.0 genera hashes SHA-256 e impacto RF-01 propaga STRS-01 -> OPS-01 -> OBJ-01',
+    isoFreeze.passed === true
+    && fs.existsSync(path.join(isoDir, 'docs', 'requisitos', 'baselines', 'baseline-v1.0.json'))
+    && isoImpact.upwardPropagation.stRs.some((s) => s.id === 'STRS-01')
+    && isoImpact.upwardPropagation.opsCon.some((o) => o.id === 'OPS-01')
+    && isoImpact.upwardPropagation.brs.some((b) => b.id === 'OBJ-01'));
 } finally {
   fs.rmSync(tmpRoot, { recursive: true, force: true });
 }

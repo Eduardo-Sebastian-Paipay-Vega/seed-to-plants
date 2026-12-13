@@ -49,4 +49,5 @@ autopilot requerimientos verificar [--strict] [--json] # Valida RFC 4180, 6 colu
 ## 4. Puentes con el Toolkit y Referencia
 
 - **Consume:** `/crear-plan-maestro` (`plan-maestro.md`), `/repo-playbook` (`PROJECT_PLAYBOOK.md`), `/routes-architect` (`CATALOGO_RUTAS.md`) y `/screen-spec-architect` (`docs/frontend/modulos/*.md`).
+- **Alineación ISO/IEC/IEEE 29148:2018 (Etapa 2 · Ciclo Meso):** `stakeholders.csv` y `requerimientos_sistema.csv` materializan el **StRS** y los escenarios **OpsCon** en lenguaje de dominio, alimentando `docs/requisitos/05-RTM.json` bajo la **Regla 1 (Derivación descendente estricta: `BRS → StRS/OpsCon → SRS`)**. Verifica la trazabilidad con `autopilot ciclo auditar --strict`.
 - **Referencia normativa y plantillas:** Lee `references/estandares-y-plantillas-csv.md` antes de redactar los CSV finales.

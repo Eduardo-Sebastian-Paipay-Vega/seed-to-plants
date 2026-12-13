@@ -1,0 +1,156 @@
+{
+  "version": "1.0.0",
+  "standards": [
+    "ISO/IEC/IEEE 29148:2018",
+    "ISO/IEC/IEEE 15288:2023",
+    "ISO/IEC 25010:2023"
+  ],
+  "cycles": {
+    "MACRO": {
+      "frequency": "Inicio del proyecto y cierres de fase",
+      "artifacts": [
+        "00-GLOSARIO.md",
+        "01-BRS.md",
+        "01-ConOps.md",
+        "03-SyRS.md"
+      ],
+      "objective": "Fijar visión, alcance macro, restricciones legales y arquitectura de referencia."
+    },
+    "MESO": {
+      "frequency": "Cada entrega funcional / incremento (4 a 8 semanas)",
+      "artifacts": [
+        "02-StRS.md",
+        "02-OpsCon.md",
+        "04-SRS.md",
+        "05-RTM.json",
+        "baselines/baseline-<INC>.json"
+      ],
+      "objective": "Detallar, validar y congelar la línea base del bloque funcional que entra a construcción."
+    },
+    "MICRO": {
+      "frequency": "Cada sprint (1 a 2 semanas) o solicitud de cambio",
+      "artifacts": [
+        "Criterios Gherkin",
+        "Delta SRS",
+        "05-RTM.json",
+        "CHG-XXXX",
+        "CHANGELOG_INTERNO.md"
+      ],
+      "objective": "Absorber aprendizajes de pruebas y demos sin perder consistencia con BRS ni OpsCon."
+    }
+  },
+  "operativeRules": {
+    "R1_DERIVACION_DESCENDENTE": "Ningún RF existe en SRS/RTM sin su escenario en OpsCon o necesidad en StRS vinculada al BRS.",
+    "R2_ACTUALIZACION_ASCENDENTE": "Todo cambio técnico que afecte reglas o flujos actualiza primero OpsCon/StRS, luego SRS, luego RTM y registra CHG-XXXX.",
+    "R3_DETALLE_PROGRESIVO": "BRS + ConOps al 100% macro; OpsCon + SRS + RTM detallados con precisión granular solo para el incremento ACTIVO (el resto queda DIFERIDO)."
+  },
+  "stages": [
+    {
+      "id": "E0",
+      "name": "Orquestación y Contexto Transversal",
+      "cycle": "TRANSVERSAL",
+      "deliverables": ["toolkit.config.json", "docs/pt/loop-state.json"]
+    },
+    {
+      "id": "E1",
+      "name": "Estrategia y Operación Global (BRS + ConOps + Glosario)",
+      "cycle": "MACRO",
+      "deliverables": ["00-GLOSARIO.md", "01-BRS.md", "01-ConOps.md", "PROJECT_PLAYBOOK.md", "plan-maestro.md"]
+    },
+    {
+      "id": "E2",
+      "name": "Necesidades y Escenarios de Uso (StRS + OpsCon)",
+      "cycle": "MESO",
+      "deliverables": ["02-StRS.md", "02-OpsCon.md", "stakeholders.csv", "requerimientos_sistema.csv", "SCR-XXX"]
+    },
+    {
+      "id": "E3",
+      "name": "Especificación del Sistema Integrado (SyRS — consolidable en software puro)",
+      "cycle": "MACRO",
+      "deliverables": ["03-SyRS.md", "INFRA_AS_IS.md", "INFRA_TO_BE.md", "docs/cloudflare/*.md"]
+    },
+    {
+      "id": "E4",
+      "name": "Requisitos de Software, Calidad (SRS + ISO/IEC 25010:2023) y Contratos",
+      "cycle": "MESO",
+      "deliverables": ["04-SRS.md", "routes-map.json", "DICCIONARIO_BD.md", "design-tokens.json", "00_relacional.md", "01_frontend.md"]
+    },
+    {
+      "id": "E5",
+      "name": "Trazabilidad Bidireccional e Inspección (RTM + Auditoría ISO 29148)",
+      "cycle": "MESO",
+      "deliverables": ["05-RTM.json", "05-RTM.md", "APPSEC_BASELINE.md", "QA_STRATEGY.md"]
+    },
+    {
+      "id": "E6",
+      "name": "Línea Base (Requirements Baseline) y Construcción Controlada",
+      "cycle": "MESO/MICRO",
+      "deliverables": ["baselines/current-baseline.json", "BACKEND_ARCHITECTURE.md", "Código Real"]
+    },
+    {
+      "id": "E7",
+      "name": "Bucle Cíclico de Retroalimentación, Despliegue y Evolución",
+      "cycle": "MICRO/MESO/MACRO",
+      "deliverables": ["CHG-XXXX", "CHANGELOG_INTERNO.md", "docs/arquitectura/*", "Guías y Manuales"]
+    }
+  ],
+  "externalReferences": {
+    "installableSkills": "external/cloudflare-skills (24 skills oficiales read-only)",
+    "sddTemplates": ["external/spec-kit", "external/openspec"]
+  },
+  "skills": [
+    { "name": "pt", "stage": "E0", "tier": "core", "cycle": "TRANSVERSAL" },
+    { "name": "iniciar-toolkit", "stage": "E0", "tier": "core", "cycle": "TRANSVERSAL" },
+
+    { "name": "repo-playbook", "stage": "E1", "tier": "core", "cycle": "MACRO" },
+    { "name": "crear-plan-maestro", "stage": "E1", "tier": "core", "cycle": "MACRO" },
+
+    { "name": "generador-requerimientos-csv", "stage": "E2", "tier": "core", "cycle": "MESO" },
+    { "name": "screen-spec-architect", "stage": "E2", "tier": "core", "cycle": "MESO" },
+
+    { "name": "infra-as-is-to-be", "stage": "E3", "tier": "core", "cycle": "MACRO" },
+    { "name": "cl-flare", "stage": "E3", "tier": "core", "cycle": "MACRO" },
+
+    { "name": "routes-architect", "stage": "E4", "tier": "core", "cycle": "MESO" },
+    { "name": "db-guardian", "stage": "E4", "tier": "core", "cycle": "MESO" },
+    { "name": "support-db", "stage": "E4", "tier": "specialist", "cycle": "MESO" },
+    { "name": "diccionario-datos", "stage": "E4", "tier": "specialist", "cycle": "MESO" },
+    { "name": "design-tokens-source", "stage": "E4", "tier": "core", "cycle": "MESO" },
+    { "name": "screen-designer-sdd", "stage": "E4", "tier": "core", "cycle": "MESO" },
+
+    { "name": "appsec-engineering", "stage": "E5", "tier": "core", "cycle": "MESO" },
+    { "name": "engineering-qa", "stage": "E5", "tier": "core", "cycle": "MESO" },
+    { "name": "mock-free-audit", "stage": "E5", "tier": "core", "cycle": "MICRO" },
+
+    { "name": "backend-architect", "stage": "E6", "tier": "core", "cycle": "MICRO" },
+    { "name": "screen-builder-sdd", "stage": "E6", "tier": "core", "cycle": "MICRO" },
+    { "name": "system-state-screens", "stage": "E6", "tier": "core", "cycle": "MICRO" },
+    { "name": "enterprise-sidebar", "stage": "E6", "tier": "specialist", "cycle": "MICRO" },
+    { "name": "motion-design-engineer", "stage": "E6", "tier": "specialist", "cycle": "MICRO" },
+    { "name": "frontend-standards", "stage": "E6", "tier": "specialist", "cycle": "MICRO" },
+    { "name": "frontend-review", "stage": "E6", "tier": "specialist", "cycle": "MICRO" },
+    { "name": "responsividad", "stage": "E6", "tier": "micro-pattern", "cycle": "MICRO" },
+    { "name": "mejorar-vista-fija", "stage": "E6", "tier": "micro-pattern", "cycle": "MICRO" },
+    { "name": "tabla-orden-dinamico", "stage": "E6", "tier": "micro-pattern", "cycle": "MICRO" },
+    { "name": "resaltar-fila-abierta", "stage": "E6", "tier": "micro-pattern", "cycle": "MICRO" },
+    { "name": "website-landing-cloner", "stage": "E6", "tier": "core", "cycle": "MESO" },
+    { "name": "landing-design-guardian", "stage": "E6", "tier": "core", "cycle": "MESO" },
+    { "name": "busqueda", "stage": "E6", "tier": "core", "cycle": "MESO" },
+    { "name": "landing-page-optimization-engineering", "stage": "E6", "tier": "core", "cycle": "MESO" },
+    { "name": "landing-uniformizar", "stage": "E6", "tier": "wrapper", "cycle": "MICRO" },
+    { "name": "landing-recopilar", "stage": "E6", "tier": "wrapper", "cycle": "MICRO" },
+    { "name": "landing-auditar", "stage": "E6", "tier": "wrapper", "cycle": "MICRO" },
+    { "name": "landing-aplicar", "stage": "E6", "tier": "wrapper", "cycle": "MICRO" },
+    { "name": "landing-verificar", "stage": "E6", "tier": "wrapper", "cycle": "MICRO" },
+    { "name": "landing-actualizar", "stage": "E6", "tier": "wrapper", "cycle": "MICRO" },
+
+    { "name": "change-governance", "stage": "E7", "tier": "core", "cycle": "MICRO" },
+    { "name": "actualizar-contexto", "stage": "E7", "tier": "core", "cycle": "MICRO" },
+    { "name": "crear-guia-tecnica", "stage": "E7", "tier": "specialist", "cycle": "MESO" },
+    { "name": "crear-manual-usuario", "stage": "E7", "tier": "specialist", "cycle": "MESO" },
+    { "name": "reporte-semanal-resumen", "stage": "E7", "tier": "specialist", "cycle": "MICRO" },
+    { "name": "resolver-conflicto-merge", "stage": "E7", "tier": "specialist", "cycle": "MICRO" },
+    { "name": "update-main-staging", "stage": "E7", "tier": "specialist", "cycle": "MESO" },
+    { "name": "diagnostico-staging", "stage": "E7", "tier": "specialist", "cycle": "MICRO" }
+  ]
+}

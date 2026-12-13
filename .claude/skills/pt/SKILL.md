@@ -72,3 +72,13 @@ autopilot pt loop <init|status|step|finish>       # Estado persistente (docs/pt/
 ```
 
 Consulta los 12 parámetros de ingeniería y puentes SDD en `references/prompt-12-params-and-sdd.md`.
+
+---
+
+## 5. Sincronización con el Ciclo Normativo ISO 29148 / 15288 (`autopilot ciclo`)
+
+Cuando orquestes proyectos medianos o empresariales, enruta respetando las **3 velocidades** y las **3 reglas operativas**:
+1. **Horizontes:** **Ciclo Macro** (`BRS + ConOps + Glosario` / `SyRS`) → **Ciclo Meso** (`StRS + OpsCon + SRS/ISO 25010 + RTM + Baseline`) → **Ciclo Micro** (deltas por sprint, `Gherkin` y `CHG-XXXX`).
+2. **Regla 1 (Derivación descendente):** no generar un `RF` en el `SRS` si no existe su escenario en `OpsCon` o necesidad en `StRS` (`autopilot ciclo auditar --strict`).
+3. **Regla 2 (Actualización ascendente):** ante cambios técnicos que alteren reglas o flujos, ejecuta `autopilot ciclo impacto <ID>` y actualiza primero `OpsCon`/`StRS`, luego `SRS`, luego `RTM` y re-congela con `autopilot ciclo congelar`.
+4. **Regla 3 (Detalle progresivo):** detalla de forma granular solo el incremento `ACTIVO` (deja el resto como `DIFERIDO`).

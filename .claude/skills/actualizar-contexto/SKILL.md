@@ -70,3 +70,4 @@ Localizar los archivos vivos del repositorio actual:
 - [ ] Los nombres de módulos, carpetas y endpoints coinciden 1:1 con el código fuente real.
 - [ ] No se eliminaron explicaciones o contextos históricos previos sin justificación explícita.
 - [ ] El formato Markdown mantiene consistencia visual con el resto de la documentación existente.
+- [ ] **Sincronización ISO 29148 (si aplica):** Si el `git diff` alteró flujos operativos o reglas de negocio, se ejecutó `autopilot ciclo impacto <ID>` para propagar primero en `02-OpsCon.md` / `02-StRS.md` → `04-SRS.md` → `05-RTM.json` y se verificó con `autopilot ciclo auditar --strict`.

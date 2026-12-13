@@ -5,6 +5,80 @@
 
 ---
 
+## 00. 🏛️ Esquema Maestro de Derivación Progresiva y Ciclos (`ISO/IEC/IEEE 29148:2018` · `15288:2023` · `25010:2023`)
+
+> **Fuente de verdad verificada por máquina:** [`skills-hierarchy.json`](../skills-hierarchy.json) · **CLI ejecutable:** `autopilot ciclo <mapa|iniciar|auditar|congelar|impacto>`.  
+> La documentación y el desarrollo evolucionan mediante **derivación progresiva descendente** combinada con **bucles iterativos de validación y propagación ascendente vía RTM**.
+
+```mermaid
+flowchart TD
+    E0["⚡ E0 · Transversal: /pt + /iniciar-toolkit<br/>(Contexto + Orquestación sin alucinaciones)"]
+
+    E1["1️⃣ E1 · Estrategia y Operación Global [MACRO]<br/>BRS + ConOps + Glosario<br/>(/repo-playbook · /crear-plan-maestro)"]
+    E2["2️⃣ E2 · Necesidades y Escenarios [MESO]<br/>StRS + OpsCon<br/>(/generador-requerimientos-csv · /screen-spec-architect)"]
+    E3["3️⃣ E3 · Sistema Integrado [MACRO · opcional en SW puro]<br/>SyRS<br/>(/infra-as-is-to-be · /cl-flare)"]
+    E4["4️⃣ E4 · Requisitos SW y Calidad [MESO]<br/>SRS + ISO/IEC 25010:2023 + Contratos<br/>(/routes-architect · /db-guardian · /design-tokens-source · /screen-designer-sdd)"]
+    E5["5️⃣ E5 · Trazabilidad e Inspección [MESO]<br/>RTM (05-RTM.json) + Auditoría ISO 29148<br/>(autopilot ciclo auditar --strict · /appsec-engineering · /engineering-qa · /mock-free-audit)"]
+    E6["6️⃣ E6 · Línea Base y Construcción [MESO/MICRO]<br/>Requirements Baseline (SHA-256) + Código Real<br/>(autopilot ciclo congelar · /backend-architect · /screen-builder-sdd · Landing)"]
+    E7["7️⃣ E7 · Bucle Cíclico y Evolución [MICRO/MESO]<br/>Change Governance + Contexto + Deploy<br/>(/change-governance · /actualizar-contexto · Guías/Manuales · Staging)"]
+
+    E0 --> E1 --> E2 --> E3 --> E4 --> E5 --> E6 --> E7
+    E2 -.->|"SW puro (SyRS consolidado)"| E4
+
+    E7 -->|"⬆️ Propagación ascendente vía RTM<br/>(autopilot ciclo impacto → OpsCon/StRS → SRS → RTM)"| E2
+    E7 -->|"🔄 Iteración incremental Delta (Sprint / Release)"| E2
+```
+
+### Sincronización de Ciclos a Tres Velocidades
+
+| Horizonte | Frecuencia Típica | Documentos que se Crean / Actualizan | Objetivo del Bucle |
+| :--- | :--- | :--- | :--- |
+| **Ciclo Macro** *(Proyecto / Versión Mayor)* | Inicio del proyecto y cierres de fase | `01-BRS.md`, `01-ConOps.md`, `00-GLOSARIO.md`, `03-SyRS.md` | Fijar visión, alcance macro, restricciones legales y arquitectura de referencia. |
+| **Ciclo Meso** *(Incremento / Release 4–8 sem)* | Cada entrega funcional | `02-StRS.md`, `02-OpsCon.md`, `04-SRS.md`, `05-RTM.json`, `baselines/` | Detallar, validar y congelar la línea base del bloque funcional que entra a construcción. |
+| **Ciclo Micro** *(Sprint / Cambio 1–2 sem)* | Cada sprint o hallazgo técnico | Criterios Gherkin, Delta `SRS`, `05-RTM.json`, `CHG-XXXX` | Absorber aprendizajes de pruebas y demos sin perder consistencia con `BRS` ni `OpsCon`. |
+
+### Tres Reglas Operativas Anti-Retrabajo (Validadas por `autopilot ciclo auditar --strict`)
+1. **Derivación descendente estricta (`ISO-002`):** Ningún `RF` existe en el `SRS` / `RTM` sin su escenario en `OpsCon` o necesidad en `StRS` vinculada al `BRS`.
+2. **Actualización ascendente ante cambios (`ISO-005` + `autopilot ciclo impacto`):** Si un ajuste técnico altera reglas o flujos, se actualiza primero `OpsCon`/`StRS`, luego `SRS` y finalmente la `RTM` (`changeHistory` + nueva línea base).
+3. **Detalle progresivo *"justo a tiempo"* (`ISO-003`):** `BRS + ConOps` cubren el 100% macro; `OpsCon + SRS + RTM` se detallan con precisión granular (`Gherkin`, `module`, `qaVerification`) solo para el incremento `ACTIVO` (el resto queda `DIFERIDO`).
+
+### Jerarquía de las 46 Skills por Etapa Normativa (`E0..E7`)
+
+<details>
+<summary><b>⚡ E0 · Orquestación y Contexto Transversal (2 skills)</b></summary>
+`/pt` *(Core)* · `/iniciar-toolkit` *(Core)*
+</details>
+<details>
+<summary><b>1️⃣ E1 · Estrategia y Operación Global — BRS + ConOps + Glosario (2 skills · Ciclo Macro)</b></summary>
+`/repo-playbook` *(Core)* · `/crear-plan-maestro` *(Core)*
+</details>
+<details>
+<summary><b>2️⃣ E2 · Necesidades y Escenarios de Uso — StRS + OpsCon (2 skills · Ciclo Meso)</b></summary>
+`/generador-requerimientos-csv` *(Core)* · `/screen-spec-architect` *(Core)*
+</details>
+<details>
+<summary><b>3️⃣ E3 · Sistema Integrado — SyRS condicional (2 skills · Ciclo Macro)</b></summary>
+`/infra-as-is-to-be` *(Core)* · `/cl-flare` *(Core · orquesta 24 skills externas Cloudflare)*
+</details>
+<details>
+<summary><b>4️⃣ E4 · Requisitos SW, Calidad ISO 25010 y Contratos (6 skills · Ciclo Meso)</b></summary>
+`/routes-architect` *(Core)* · `/db-guardian` *(Core)* · `/support-db` *(Especialista)* · `/diccionario-datos` *(Especialista)* · `/design-tokens-source` *(Core)* · `/screen-designer-sdd` *(Core)*
+</details>
+<details>
+<summary><b>5️⃣ E5 · Trazabilidad Bidireccional e Inspección — RTM + Calidad (3 skills · Ciclo Meso/Micro)</b></summary>
+`/appsec-engineering` *(Core)* · `/engineering-qa` *(Core)* · `/mock-free-audit` *(Core)*
+</details>
+<details>
+<summary><b>6️⃣ E6 · Línea Base y Construcción Controlada (21 skills · Ciclo Meso/Micro)</b></summary>
+`/backend-architect` *(Core)* · `/screen-builder-sdd` *(Core)* · `/system-state-screens` *(Core)* · `/enterprise-sidebar` *(Especialista)* · `/motion-design-engineer` *(Especialista)* · `/frontend-standards` *(Especialista)* · `/frontend-review` *(Especialista)* · 4 Micro-patrones (`responsividad`, `mejorar-vista-fija`, `tabla-orden-dinamico`, `resaltar-fila-abierta`) · `/website-landing-cloner` *(Core)* · `/landing-design-guardian` *(Core)* · `/busqueda` *(Core)* · `/landing-page-optimization-engineering` *(Core)* · 6 Atajos `landing-*`
+</details>
+<details>
+<summary><b>7️⃣ E7 · Bucle Cíclico, Evolución y Despliegue (8 skills · Ciclo Micro/Meso)</b></summary>
+`/change-governance` *(Core)* · `/actualizar-contexto` *(Core)* · `/crear-guia-tecnica` *(Especialista)* · `/crear-manual-usuario` *(Especialista)* · `/reporte-semanal-resumen` *(Especialista)* · `/resolver-conflicto-merge` *(Especialista)* · `/update-main-staging` *(Especialista)* · `/diagnostico-staging` *(Especialista)*
+</details>
+
+---
+
 ## 0. 🔄 Ciclo de Vida Completo del Software (SDLC End-to-End con `/pt`, Spec Kit y OpenSpec)
 
 Así entra **`/pt`** junto con **`external/spec-kit`** (proyectos nuevos) y **`external/openspec`** (repositorios existentes/mantenimiento) dentro del ciclo completo de ingeniería de software, desde el día 0 hasta producción y evolución continua:
