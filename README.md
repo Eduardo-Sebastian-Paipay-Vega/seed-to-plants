@@ -54,6 +54,52 @@ flowchart TD
     DEP -.->|"🔄 Siguiente iteración"| PT
 ```
 
+### 🁢 Mini-Orquestadores por Capa (Efecto Dominó · Pestañas Rápidas)
+
+<details>
+<summary><b>🁣 CAPA 0 · Arranque, Orquestación y Contexto (4 skills)</b></summary>
+
+`Entrada` → `/pt` (`autopilot pt contexto`) → `/repo-playbook` *(si es ajeno/existente)* → `/iniciar-toolkit` (`toolkit.config.json`) → `/crear-plan-maestro` (`plan-maestro.md`) → **Gate C0** → *Dispara Capa 1*.
+
+</details>
+
+<details>
+<summary><b>🁤 CAPA 1 · Contratos Técnicos — Fuentes Únicas (5 skills)</b></summary>
+
+`Desde Capa 0` → `/routes-architect` (`routes-map.json`) + `/db-guardian` (`DICCIONARIO_BD.md`, apoyado por `/support-db` y `/diccionario-datos`) + `/design-tokens-source` (`design-tokens.json`) → **Gate C1** → *Dispara Capa 2*.
+
+</details>
+
+<details>
+<summary><b>🁥 CAPA 2 · Planificación SDD y Diseño de Pantallas (3 skills + Spec Kit / OpenSpec)</b></summary>
+
+`Desde Capa 1` → `/pt #plan` (`external/spec-kit` o `external/openspec` → `tasks.md`) → `/screen-spec-architect` (`SCR-XXX`) → `/screen-designer-sdd` (`00_relacional` + `01_frontend`) → **Gate C2** → *Dispara Capa 3*.
+
+</details>
+
+<details>
+<summary><b>🁦 CAPA 3 · Construcción Especializada — Código Real (20 skills)</b></summary>
+
+`Desde Capa 2` → **Backend:** `/backend-architect` · **Frontend:** `/screen-builder-sdd` + `/system-state-screens` + `/enterprise-sidebar` + `/motion-design-engineer` + `/frontend-standards` + 4 micro-patrones · **Público:** `/website-landing-cloner` / `/landing-design-guardian` *(+ 6 atajos)* → `/busqueda` → `/landing-page-optimization-engineering` → **Gate C3** → *Dispara Capa 4*.
+
+</details>
+
+<details>
+<summary><b>🁧 CAPA 4 · Calidad, Seguridad, Anti-Mock e Infraestructura (9 skills + 24 Cloudflare)</b></summary>
+
+`Desde Capa 3` → `autopilot pt gate --strict` (`/backend-architect` + `/appsec-engineering` + `/engineering-qa` + `/mock-free-audit`) + `/frontend-review` → *(Auto-fix si falla)* → `/infra-as-is-to-be` → `/cl-flare` *(24 CF)* | `/update-main-staging` + `/diagnostico-staging` + `/resolver-conflicto-merge` → **Gate C4** → *Dispara Capa 5*.
+
+</details>
+
+<details>
+<summary><b>🁨 CAPA 5 · Cierre Documental y Entrega (5 skills)</b></summary>
+
+`Desde Capa 4` → `/change-governance` (`CHG-XXXX`) → `/actualizar-contexto` (`git diff`) → `/crear-guia-tecnica` → `/crear-manual-usuario` (`.docx`) + `/reporte-semanal-resumen` → **🏁 Cierre**.
+
+</details>
+
+> Ver diagramas Mermaid detallados de cada capa en **[`docs/ARQUITECTURA_Y_FLUJO_SKILLS.md`](docs/ARQUITECTURA_Y_FLUJO_SKILLS.md#0b--mini-orquestadores-por-capa-efecto-dominó--pestañas-interactivas)**.
+
 ---
 
 ## 🚀 ¿Por dónde empezar? (La Skill Iniciadora)

@@ -69,6 +69,121 @@ flowchart TD
 
 ---
 
+## 0B. 🁢 Mini-Orquestadores por Capa (Efecto Dominó · Pestañas Interactivas)
+
+Despliega cada capa para ver su **inventario exacto**, su **diagrama de procedimiento tipo dominó** (qué entra, en qué orden actúan las skills y qué compuerta dispara la siguiente capa):
+
+<details open>
+<summary><b>🁣 CAPA 0 · Arranque, Orquestación y Contexto Base (4 skills)</b></summary>
+
+* **Propósito:** Establecer la identidad técnica y las reglas de negocio del repositorio antes de tocar código o definir contratos.
+* **Inventario:** `/pt` *(Orquestador + Loop)* · `/iniciar-toolkit` · `/repo-playbook` · `/crear-plan-maestro`.
+
+```mermaid
+flowchart LR
+    IN(["📥 Entrada: Repo nuevo o ajeno"]) --> PT["⚡ /pt (autopilot pt contexto)<br/>Detecta Greenfield vs Brownfield"]
+    PT -->|"Brownfield"| RP["📘 /repo-playbook<br/>PROJECT_PLAYBOOK.md + AGENTS.md"]
+    PT -->|"Greenfield"| IT["🚀 /iniciar-toolkit<br/>toolkit.config.json"]
+    RP --> IT
+    IT --> PM["📜 /crear-plan-maestro<br/>RF · CU · RBAC · Out-of-Scope"]
+    PM -->|"✅ Gate C0: Contexto + Reglas listos"| NEXT(["➡️ Dispara CAPA 1"])
+```
+
+</details>
+
+<details>
+<summary><b>🁤 CAPA 1 · Contratos Técnicos — Fuentes Únicas de Verdad (5 skills)</b></summary>
+
+* **Propósito:** Congelar rutas, esquema de base de datos y tokens visuales para que Frontend, Backend y QA no inventen nombres.
+* **Inventario:** `/routes-architect` · `/db-guardian` · `/support-db` · `/diccionario-datos` · `/design-tokens-source`.
+
+```mermaid
+flowchart LR
+    IN(["📥 Desde CAPA 0"]) --> RA["🗺️ /routes-architect<br/>routes-map.json + CATALOGO_RUTAS.md"]
+    IN --> DBG["🗄️ /db-guardian (+ /support-db, /diccionario-datos)<br/>DICCIONARIO_BD.md + ER Mermaid"]
+    IN --> DTS["🎨 /design-tokens-source<br/>design-tokens.json (WCAG 2.2 AA)"]
+    RA --> GATE{"🔒 Gate C1<br/>rutas + bd + tokens OK?"}
+    DBG --> GATE
+    DTS --> GATE
+    GATE -->|"✅ PASS"| NEXT(["➡️ Dispara CAPA 2"])
+```
+
+</details>
+
+<details>
+<summary><b>🁥 CAPA 2 · Planificación SDD y Diseño de Pantallas (3 skills + 2 libs externas)</b></summary>
+
+* **Propósito:** Convertir los contratos de Capa 1 en especificaciones verificables, diseño por pantalla y tareas atómicas (`tasks.md`).
+* **Inventario:** `/pt #plan` (`external/spec-kit` o `external/openspec`) · `/screen-spec-architect` · `/screen-designer-sdd`.
+
+```mermaid
+flowchart LR
+    IN(["📥 Desde CAPA 1"]) --> PLAN["📋 /pt #plan<br/>Spec Kit (nuevo) | OpenSpec (existente)"]
+    PLAN -->|"tasks.md + spec/proposal"| SSA["📐 /screen-spec-architect<br/>SCR-XXX por módulo"]
+    SSA --> SDS["🖌️ /screen-designer-sdd<br/>00_relacional.md + 01_frontend.md"]
+    SDS -->|"✅ Gate C2: Plan y Diseño aprobados"| NEXT(["➡️ Dispara CAPA 3"])
+```
+
+</details>
+
+<details>
+<summary><b>🁦 CAPA 3 · Construcción Especializada — Código Real (20 skills)</b></summary>
+
+* **Propósito:** Implementar código real de Frontend, Backend, Sitio Público y Animaciones sin desviarse de Capas 1 y 2.
+* **Inventario:**
+  * *Frontend:* `/screen-builder-sdd` · `/system-state-screens` · `/enterprise-sidebar` · `/motion-design-engineer` · `/frontend-standards` · `/responsividad` · `/mejorar-vista-fija` · `/tabla-orden-dinamico` · `/resaltar-fila-abierta`.
+  * *Backend:* `/backend-architect`.
+  * *Sitio Público:* `/website-landing-cloner` · `/landing-design-guardian` *(+ 6 atajos `landing-*`)* · `/busqueda` · `/landing-page-optimization-engineering`.
+
+```mermaid
+flowchart LR
+    IN(["📥 Desde CAPA 2"]) --> BE["⚙️ /backend-architect<br/>Capas · Transacciones · Fronteras"]
+    IN --> FE["🧱 /screen-builder-sdd<br/>+ /system-state-screens + /enterprise-sidebar<br/>+ /motion-design-engineer + micro-patrones"]
+    IN --> PUB["🌐 /website-landing-cloner / /landing-design-guardian<br/>→ /busqueda (SEO) → /landing-page-optimization-engineering"]
+    BE --> GATE{"🔒 Gate C3<br/>Código compilado?"}
+    FE --> GATE
+    PUB --> GATE
+    GATE -->|"✅ PASS"| NEXT(["➡️ Dispara CAPA 4"])
+```
+
+</details>
+
+<details>
+<summary><b>🁧 CAPA 4 · Calidad, Seguridad, Anti-Mock e Infraestructura (9 skills + 24 Cloudflare)</b></summary>
+
+* **Propósito:** Validar seguridad OWASP, pruebas reales, ausencia de mocks, arquitectura AS-IS/TO-BE y preparar despliegue.
+* **Inventario:** `/appsec-engineering` · `/engineering-qa` · `/mock-free-audit` · `/frontend-review` · `/infra-as-is-to-be` · `/cl-flare` *(24 skills Cloudflare)* · `/update-main-staging` · `/diagnostico-staging` · `/resolver-conflicto-merge`.
+
+```mermaid
+flowchart LR
+    IN(["📥 Desde CAPA 3"]) --> GATE["🔁 autopilot pt gate --strict<br/>/backend-architect + /appsec-engineering<br/>+ /engineering-qa + /mock-free-audit"]
+    GATE -->|"❌ FAIL (auto-fix)"| FIX["🔧 Auto-corrección (máx 3 fallos)"] --> GATE
+    GATE -->|"✅ PASS"| INF["🏗️ /infra-as-is-to-be → /cl-flare | GCP staging<br/>(+ /resolver-conflicto-merge)"]
+    INF -->|"✅ Gate C4: Verificado y desplegable"| NEXT(["➡️ Dispara CAPA 5"])
+```
+
+</details>
+
+<details>
+<summary><b>🁨 CAPA 5 · Cierre Documental, Gobierno de Cambios y Entrega (5 skills)</b></summary>
+
+* **Propósito:** Dejar trazabilidad formal, documentación viva sincronizada con `git diff` y entregables para equipo y gerencia.
+* **Inventario:** `/change-governance` · `/actualizar-contexto` · `/crear-guia-tecnica` · `/crear-manual-usuario` · `/reporte-semanal-resumen`.
+
+```mermaid
+flowchart LR
+    IN(["📥 Desde CAPA 4"]) --> CHG["📋 /change-governance<br/>Ficha CHG-XXXX + CHANGELOG_INTERNO.md"]
+    CHG --> ACT["🔄 /actualizar-contexto<br/>git diff → docs/arquitectura"]
+    ACT --> DOC["📚 /crear-guia-tecnica → /crear-manual-usuario (.docx)"]
+    ACT --> REP["📊 /reporte-semanal-resumen"]
+    DOC --> END(["🏁 Cierre Completo"])
+    REP --> END
+```
+
+</details>
+
+---
+
 ## 1. 🧩 Gráficas Separadas por Capa (Vistas Especializadas)
 
 Para no depender de un solo diagrama grande, aquí tienes el flujo natural separado por cada capa técnica del software:
