@@ -1,6 +1,6 @@
 ---
 name: generador-requerimientos-csv
-description: Audita documentación intermedia del proyecto (RF, CU, diagramas y vistas) bajo la Frontera del Sitio (IREB CPRE), distingue Requisitos técnicos de Requerimientos operativos en lenguaje coloquial (ISO/IEC/IEEE 29148:2018 y BABOK v3) y genera stakeholders.csv y requerimientos_sistema.csv en formato RFC 4180 con integridad referencial y verificación estricta mediante `autopilot requerimientos`.
+description: Audita documentación intermedia del proyecto (RF, CU, diagramas y vistas) bajo la Frontera del Sitio (IREB CPRE), distingue Requisitos técnicos de Requerimientos operativos en lenguaje coloquial (ISO/IEC/IEEE 29148:2018 y BABOK v3) y genera stakeholders.csv y requerimientos_sistema.csv en formato RFC 4180 con integridad referencial y verificación estricta mediante `seed requerimientos`.
 ---
 
 # 📊 `/generador-requerimientos-csv` — Requerimientos Coloquiales & Stakeholders en CSV (RFC 4180)
@@ -22,7 +22,7 @@ description: Audita documentación intermedia del proyecto (RF, CU, diagramas y 
 ## 2. Flujo de Trabajo (`R0–R4`)
 
 1. **`R0 · Auditoría de Frontera y Puntos Medios:`**
-   Ejecuta `autopilot requerimientos escanear` y lee los `.md` del repositorio para inventariar módulos, actores reales, códigos `RF`/`CU` en alcance y secciones `Out-of-Scope`.
+   Ejecuta `seed requerimientos escanear` y lee los `.md` del repositorio para inventariar módulos, actores reales, códigos `RF`/`CU` en alcance y secciones `Out-of-Scope`.
 2. **`R1 · Panel de Stakeholders (`docs/requerimientos/stakeholders.csv`):`**
    Identifica cada entidad, área o cargo real vinculado al sitio usando exactamente estas 6 columnas:
    `ID_Stakeholder,Nombre_Entidad_Rol,Categoria,Nivel_Participacion,Necesidad_General_en_el_Sitio,Modulos_Vinculados`
@@ -32,16 +32,16 @@ description: Audita documentación intermedia del proyecto (RF, CU, diagramas y 
 4. **`R3 · Integridad Referencial:`**
    Todo valor en `Stakeholder_Vinculado` (si hay varios, sepáralos con `;`) debe corresponder a un `ID_Stakeholder` (o `Nombre_Entidad_Rol`) existente en `stakeholders.csv`.
 5. **`R4 · Verificación Mecánica Estricta:`**
-   Ejecuta `autopilot requerimientos verificar --strict` hasta obtener `0` errores (`REQ-001`–`REQ-006`).
+   Ejecuta `seed requerimientos verificar --strict` hasta obtener `0` errores (`REQ-001`–`REQ-006`).
 
 ---
 
-## 3. Comandos CLI (`autopilot requerimientos` / `autopilot req-csv`)
+## 3. Comandos CLI (`seed requerimientos` / `seed req-csv`)
 
 ```bash
-autopilot requerimientos escanear [--json]           # Escanea docs/, detecta códigos RF/CU y delimitaciones Out-of-Scope
-autopilot requerimientos iniciar [--force]           # Crea docs/requerimientos/stakeholders.csv y requerimientos_sistema.csv base
-autopilot requerimientos verificar [--strict] [--json] # Valida RFC 4180, 6 columnas, integridad referencial, 0 jerga técnica y trazabilidad RF
+seed requerimientos escanear [--json]           # Escanea docs/, detecta códigos RF/CU y delimitaciones Out-of-Scope
+seed requerimientos iniciar [--force]           # Crea docs/requerimientos/stakeholders.csv y requerimientos_sistema.csv base
+seed requerimientos verificar [--strict] [--json] # Valida RFC 4180, 6 columnas, integridad referencial, 0 jerga técnica y trazabilidad RF
 ```
 
 ---
@@ -49,5 +49,5 @@ autopilot requerimientos verificar [--strict] [--json] # Valida RFC 4180, 6 colu
 ## 4. Puentes con el Toolkit y Referencia
 
 - **Consume:** `/crear-plan-maestro` (`plan-maestro.md`), `/repo-playbook` (`PROJECT_PLAYBOOK.md`), `/routes-architect` (`CATALOGO_RUTAS.md`) y `/screen-spec-architect` (`docs/frontend/modulos/*.md`).
-- **Alineación ISO/IEC/IEEE 29148:2018 (Etapa 2 · Ciclo Meso):** `stakeholders.csv` y `requerimientos_sistema.csv` materializan el **StRS** y los escenarios **OpsCon** en lenguaje de dominio, alimentando `docs/requisitos/05-RTM.json` bajo la **Regla 1 (Derivación descendente estricta: `BRS → StRS/OpsCon → SRS`)**. Verifica la trazabilidad con `autopilot ciclo auditar --strict`.
+- **Alineación ISO/IEC/IEEE 29148:2018 (Etapa 2 · Ciclo Meso):** `stakeholders.csv` y `requerimientos_sistema.csv` materializan el **StRS** y los escenarios **OpsCon** en lenguaje de dominio, alimentando `docs/requisitos/05-RTM.json` bajo la **Regla 1 (Derivación descendente estricta: `BRS → StRS/OpsCon → SRS`)**. Verifica la trazabilidad con `seed ciclo auditar --strict`.
 - **Referencia normativa y plantillas:** Lee `references/estandares-y-plantillas-csv.md` antes de redactar los CSV finales.

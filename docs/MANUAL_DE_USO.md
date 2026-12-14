@@ -1,4 +1,4 @@
-# 📖 Manual de Uso del Usuario — Developer Autopilot Skills
+# 📖 Manual de Uso del Usuario — Seed to Plants
 
 Este manual está diseñado para que cualquier desarrollador aproveche al máximo las **53 skills** del kit en su día a día, organizado por **pestañas desplegables por funcionalidad** (incluyendo el ciclo normativo ISO 29148/15288 con `/spec-brs`, `/spec-conops`, `/spec-opscon`, `/spec-strs`, `/spec-syrs`, `/spec-srs` y el compilador editorial `.docx` de Fase 1.1 `/spec-deliverables-docx`).
 
@@ -95,37 +95,37 @@ En el chat de tu agente de IA, escribe:
 <summary><b>🎬 Módulo 2: Identidad Visual, Motion Design (MDES) & Pantallas del Sistema (3 skills interoperables)</b></summary>
 
 ### `/design-tokens-source`
-* **Para qué sirve:** Fuente única de verdad de todos los tokens visuales (identidad de marca, neutros, estados, conversión automática Hex→HSL para `shadcn/ui`, overrides aislados de landing, tipografía, sidebar y puente `[data-motion-theme="brand"]` para MDES). Su CLI (`autopilot tokens iniciar|extraer|sincronizar-landing|generar|auditar`) verifica contraste **WCAG 2.2 AA** real y detecta tokens duplicados y hex sueltos en componentes.
+* **Para qué sirve:** Fuente única de verdad de todos los tokens visuales (identidad de marca, neutros, estados, conversión automática Hex→HSL para `shadcn/ui`, overrides aislados de landing, tipografía, sidebar y puente `[data-motion-theme="brand"]` para MDES). Su CLI (`seed tokens iniciar|extraer|sincronizar-landing|generar|auditar`) verifica contraste **WCAG 2.2 AA** real y detecta tokens duplicados y hex sueltos en componentes.
 * **Ejemplo de prompt:**
   > *"/design-tokens-source extrae todos los tokens actuales de este frontend, genera design-tokens.json + docs/diseno/DESIGN_TOKENS.md y audita contraste WCAG y hex sueltos."*
 
 ### `/screen-spec-architect` *(Gestor Frontend — Herramienta #1)*
-* **Para qué sirve:** Genera y mantiene la propuesta y especificación técnica SDD de cada pantalla (`SCR-XXX`) agrupada por módulo a partir de `routes-map.json`, `RF-XX`, `CU-XX`, roles RBAC y `design-tokens.json`, lista para programación Frontend-First (`autopilot pantallas iniciar|sincronizar|generar|auditar`).
+* **Para qué sirve:** Genera y mantiene la propuesta y especificación técnica SDD de cada pantalla (`SCR-XXX`) agrupada por módulo a partir de `routes-map.json`, `RF-XX`, `CU-XX`, roles RBAC y `design-tokens.json`, lista para programación Frontend-First (`seed pantallas iniciar|sincronizar|generar|auditar`).
 * **Ejemplo de prompt:**
   > *"/screen-spec-architect toma todas nuestras rutas definidas y el Plan Maestro, genera las especificaciones SDD por módulo en docs/frontend/modulos/ con layout, componentes, validaciones, estados UI y criterios de aceptación."*
 
 ### `/screen-designer-sdd` *(Gestor Frontend — Herramienta #2)*
-* **Para qué sirve:** Diseña en detalle **cada pantalla** con documentos independientes (`00_relacional.md` + `01_frontend.md` en nivel `#frontend`, más `#backend` y `#integraciones`), aplicando el estándar **UI-STD-001** (Base-8, densidad, 6 estados de input, 5 estados de datos, validación `onBlur`, WCAG 2.2 AA), alineando cada componente `CMP-XXX` a la librería UI real (`PrimeReact`, `shadcn/ui`, `PrimeNG`, `MUI`, `Vuetify`) y comprobando documentalmente que cada componente cumple sus `RF`/`CU` (`autopilot disenar generar|verificar --strict`).
+* **Para qué sirve:** Diseña en detalle **cada pantalla** con documentos independientes (`00_relacional.md` + `01_frontend.md` en nivel `#frontend`, más `#backend` y `#integraciones`), aplicando el estándar **UI-STD-001** (Base-8, densidad, 6 estados de input, 5 estados de datos, validación `onBlur`, WCAG 2.2 AA), alineando cada componente `CMP-XXX` a la librería UI real (`PrimeReact`, `shadcn/ui`, `PrimeNG`, `MUI`, `Vuetify`) y comprobando documentalmente que cada componente cumple sus `RF`/`CU` (`seed disenar generar|verificar --strict`).
 * **Ejemplo de prompt:**
-  > *"/screen-designer-sdd #frontend diseña cada pantalla en docs/frontend/pantallas/ alineada a nuestra librería UI real, genera 00_relacional.md y 01_frontend.md con fichas CMP-XXX y comprueba documentalmente con autopilot disenar verificar --strict."*
+  > *"/screen-designer-sdd #frontend diseña cada pantalla en docs/frontend/pantallas/ alineada a nuestra librería UI real, genera 00_relacional.md y 01_frontend.md con fichas CMP-XXX y comprueba documentalmente con seed disenar verificar --strict."*
 
 ### `/screen-builder-sdd` *(Gestor Frontend — Herramienta #3)*
-* **Para qué sirve:** Construye el **código productivo real Frontend-First** pantalla por pantalla (con subagentes en paralelo por módulo) a partir de `00_relacional.md` + `01_frontend.md`, aplicando `design-tokens.json` (cero hex hardcoded), la librería UI real sin mezclas, 5 estados UI, validación `onBlur`, WCAG 2.2 AA y adaptadores DTO listos para conectar al backend (`autopilot construir estado|verificar|marcar`).
+* **Para qué sirve:** Construye el **código productivo real Frontend-First** pantalla por pantalla (con subagentes en paralelo por módulo) a partir de `00_relacional.md` + `01_frontend.md`, aplicando `design-tokens.json` (cero hex hardcoded), la librería UI real sin mezclas, 5 estados UI, validación `onBlur`, WCAG 2.2 AA y adaptadores DTO listos para conectar al backend (`seed construir estado|verificar|marcar`).
 * **Ejemplo de prompt:**
-  > *"/screen-builder-sdd construye las pantallas aprobadas del módulo autenticación siguiendo 01_frontend.md, design-tokens.json y nuestra librería UI, ejecuta autopilot construir verificar --strict + build y márcalas como UI_READY."*
+  > *"/screen-builder-sdd construye las pantallas aprobadas del módulo autenticación siguiendo 01_frontend.md, design-tokens.json y nuestra librería UI, ejecuta seed construir verificar --strict + build y márcalas como UI_READY."*
 
 ### `/routes-architect`
-* **Para qué sirve:** Fuente única de verdad de **todas las rutas del sistema** (Frontend por grupos/módulos/RF/RBAC, Backend REST, Microservicios, WebSockets, pantallas de error/estado, interceptores HTTP, logs y discrepancias OpenAPI). Funciona tanto **planeado desde documentación** (`plan-maestro.md` / RFs / SDDs) como **extrayendo del código real** (`autopilot rutas iniciar|extraer|generar|auditar`).
+* **Para qué sirve:** Fuente única de verdad de **todas las rutas del sistema** (Frontend por grupos/módulos/RF/RBAC, Backend REST, Microservicios, WebSockets, pantallas de error/estado, interceptores HTTP, logs y discrepancias OpenAPI). Funciona tanto **planeado desde documentación** (`plan-maestro.md` / RFs / SDDs) como **extrayendo del código real** (`seed rutas iniciar|extraer|generar|auditar`).
 * **Ejemplo de prompt:**
   > *"/routes-architect toma todos los RF de docs/planeacion/plan-maestro.md y el código actual, establece docs/arquitectura/routes-map.json, genera CATALOGO_RUTAS.md con Mermaid y audita ambigüedades OpenAPI y rutas sin RBAC."*
 
 ### `/busqueda`
-* **Para qué sirve:** Estándar técnico integral de **SEO y visibilidad en buscadores con IA (GEO/AEO)** de punta a punta (infraestructura, backend, frontend SSR/SSG, `robots.txt`, `sitemap.xml`, `canonical`, `JSON-LD`, `manifest.webmanifest`, aislamiento público/privado, Core Web Vitals y matriz de auditoría 0–100). Conecta automáticamente con `routes-map.json`, `design-tokens.json` y `scope.json` vía `autopilot busqueda iniciar|extraer|generar|auditar`.
+* **Para qué sirve:** Estándar técnico integral de **SEO y visibilidad en buscadores con IA (GEO/AEO)** de punta a punta (infraestructura, backend, frontend SSR/SSG, `robots.txt`, `sitemap.xml`, `canonical`, `JSON-LD`, `manifest.webmanifest`, aislamiento público/privado, Core Web Vitals y matriz de auditoría 0–100). Conecta automáticamente con `routes-map.json`, `design-tokens.json` y `scope.json` vía `seed busqueda iniciar|extraer|generar|auditar`.
 * **Ejemplo de prompt:**
   > *"/busqueda audita e implementa el estándar técnico SEO y GEO de este proyecto usando nuestras rutas públicas y tokens de marca, genera sitemap/robots/JSON-LD y corre la auditoría 0-100 en modo estricto."*
 
 ### `/landing-page-optimization-engineering`
-* **Para qué sirve:** Ingeniería integral de optimización y verificación de landing pages (`F0–F10` con `GATE 1` de autorización). Combina presupuestos (`strict`/`balanced`/`flexible`), auditoría real de activos/imágenes/fuentes/scripts, Árbol KPI, CRO, accesibilidad WCAG 2.2 AA, SEO técnico (delegado a `/busqueda`), comparativa antes/después y generador de `lighthouserc.json` vía `autopilot optimizar`.
+* **Para qué sirve:** Ingeniería integral de optimización y verificación de landing pages (`F0–F10` con `GATE 1` de autorización). Combina presupuestos (`strict`/`balanced`/`flexible`), auditoría real de activos/imágenes/fuentes/scripts, Árbol KPI, CRO, accesibilidad WCAG 2.2 AA, SEO técnico (delegado a `/busqueda`), comparativa antes/después y generador de `lighthouserc.json` vía `seed optimizar`.
 * **Ejemplo de prompt:**
   > *"/landing-page-optimization-engineering realiza FULL AUDIT + OPTIMIZATION BLUEPRINT de nuestra landing sin alterar la identidad visual ni modificar código hasta mi aprobación en GATE 1."*
 
@@ -178,7 +178,7 @@ Este kit garantiza que nadie degrade el diseño de tus páginas públicas y que 
   > *"Acabo de agregar la tabla de suscripciones. Ejecuta /diccionario-datos para documentar los campos y actualizar el markdown."*
 
 ### `/db-guardian`
-* **Para qué sirve:** Guardián activo de base de datos para SQL, Prisma y Django ORM. Cada vez que se crea o modifica una tabla, columna o relación FK, calcula el diff exacto, lo registra en `docs/bd/HISTORIAL_CAMBIOS_BD.md` (`DB-0001`...), regenera `docs/bd/DICCIONARIO_BD.md` con su **diagrama ER Mermaid** y audita drift, `DROP`/`TRUNCATE`, FKs sin índice y RLS/PII (`autopilot bd registrar|extraer|generar|auditar`).
+* **Para qué sirve:** Guardián activo de base de datos para SQL, Prisma y Django ORM. Cada vez que se crea o modifica una tabla, columna o relación FK, calcula el diff exacto, lo registra en `docs/bd/HISTORIAL_CAMBIOS_BD.md` (`DB-0001`...), regenera `docs/bd/DICCIONARIO_BD.md` con su **diagrama ER Mermaid** y audita drift, `DROP`/`TRUNCATE`, FKs sin índice y RLS/PII (`seed bd registrar|extraer|generar|auditar`).
 * **Ejemplo de prompt:**
   > *"/db-guardian registra estos cambios de migración, actualiza el diccionario de datos con el diagrama ER y ejecuta la auditoría estricta de integridad y drift."*
 
@@ -188,7 +188,7 @@ Este kit garantiza que nadie degrade el diseño de tus páginas públicas y que 
 <summary><b>📝 Módulo 5: Documentación Viva, Arquitectura y Gobierno de Cambios (6 skills)</b></summary>
 
 ### `/repo-playbook` *(Documentación Primordial para Repos Ajenos y Vibe Coding Seguro)*
-* **Para qué sirve:** Reconoce repositorios ajenos o heredados en modo solo lectura (`F0–F7`) y construye la documentación complementaria de 3 niveles: `PROJECT_PLAYBOOK.md` (20 bloques con etiquetas `CONFIRMADO`/`INFERIDO`/`PENDIENTE`), `AGENTS.md` (reglas operativas, zonas protegidas y contrato de modificación) y `docs/engineering/` (`baseline.json` + ADRs) vía `autopilot playbook escanear|iniciar|verificar`.
+* **Para qué sirve:** Reconoce repositorios ajenos o heredados en modo solo lectura (`F0–F7`) y construye la documentación complementaria de 3 niveles: `PROJECT_PLAYBOOK.md` (20 bloques con etiquetas `CONFIRMADO`/`INFERIDO`/`PENDIENTE`), `AGENTS.md` (reglas operativas, zonas protegidas y contrato de modificación) y `docs/engineering/` (`baseline.json` + ADRs) vía `seed playbook escanear|iniciar|verificar`.
 * **Ejemplo de prompt:**
   > *"/repo-playbook ejecuta reconocimiento F0–F7 en solo lectura sobre este repositorio, genera PROJECT_PLAYBOOK.md, AGENTS.md y docs/engineering/baseline.json distinguiendo hechos CONFIRMADOS de PENDIENTES sin modificar código."*
 
@@ -243,7 +243,7 @@ Este kit garantiza que nadie degrade el diseño de tus páginas públicas y que 
   > *"/update-main-staging para publicar los cambios validados a staging."*
 
 ### `/cl-flare` (`#crear`, `#subida`, `#actualización`)
-* **Para qué sirve:** Orquestador multi-agente para migrar, desplegar y mantener proyectos en Cloudflare aprovechando las **22 skills oficiales de Cloudflare** del repositorio. Genera evaluaciones paralelas por área (`SELECCIONADA/DESCARTADA`), Plan Maestro en rama `cloudflare`, ejecución con subagentes y verificación de guardrails vía `autopilot cf estado|iniciar|verificar`.
+* **Para qué sirve:** Orquestador multi-agente para migrar, desplegar y mantener proyectos en Cloudflare aprovechando las **22 skills oficiales de Cloudflare** del repositorio. Genera evaluaciones paralelas por área (`SELECCIONADA/DESCARTADA`), Plan Maestro en rama `cloudflare`, ejecución con subagentes y verificación de guardrails vía `seed cf estado|iniciar|verificar`.
 * **Ejemplo de prompt:**
   > *"/cl-flare #crear plan para migrar este repositorio a Cloudflare evaluando Pages, Workers, D1/Hyperdrive, R2 y Turnstile sin desplegar todavía."*
 
@@ -333,7 +333,7 @@ Para no tener que explicarle al agente el contexto desde cero cada vez, copia y 
 > *Una vez generado el contexto, muestra un resumen conciso del entorno detectado y las skills recomendadas para comenzar a construir funcionalidades con arquitectura limpia."*
 
 #### B. Prompt de Actualización (Nuevas Skills / Nuevas Herramientas)
-> *"Se han incorporado nuevas skills o mejoras al toolkit en GitHub. Por favor actualiza el submódulo ejecutando `git submodule update --remote --merge .developer-autopilot` y vuelve a ejecutar `node .developer-autopilot/scripts/install.mjs --target claude-project` (o el target de mi agente).*
+> *"Se han incorporado nuevas skills o mejoras al toolkit en GitHub. Por favor actualiza el submódulo ejecutando `git submodule update --remote --merge .seed-to-plants` y vuelve a ejecutar `node .seed-to-plants/scripts/install.mjs --target claude-project` (o el target de mi agente).*
 > 
 > *Luego ejecuta `/iniciar-toolkit` para refrescar `toolkit.config.json` con cualquier cambio reciente en dependencias o carpetas del proyecto, y confirma que todas las herramientas están sincronizadas y listas."*
 

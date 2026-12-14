@@ -212,7 +212,7 @@ function cmdTemplates(opts) {
 function cmdVerify(opts) {
   const targetFile = opts.positional[0];
   if (!targetFile) {
-    console.error('❌ Debes indicar un archivo Markdown a verificar: autopilot pt verificar <archivo.md> [--strict]');
+    console.error('❌ Debes indicar un archivo Markdown a verificar: seed pt verificar <archivo.md> [--strict]');
     process.exit(2);
   }
   const absFile = path.resolve(opts.dir, targetFile);
@@ -424,7 +424,7 @@ async function resolveLoopContextForRfs(targetDir, rfList) {
     if (!allowedStatuses.has(fm.status)) {
       return {
         ok: false,
-        error: `[PT-LOOP-RF-UNAPPROVED] ${rfId} está en status="${fm.status}". Debe estar como mínimo en "approved" (usa \`autopilot ciclo transicionar-rf ${rfId} --to ...\`).`,
+        error: `[PT-LOOP-RF-UNAPPROVED] ${rfId} está en status="${fm.status}". Debe estar como mínimo en "approved" (usa \`seed ciclo transicionar-rf ${rfId} --to ...\`).`,
       };
     }
   }
@@ -491,7 +491,7 @@ async function cmdLoop(opts) {
 
   const state = readState();
   if (!state) {
-    console.error(`❌ No existe estado de loop en ${statePath}. Ejecuta: autopilot pt loop init --goal "..."`);
+    console.error(`❌ No existe estado de loop en ${statePath}. Ejecuta: seed pt loop init --goal "..."`);
     process.exit(2);
   }
 

@@ -1,7 +1,7 @@
 # SEO (`/busqueda`), UX/UI, CRO, Accesibilidad y Seguridad (`LP-05/06/07/08/09`)
 
 ## LP-05: SEO Técnico — Delegación Obligatoria a `/busqueda`
-**No duplicar reglas SEO aquí.** Toda auditoría, configuración y validación SEO de la landing se ejecuta mediante **`/busqueda`** (`autopilot busqueda extraer|generar|auditar --strict`):
+**No duplicar reglas SEO aquí.** Toda auditoría, configuración y validación SEO de la landing se ejecuta mediante **`/busqueda`** (`seed busqueda extraer|generar|auditar --strict`):
 - Metadatos únicos (`title`, `description`, `canonical`), Open Graph, Twitter Cards, `robots.txt`, `sitemap.xml`, `JSON-LD` Schema.org, prevención de *soft 404*, aislamiento respecto a rutas privadas (`/routes-architect` y `.claude/landing-design/scope.json`) y cumplimiento `L0–L3` + matriz 0–100.
 - Solo aplicar `hreflang` si la landing es realmente multilingüe.
 
@@ -14,7 +14,7 @@
 - **Regla de honestidad (`RULE-003`):** si no hay datos históricos de `BASELINE_CONVERSION_RATE`, registrar `"Línea base comercial no disponible"` y **no** atribuir incrementos garantizados de conversión sin prueba A/B o analítica real.
 
 ## LP-08: Accesibilidad (WCAG 2.2 AA)
-- Contraste mínimo `4.5:1` texto normal / `3:1` UI (verificado con `autopilot tokens auditar`), foco visible (`:focus-visible`), navegación completa por teclado, `<label>` en formularios, `alt` descriptivo (y `alt=""` en decorativas) y respeto a `prefers-reduced-motion`.
+- Contraste mínimo `4.5:1` texto normal / `3:1` UI (verificado con `seed tokens auditar`), foco visible (`:focus-visible`), navegación completa por teclado, `<label>` en formularios, `alt` descriptivo (y `alt=""` en decorativas) y respeto a `prefers-reduced-motion`.
 
 ## LP-09: Seguridad y Privacidad
 - HTTPS obligatorio, cabeceras `CSP`, `HSTS`, `X-Content-Type-Options`, protección anti-spam en formularios públicos, cero secretos/tokens en HTML cliente y auditoría de scripts de terceros.

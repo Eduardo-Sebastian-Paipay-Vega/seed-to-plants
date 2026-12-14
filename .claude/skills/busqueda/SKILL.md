@@ -29,7 +29,7 @@ Actúa como **Principal SEO Engineer, Full-Stack Architect, Web Performance Engi
 - **Workflows:** `workflows/audit-existing-project.md` · `workflows/implement-seo.md` · `workflows/investigate-indexing.md`
 - **Plantillas:** `templates/audit-report.md` · `templates/findings-matrix.md` · `templates/implementation-plan.md`
 - **Pruebas conductuales:** `tests/scenarios.md`
-- **CLI determinista:** `scripts/seo-cli.mjs` (`autopilot busqueda iniciar|extraer|generar|auditar`)
+- **CLI determinista:** `scripts/seo-cli.mjs` (`seed busqueda iniciar|extraer|generar|auditar`)
 
 ---
 
@@ -49,25 +49,25 @@ Actúa como **Principal SEO Engineer, Full-Stack Architect, Web Performance Engi
 ## Flujo Obligatorio de Trabajo
 
 1. **Identificar modo** (por defecto: `DISCOVERY` + `AUDIT` en solo lectura).
-2. **Descubrir proyecto y recopilar evidencia:** leer `toolkit.config.json`, `docs/arquitectura/routes-map.json`, `docs/diseno/design-tokens.json`, `.claude/landing-design/scope.json` y ejecutar `autopilot busqueda extraer --json` (y `auditar --url http://localhost:<puerto>` si hay servidor local activo para comprobar HTTP real y *soft 404*).
+2. **Descubrir proyecto y recopilar evidencia:** leer `toolkit.config.json`, `docs/arquitectura/routes-map.json`, `docs/diseno/design-tokens.json`, `.claude/landing-design/scope.json` y ejecutar `seed busqueda extraer --json` (y `auditar --url http://localhost:<puerto>` si hay servidor local activo para comprobar HTTP real y *soft 404*).
 3. **Auditar módulos aplicables y clasificar hallazgos:**
    - Evaluar solo módulos relevantes al tipo de proyecto (justificar los no aplicables).
    - Asignar nivel **`L0–L3`** por capacidad y emitir cada hallazgo con el esquema `SEO-XX-001` (`templates/findings-matrix.md`), separando **Verificados**, **No verificados** y **Bloqueados**.
 4. **Diseñar arquitectura y plan por fases** (`templates/audit-report.md` + `templates/implementation-plan.md`).
 5. **Compuerta de autorización obligatoria:**
    - **Sin autorización:** entregar informe y plan **sin modificar código**.
-   - **Con autorización:** ejecutar `workflows/implement-seo.md` de forma incremental → correr `autopilot busqueda generar` + `autopilot busqueda auditar --strict` + pruebas reales del proyecto → verificar cero regresiones → emitir informe de evidencias y cierre.
+   - **Con autorización:** ejecutar `workflows/implement-seo.md` de forma incremental → correr `seed busqueda generar` + `seed busqueda auditar --strict` + pruebas reales del proyecto → verificar cero regresiones → emitir informe de evidencias y cierre.
 
 ---
 
 ## Comandos CLI y Convivencia con el Toolkit
 
 ```bash
-autopilot busqueda iniciar --domain "https://tu-dominio.com"     # Crea docs/seo/seo-config.json absorbiendo rutas y tokens
-autopilot busqueda extraer --json                                # Inventario real de señales SEO en el repo
-autopilot busqueda generar                                       # Genera SEO_REPORT.md (L0-L3 + 0-100), robots, sitemap, manifest y JSON-LD
-autopilot busqueda auditar --strict                              # Valida fugas privadas, duplicados, ciclos 301, JSON-LD y score 0-100
-autopilot busqueda auditar --url http://localhost:3000 --strict  # Comprueba además HTTP real, robots/sitemap y detección de Soft-404
+seed busqueda iniciar --domain "https://tu-dominio.com"     # Crea docs/seo/seo-config.json absorbiendo rutas y tokens
+seed busqueda extraer --json                                # Inventario real de señales SEO en el repo
+seed busqueda generar                                       # Genera SEO_REPORT.md (L0-L3 + 0-100), robots, sitemap, manifest y JSON-LD
+seed busqueda auditar --strict                              # Valida fugas privadas, duplicados, ciclos 301, JSON-LD y score 0-100
+seed busqueda auditar --url http://localhost:3000 --strict  # Comprueba además HTTP real, robots/sitemap y detección de Soft-404
 ```
 
 - **Integración natural:** respeta el aislamiento de `/routes-architect` y `/landing-design-guardian`, hereda paleta de `/design-tokens-source`, evita conflictos con `/system-state-screens` (404/503 reales), se apoya en `/web-perf` para CWV avanzados y registra cambios estructurales (`301`, rutas públicas) con `/change-governance` (`CHG-XXXX`).

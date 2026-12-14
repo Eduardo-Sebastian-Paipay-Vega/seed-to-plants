@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /**
- * Developer Autopilot Skills — Instalador Multi-Agente con Manifiesto (0 dependencias)
+ * Seed to Plants — Instalador Multi-Agente con Manifiesto (0 dependencias)
  *
  * Garantiza sincronización exacta (réplica limpia) mediante un manifiesto por destino
- * (`.developer-autopilot-manifest.json`):
+ * (`.seed-to-plants-manifest.json`):
  *  - Reemplaza limpiamente cada skill administrada (sin dejar archivos viejos dentro).
  *  - Elimina automáticamente skills obsoletas que ya no existen en la fuente.
  *  - NUNCA toca ni elimina skills ajenas al toolkit que el usuario haya creado.
@@ -28,7 +28,8 @@ const REPO_ROOT = path.resolve(__dirname, '..');
 const SKILLS_SRC = path.join(REPO_ROOT, '.claude', 'skills');
 const EXTERNAL_SOURCES_FILE = path.join(REPO_ROOT, 'external', 'sources.json');
 const LANDING_SCOPE_SRC = path.join(REPO_ROOT, '.claude', 'landing-design', 'scope.json');
-export const MANIFEST_FILENAME = '.developer-autopilot-manifest.json';
+export const MANIFEST_FILENAME = '.seed-to-plants-manifest.json';
+export const LEGACY_MANIFEST_FILENAME = '.developer-autopilot-manifest.json';
 
 const VALID_TARGETS = [
   'claude-project',
@@ -120,22 +121,24 @@ function syncDirExact(src, dst, dryRun) {
 }
 
 function readPreviousManifest(skillsDst) {
-  const manifestPath = path.join(skillsDst, MANIFEST_FILENAME);
-  if (!fs.existsSync(manifestPath)) return null;
-  try {
-    const data = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
-    if (data && data.managedBy === 'developer-autopilot-skills' && Array.isArray(data.skills)) {
-      return data;
+  for (const filename of [MANIFEST_FILENAME, LEGACY_MANIFEST_FILENAME]) {
+    const manifestPath = path.join(skillsDst, filename);
+    if (!fs.existsSync(manifestPath)) continue;
+    try {
+      const data = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+      if (data && (data.managedBy === 'seed-to-plants' || data.managedBy === 'developer-autopilot-skills') && Array.isArray(data.skills)) {
+        return data;
+      }
+    } catch {
+      continue;
     }
-  } catch {
-    return null;
   }
   return null;
 }
 
 function buildRulesFile(skills, skillsRelDir) {
   const lines = [
-    '# Developer Autopilot Skills — Reglas generadas automáticamente',
+    '# Seed to Plants — Reglas generadas automáticamente',
     '',
     `Este proyecto cuenta con ${skills.length} skills instaladas en \`${skillsRelDir}/\`.`,
     'Antes de ejecutar tareas cubiertas por una skill, lee su `SKILL.md` correspondiente y consulta `toolkit.config.json`:',
@@ -188,8 +191,10 @@ function installSingle(target, skills, opts) {
     // Escribir manifiesto de skills administradas
     if (!opts.dryRun) {
       fs.mkdirSync(skillsDst, { recursive: true });
+      const legacyManifestPath = path.join(skillsDst, LEGACY_MANIFEST_FILENAME);
+      if (fs.existsSync(legacyManifestPath)) safeRemove(legacyManifestPath);
       const manifestData = {
-        managedBy: 'developer-autopilot-skills',
+        managedBy: 'seed-to-plants',
         target,
         includeExternal: opts.includeExternal,
         updatedAt: new Date().toISOString(),
@@ -215,13 +220,17 @@ function installSingle(target, skills, opts) {
   }
 
   let rulesPath = null;
-  if (target === 'cursor') rulesPath = path.join(opts.dest, '.cursor', 'rules', 'developer-autopilot.mdc');
+  if (target === 'cursor') rulesPath = path.join(opts.dest, '.cursor', 'rules', 'seed-to-plants.mdc');
   else if (target === 'windsurf') rulesPath = path.join(opts.dest, '.windsurfrules');
   else if (target === 'cline') rulesPath = path.join(opts.dest, '.clinerules');
 
   if (rulesPath) {
     if (!opts.dryRun) {
       fs.mkdirSync(path.dirname(rulesPath), { recursive: true });
+      if (target === 'cursor') {
+        const legacyCursor = path.join(opts.dest, '.cursor', 'rules', 'developer-autopilot.mdc');
+        if (fs.existsSync(legacyCursor)) safeRemove(legacyCursor);
+      }
       fs.writeFileSync(rulesPath, buildRulesFile(skills, '.claude/skills'), 'utf8');
     }
     console.log(`${tag}[${target}] Reglas generadas: ${rulesPath}`);

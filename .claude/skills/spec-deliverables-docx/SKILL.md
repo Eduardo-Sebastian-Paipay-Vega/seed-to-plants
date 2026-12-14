@@ -23,7 +23,7 @@ Antes de generar cualquier `.docx`, el motor ejecuta la validación estricta de 
 
 ## 4. Ejecución y Auditoría QA OOXML
 ```bash
-autopilot ciclo exportar-docx --org "Nombre Organización" --author "Arquitecto"
-autopilot ciclo auditar-docx --strict
+seed ciclo exportar-docx --org "Nombre Organización" --author "Arquitecto"
+seed ciclo auditar-docx --strict
 ```
 También puedes invocar directamente `scripts/export-docx.mjs`. Consulta las reglas editoriales y de inspección OOXML (`DOCX-QA-001..004`) en `references/editorial-standard-iso15289.md`.

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Developer Autopilot Skills — Suite de verificación automatizada (0 dependencias)
+ * Seed to Plants — Suite de verificación automatizada (0 dependencias)
  *
  * Verifica:
  *  1. Frontmatter YAML válido en todas las skills (name == carpeta, description >= 20 chars).
@@ -100,11 +100,18 @@ for (const [rel, re] of docChecks) {
   check(`${rel} anuncia exactamente ${count} skills`, re.test(txt));
 }
 
+const readmeTxt = fs.readFileSync(path.join(REPO_ROOT, 'README.md'), 'utf8');
+check('Logo actualizado a assets/logo.png y marca Seed to Plants en README.md',
+  fs.existsSync(path.join(REPO_ROOT, 'assets', 'logo.png'))
+  && !fs.existsSync(path.join(REPO_ROOT, 'assets', 'logo.jpg'))
+  && readmeTxt.includes('assets/logo.png')
+  && readmeTxt.includes('Seed to Plants'));
+
 // Verificar que no existan comandos rotos conocidos
 const mdFiles = walkFiles(REPO_ROOT, ['.md']);
 const BROKEN_PATTERNS = [
   { label: 'Django/pytest --if-present inválido', re: /(?:manage\.py\s+\w+|pytest)[^\r\n]*--if-present/ },
-  { label: 'Submódulo anidado .claude/skills', re: /git\s+submodule\s+add\s+\S+developer-autopilot-skills\.git\s+\.claude\/skills\b/ },
+  { label: 'Submódulo anidado .claude/skills', re: /git\s+submodule\s+add\s+\S+(?:developer-autopilot-skills|seed-to-plants)\.git\s+\.claude\/skills\b/ },
 ];
 for (const bp of BROKEN_PATTERNS) {
   const hits = [];
@@ -193,10 +200,10 @@ for (const target of [
 }
 
 try {
-  execFileSync(process.execPath, [path.join(REPO_ROOT, 'scripts', 'autopilot.mjs'), '--help'], { stdio: 'pipe' });
-  check('scripts/autopilot.mjs --help', true);
+  execFileSync(process.execPath, [path.join(REPO_ROOT, 'scripts', 'seed.mjs'), '--help'], { stdio: 'pipe' });
+  check('scripts/seed.mjs --help', true);
 } catch (err) {
-  check('scripts/autopilot.mjs --help', false, err.stderr?.toString() || err.message);
+  check('scripts/seed.mjs --help', false, err.stderr?.toString() || err.message);
 }
 
 console.log('\n=== 6. Integridad de skills externas oficiales (read-only) ===');
@@ -220,7 +227,7 @@ if (fs.existsSync(extManifestPath)) {
 }
 
 console.log('\n=== 7. Pruebas de integración reales (directorio temporal) ===');
-const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'das-verify-'));
+const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'seed-verify-'));
 try {
   const projDir = path.join(tmpRoot, 'sample-project');
   fs.mkdirSync(projDir, { recursive: true });
@@ -235,13 +242,13 @@ try {
 
   const claudeSkillsDir = path.join(projDir, '.claude', 'skills');
   const codexSkillsDir = path.join(projDir, '.agents', 'skills');
-  const cursorRulesFile = path.join(projDir, '.cursor', 'rules', 'developer-autopilot.mdc');
-  const manifestFile = path.join(claudeSkillsDir, '.developer-autopilot-manifest.json');
+  const cursorRulesFile = path.join(projDir, '.cursor', 'rules', 'seed-to-plants.mdc');
+  const manifestFile = path.join(claudeSkillsDir, '.seed-to-plants-manifest.json');
 
   const hasNestedBug = fs.existsSync(path.join(claudeSkillsDir, '.claude'));
   check('Integración: instalación sin anidación (.claude/skills/.claude no existe)', !hasNestedBug);
   check('Integración: manifiesto creado en .claude/skills/', fs.existsSync(manifestFile));
-  check('Integración: reglas Cursor generadas (.cursor/rules/developer-autopilot.mdc)', fs.existsSync(cursorRulesFile));
+  check('Integración: reglas Cursor generadas (.cursor/rules/seed-to-plants.mdc)', fs.existsSync(cursorRulesFile));
 
   const manifestObj = JSON.parse(fs.readFileSync(manifestFile, 'utf8'));
   const extSkillsDir = path.join(REPO_ROOT, 'external', 'cloudflare-skills', 'skills');
@@ -250,10 +257,31 @@ try {
     : 0;
   const expectedWithExt = count + extCount;
   check(`Integración: ${expectedWithExt} skills instaladas en Claude y Codex`,
-    manifestObj.skillCount === expectedWithExt
+    manifestObj.managedBy === 'seed-to-plants'
+    && manifestObj.skillCount === expectedWithExt
     && fs.existsSync(path.join(claudeSkillsDir, 'motion-design-engineer', 'SKILL.md'))
     && fs.existsSync(path.join(codexSkillsDir, 'system-state-screens', 'SKILL.md')),
     `manifest=${manifestObj.skillCount}, esperado=${expectedWithExt}`);
+
+  // 7.3b Migración limpia desde manifiesto legacy (.developer-autopilot-manifest.json)
+  const legacyProjDir = path.join(tmpRoot, 'legacy-project');
+  const legacySkillsDir = path.join(legacyProjDir, '.claude', 'skills');
+  const legacyObsoleteDir = path.join(legacySkillsDir, 'legacy-obsolete-skill');
+  fs.mkdirSync(legacyObsoleteDir, { recursive: true });
+  fs.writeFileSync(path.join(legacyObsoleteDir, 'SKILL.md'), '---\nname: legacy-obsolete-skill\ndescription: Skill legacy obsoleta.\n---\n', 'utf8');
+  fs.writeFileSync(path.join(legacySkillsDir, '.developer-autopilot-manifest.json'), JSON.stringify({
+    managedBy: 'developer-autopilot-skills',
+    skills: ['legacy-obsolete-skill'],
+  }, null, 2), 'utf8');
+  execFileSync(process.execPath, [
+    path.join(REPO_ROOT, 'scripts', 'install.mjs'),
+    '--target', 'claude-project',
+    '--dest', legacyProjDir,
+  ], { stdio: 'pipe' });
+  check('Integración: migración desde manifiesto legacy elimina skill obsoleta y reemplaza manifiesto',
+    !fs.existsSync(legacyObsoleteDir)
+    && !fs.existsSync(path.join(legacySkillsDir, '.developer-autopilot-manifest.json'))
+    && fs.existsSync(path.join(legacySkillsDir, '.seed-to-plants-manifest.json')));
 
   // 7.2 Idempotencia: segunda instalación sobre el mismo destino
   execFileSync(process.execPath, [
@@ -732,7 +760,7 @@ try {
     'CONSTRAINTS: Cero mocks',
     'ARCHITECTURE: Usar `/repo-playbook` y `/db-guardian`',
     'WORKFLOW: Explore -> Plan -> Code -> Verify -> Commit',
-    'TOOLS: autopilot playbook, autopilot bd',
+    'TOOLS: seed playbook, seed bd',
     'EVIDENCE: Salida de tests',
     'VALIDATION: npm test',
     'ACCEPTANCE: 100% tests verdes',

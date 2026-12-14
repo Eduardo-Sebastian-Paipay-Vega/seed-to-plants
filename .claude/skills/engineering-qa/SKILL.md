@@ -1,6 +1,6 @@
 ---
 name: engineering-qa
-description: Estándar de Ingeniería QA y verificación sistemática de software (Unit, Integration, Contract, E2E, Regression, cobertura y validación contra criterios de aceptación). Aplica la regla Verification-Before-Completion y detecta anti-patrones en suites de pruebas (.only, .skip, tests sin aserciones, aserciones tautológicas) mediante el CLI `autopilot qa` (`escanear|iniciar|auditar`).
+description: Estándar de Ingeniería QA y verificación sistemática de software (Unit, Integration, Contract, E2E, Regression, cobertura y validación contra criterios de aceptación). Aplica la regla Verification-Before-Completion y detecta anti-patrones en suites de pruebas (.only, .skip, tests sin aserciones, aserciones tautológicas) mediante el CLI `seed qa` (`escanear|iniciar|auditar`).
 ---
 
 # 🧪 `/engineering-qa` — Engineering QA & Verification-Before-Completion
@@ -40,20 +40,20 @@ description: Estándar de Ingeniería QA y verificación sistemática de softwar
 
 ## 4. Protocolo de Trabajo (`Q0–Q4`)
 
-1. **`Q0 · Escaneo:**` `autopilot qa escanear` (detecta runners de test, scripts y distribución unit/integration/e2e).
-2. **`Q1 · Estrategia:**` Si no existe `docs/qa/QA_STRATEGY.md`, ejecuta `autopilot qa iniciar`.
+1. **`Q0 · Escaneo:**` `seed qa escanear` (detecta runners de test, scripts y distribución unit/integration/e2e).
+2. **`Q1 · Estrategia:**` Si no existe `docs/qa/QA_STRATEGY.md`, ejecuta `seed qa iniciar`.
 3. **`Q2 · Mapeo de aceptación:**` Cruza cada criterio de aceptación de `spec.md` / `tasks.md` con al menos un test ejecutable.
-4. **`Q3 · Auditoría de suite:**` Ejecuta `autopilot qa auditar --strict` para bloquear `.only`, tests sin aserciones o tautologías (`QA-001`–`QA-006`).
-5. **`Q4 · Ejecución real y cierre:**` Corre la suite completa del proyecto + `autopilot escanear --strict` (`/mock-free-audit`) + `autopilot seguridad auditar --strict` (`/appsec-engineering`) y adjunta la evidencia a `/change-governance`.
+4. **`Q3 · Auditoría de suite:**` Ejecuta `seed qa auditar --strict` para bloquear `.only`, tests sin aserciones o tautologías (`QA-001`–`QA-006`).
+5. **`Q4 · Ejecución real y cierre:**` Corre la suite completa del proyecto + `seed escanear --strict` (`/mock-free-audit`) + `seed seguridad auditar --strict` (`/appsec-engineering`) y adjunta la evidencia a `/change-governance`.
 
 ---
 
-## 5. Comandos CLI (`autopilot qa`)
+## 5. Comandos CLI (`seed qa`)
 
 ```bash
-autopilot qa escanear [--json]           # Detecta runners de test, scripts y conteo de suites
-autopilot qa iniciar                     # Genera docs/qa/QA_STRATEGY.md y plantilla de reporte QA
-autopilot qa auditar [--strict] [--json] # Audita salud real de los tests (QA-001..QA-006)
+seed qa escanear [--json]           # Detecta runners de test, scripts y conteo de suites
+seed qa iniciar                     # Genera docs/qa/QA_STRATEGY.md y plantilla de reporte QA
+seed qa auditar [--strict] [--json] # Audita salud real de los tests (QA-001..QA-006)
 ```
 
 Consulta la guía completa de reglas y checklist en `references/qa-strategy-and-rules.md`.

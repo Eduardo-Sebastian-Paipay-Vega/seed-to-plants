@@ -26,7 +26,7 @@ Centraliza, audita y propaga **toda la identidad visual** del proyecto — tanto
 | **4. Editar y propagar** | Cambió un color, radio o fuente: editar `design-tokens.json` y regenerar CSS + MD + puente `tokens-bridge.json`. | `node .claude/skills/design-tokens-source/scripts/tokens-cli.mjs generate` |
 | **5. Auditar contraste y fugas** | Verificar WCAG 2.2 AA (sistema + CTA landing), variables duplicadas, divergencias CSS vs navegador y hex hardcodeados. | `node .claude/skills/design-tokens-source/scripts/tokens-cli.mjs audit --strict` |
 
-*(También disponible globalmente desde cualquier proyecto vía `autopilot tokens <iniciar|extraer|sincronizar-landing|generar|auditar>` — resuelve rutas automáticamente desde `toolkit.config.json → design`).*
+*(También disponible globalmente desde cualquier proyecto vía `seed tokens <iniciar|extraer|sincronizar-landing|generar|auditar>` — resuelve rutas automáticamente desde `toolkit.config.json → design`).*
 
 ---
 

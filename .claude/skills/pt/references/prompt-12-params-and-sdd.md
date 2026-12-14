@@ -6,7 +6,7 @@
 
 ## 1. Estándar de Prompt de Ingeniería (12 Parámetros Obligatorios)
 
-Todo prompt generado por `/pt #prompt` o usado internamente en `/pt #ejecutar` debe incluir estos 12 bloques (validables por `autopilot pt verificar <archivo.md> --strict`):
+Todo prompt generado por `/pt #prompt` o usado internamente en `/pt #ejecutar` debe incluir estos 12 bloques (validables por `seed pt verificar <archivo.md> --strict`):
 
 1. **`ROLE`**: Rol técnico exacto (ej. *Senior Fullstack Architect*, *Staff Backend Engineer*).
 2. **`OBJECTIVE`**: Resultado medible y verificable en 1–3 líneas.
@@ -15,7 +15,7 @@ Todo prompt generado por `/pt #prompt` o usado internamente en `/pt #ejecutar` d
 5. **`CONSTRAINTS`**: Restricciones inquebrantables (cero mocks, cero hex hardcoded, zonas protegidas de `AGENTS.md`, sin romper contratos existentes).
 6. **`ARCHITECTURE`**: Patrón real del repositorio y skills del toolkit que gobiernan la tarea (solo skills verificadas).
 7. **`WORKFLOW`**: Secuencia obligatoria `Explore → Plan → Code → Verify → Commit` (nunca editar antes de leer y planificar en cambios C2–C4).
-8. **`TOOLS`**: Comandos CLI reales del proyecto y del toolkit (`autopilot ...`, tests, linter, build).
+8. **`TOOLS`**: Comandos CLI reales del proyecto y del toolkit (`seed ...`, tests, linter, build).
 9. **`EVIDENCE`**: Qué salidas de comando, diffs o capturas deben demostrarse.
 10. **`VALIDATION`**: Suite de pruebas, checks estrictos (`--strict`) y verificación de no-regresión.
 11. **`ACCEPTANCE`**: Criterios de aceptación binarios (PASS/FAIL) en formato checklist.
@@ -63,4 +63,4 @@ Antes de crear cualquier nueva skill:
    - Dominio único asignado (1 de los 6 dominios).
    - Nivel definido (`Core` con CLI o `Especialista`).
    - Qué artefacto consume y qué artefacto produce.
-   - Integración en `scripts/autopilot.mjs` (si es Core) y test en `tests/verify-toolkit.mjs`.
+   - Integración en `scripts/seed.mjs` (si es Core) y test en `tests/verify-toolkit.mjs`.

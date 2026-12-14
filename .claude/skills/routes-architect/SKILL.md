@@ -26,7 +26,7 @@ Planifica, inventaría, sincroniza y audita **todas las rutas del sistema** (Fro
 | **4. Generar catálogo completo** | Regenerar `docs/arquitectura/CATALOGO_RUTAS.md` con diagrama Mermaid, tablas por grupo/módulo/RF/RBAC, endpoints, errores/logs y discrepancias. | `node .claude/skills/routes-architect/scripts/routes-cli.mjs generate` |
 | **5. Auditar integridad y drift** | Detectar rutas duplicadas, ambigüedades OpenAPI (`/me` vs `/:id`), rutas sin RF, internas sin RBAC, faltantes de error (`401/403/404/500/503`) y desfase plan vs código. | `node .claude/skills/routes-architect/scripts/routes-cli.mjs audit --strict` |
 
-*(También disponible globalmente desde cualquier proyecto vía `autopilot rutas <iniciar|extraer|generar|auditar>`).*
+*(También disponible globalmente desde cualquier proyecto vía `seed rutas <iniciar|extraer|generar|auditar>`).*
 
 ---
 

@@ -7,7 +7,7 @@
 
 ## 00. 🏛️ Esquema Maestro de Derivación Progresiva y Ciclos (`ISO/IEC/IEEE 29148:2018` · `15288:2023` · `25010:2023`)
 
-> **Fuente de verdad verificada por máquina:** [`skills-hierarchy.json`](../skills-hierarchy.json) · **CLI ejecutable:** `autopilot ciclo <mapa|iniciar|crear|tokens|validar-doc|auditar|congelar|impacto>`.  
+> **Fuente de verdad verificada por máquina:** [`skills-hierarchy.json`](../skills-hierarchy.json) · **CLI ejecutable:** `seed ciclo <mapa|iniciar|crear|tokens|validar-doc|auditar|congelar|impacto>`.  
 > La documentación y el desarrollo evolucionan mediante **derivación progresiva descendente** combinada con **bucles iterativos de validación y propagación ascendente vía RTM**, generando además la arquitectura híbrida **`docs/requirements/`** (`.md` + `.json`/`.yaml`/`.csv`/`.mmd`/`.feature`) con presupuesto estricto de **`4,000–9,000` tokens por turno**.
 
 ```mermaid
@@ -18,14 +18,14 @@ flowchart TD
     E2["2️⃣ E2 · Necesidades y Escenarios [MESO]<br/>StRS + OpsCon<br/>(/spec-opscon · /spec-strs · /generador-requerimientos-csv · /screen-spec-architect)"]
     E3["3️⃣ E3 · Sistema Integrado [MACRO · opcional en SW puro]<br/>SyRS<br/>(/spec-syrs · /infra-as-is-to-be · /cl-flare)"]
     E4["4️⃣ E4 · Requisitos SW y Calidad [MESO]<br/>SRS + ISO/IEC 25010:2023 + Contratos<br/>(/spec-srs · /routes-architect · /db-guardian · /design-tokens-source · /screen-designer-sdd)"]
-    E5["5️⃣ E5 · Trazabilidad e Inspección [MESO]<br/>RTM (05-RTM.json) + Auditoría ISO 29148<br/>(autopilot ciclo auditar --strict · /appsec-engineering · /engineering-qa · /mock-free-audit)"]
-    E6["6️⃣ E6 · Línea Base y Construcción [MESO/MICRO]<br/>Requirements Baseline (SHA-256) + Código Real<br/>(autopilot ciclo congelar · /backend-architect · /screen-builder-sdd · Landing)"]
+    E5["5️⃣ E5 · Trazabilidad e Inspección [MESO]<br/>RTM (05-RTM.json) + Auditoría ISO 29148<br/>(seed ciclo auditar --strict · /appsec-engineering · /engineering-qa · /mock-free-audit)"]
+    E6["6️⃣ E6 · Línea Base y Construcción [MESO/MICRO]<br/>Requirements Baseline (SHA-256) + Código Real<br/>(seed ciclo congelar · /backend-architect · /screen-builder-sdd · Landing)"]
     E7["7️⃣ E7 · Bucle Cíclico y Evolución [MICRO/MESO]<br/>Change Governance + Contexto + Deploy<br/>(/change-governance · /actualizar-contexto · Guías/Manuales · Staging)"]
 
     E0 --> E1 --> E2 --> E3 --> E4 --> E5 --> E6 --> E7
     E2 -.->|"SW puro (SyRS consolidado)"| E4
 
-    E7 -->|"⬆️ Propagación ascendente vía RTM<br/>(autopilot ciclo impacto → OpsCon/StRS → SRS → RTM)"| E2
+    E7 -->|"⬆️ Propagación ascendente vía RTM<br/>(seed ciclo impacto → OpsCon/StRS → SRS → RTM)"| E2
     E7 -->|"🔄 Iteración incremental Delta (Sprint / Release)"| E2
 ```
 
@@ -37,9 +37,9 @@ flowchart TD
 | **Ciclo Meso** *(Incremento / Release 4–8 sem)* | Cada entrega funcional | `02-StRS.md`, `02-OpsCon.md`, `04-SRS.md`, `05-RTM.json`, `baselines/` | Detallar, validar y congelar la línea base del bloque funcional que entra a construcción. |
 | **Ciclo Micro** *(Sprint / Cambio 1–2 sem)* | Cada sprint o hallazgo técnico | Criterios Gherkin, Delta `SRS`, `05-RTM.json`, `CHG-XXXX` | Absorber aprendizajes de pruebas y demos sin perder consistencia con `BRS` ni `OpsCon`. |
 
-### Tres Reglas Operativas Anti-Retrabajo (Validadas por `autopilot ciclo auditar --strict`)
+### Tres Reglas Operativas Anti-Retrabajo (Validadas por `seed ciclo auditar --strict`)
 1. **Derivación descendente estricta (`ISO-002`):** Ningún `RF` existe en el `SRS` / `RTM` sin su escenario en `OpsCon` o necesidad en `StRS` vinculada al `BRS`.
-2. **Actualización ascendente ante cambios (`ISO-005` + `autopilot ciclo impacto`):** Si un ajuste técnico altera reglas o flujos, se actualiza primero `OpsCon`/`StRS`, luego `SRS` y finalmente la `RTM` (`changeHistory` + nueva línea base).
+2. **Actualización ascendente ante cambios (`ISO-005` + `seed ciclo impacto`):** Si un ajuste técnico altera reglas o flujos, se actualiza primero `OpsCon`/`StRS`, luego `SRS` y finalmente la `RTM` (`changeHistory` + nueva línea base).
 3. **Detalle progresivo *"justo a tiempo"* (`ISO-003`):** `BRS + ConOps` cubren el 100% macro; `OpsCon + SRS + RTM` se detallan con precisión granular (`Gherkin`, `module`, `qaVerification`) solo para el incremento `ACTIVO` (el resto queda `DIFERIDO`).
 
 ### Jerarquía de las 53 Skills por Etapa Normativa (`E0..E7`)
@@ -86,7 +86,7 @@ Así entra **`/pt`** junto con **`external/spec-kit`** (proyectos nuevos) y **`e
 ```mermaid
 flowchart TD
     REQ(["💡 Idea, Feature, Bug o Repo Ajeno"])
-    PT["⚡ FASE 0 · Entrada Táctica: /pt<br/>autopilot pt contexto → 0 alucinaciones<br/>(#ejecutar | #plan | #prompt | #skill)"]
+    PT["⚡ FASE 0 · Entrada Táctica: /pt<br/>seed pt contexto → 0 alucinaciones<br/>(#ejecutar | #plan | #prompt | #skill)"]
 
     REQ --> PT
 
@@ -155,7 +155,7 @@ Despliega cada capa para ver su **inventario exacto**, su **diagrama de procedim
 
 ```mermaid
 flowchart LR
-    IN(["📥 Entrada: Repo nuevo o ajeno"]) --> PT["⚡ /pt (autopilot pt contexto)<br/>Detecta Greenfield vs Brownfield"]
+    IN(["📥 Entrada: Repo nuevo o ajeno"]) --> PT["⚡ /pt (seed pt contexto)<br/>Detecta Greenfield vs Brownfield"]
     PT -->|"Brownfield"| RP["📘 /repo-playbook<br/>PROJECT_PLAYBOOK.md + AGENTS.md"]
     PT -->|"Greenfield"| IT["🚀 /iniciar-toolkit<br/>toolkit.config.json"]
     RP --> IT
@@ -231,7 +231,7 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-    IN(["📥 Desde CAPA 3"]) --> GATE["🔁 autopilot pt gate --strict<br/>/backend-architect + /appsec-engineering<br/>+ /engineering-qa + /mock-free-audit"]
+    IN(["📥 Desde CAPA 3"]) --> GATE["🔁 seed pt gate --strict<br/>/backend-architect + /appsec-engineering<br/>+ /engineering-qa + /mock-free-audit"]
     GATE -->|"❌ FAIL (auto-fix)"| FIX["🔧 Auto-corrección (máx 3 fallos)"] --> GATE
     GATE -->|"✅ PASS"| INF["🏗️ /infra-as-is-to-be → /cl-flare | GCP staging<br/>(+ /resolver-conflicto-merge)"]
     INF -->|"✅ Gate C4: Verificado y desplegable"| NEXT(["➡️ Dispara CAPA 5"])
@@ -267,7 +267,7 @@ Para no depender de un solo diagrama grande, aquí tienes el flujo natural separ
 
 ```mermaid
 flowchart LR
-    USER(["💬 /pt #auto + objetivo"]) --> CTX["autopilot pt contexto<br/>+ loop init (docs/pt/loop-state.json)"]
+    USER(["💬 /pt #auto + objetivo"]) --> CTX["seed pt contexto<br/>+ loop init (docs/pt/loop-state.json)"]
     CTX --> MODE{"¿Tipo de repo?"}
 
     MODE -->|"🌱 Nuevo (Greenfield)"| IT1["/iniciar-toolkit → /crear-plan-maestro"] --> SK["📘 external/spec-kit<br/>spec → plan → tasks"]
@@ -276,7 +276,7 @@ flowchart LR
 
     SK --> EXEC["⚙️ Ejecuta tarea de tasks.md<br/>con Skills Core exactas"]
     OS --> EXEC
-    EXEC --> GATE["🔁 Self-Review Gate<br/>autopilot pt gate --strict<br/>(Backend + AppSec + QA + Anti-Mock)"]
+    EXEC --> GATE["🔁 Self-Review Gate<br/>seed pt gate --strict<br/>(Backend + AppSec + QA + Anti-Mock)"]
     GATE -->|"❌ FAIL (< 3 fallos)"| FIX["🔧 Auto-corrección<br/>(loop step FAIL)"] --> EXEC
     GATE -->|"🛑 ≥ 3 fallos / max iter"| CB["Circuit Breaker (HALTED)<br/>Escala al humano"]
     GATE -->|"✅ PASS"| NEXT["Marca [x] en tasks.md<br/>→ loop finish / CHG-XXXX"]
@@ -288,18 +288,18 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-    PLAN["/pt #plan<br/>(Spec Kit / OpenSpec)"] --> RA["/routes-architect<br/>(autopilot rutas)<br/>REST, WS, OpenAPI, RBAC"]
-    PLAN --> DBG["/db-guardian<br/>(autopilot bd)<br/>ER Mermaid, DB-XXXX, drift, RLS"]
+    PLAN["/pt #plan<br/>(Spec Kit / OpenSpec)"] --> RA["/routes-architect<br/>(seed rutas)<br/>REST, WS, OpenAPI, RBAC"]
+    PLAN --> DBG["/db-guardian<br/>(seed bd)<br/>ER Mermaid, DB-XXXX, drift, RLS"]
 
     SDB["/support-db<br/>(consulta ORM read-only)"] -.-> DBG
     DD["/diccionario-datos<br/>(doc ORM + Word)"] -.-> DBG
 
-    RA --> BA["/backend-architect<br/>(autopilot backend)<br/>Capas · Transacciones · Idempotencia<br/>Fronteras BE-001..BE-008"]
+    RA --> BA["/backend-architect<br/>(seed backend)<br/>Capas · Transacciones · Idempotencia<br/>Fronteras BE-001..BE-008"]
     DBG --> BA
 
-    BA --> SEC["/appsec-engineering<br/>(autopilot seguridad --strict)<br/>OWASP · JWT HttpOnly · RBAC/ABAC<br/>SEC-001..SEC-010"]
-    SEC --> EQA["/engineering-qa<br/>(autopilot qa --strict)<br/>Unit · Integration · Contract · E2E<br/>QA-001..QA-006"]
-    EQA --> MFA["/mock-free-audit<br/>(autopilot escanear --strict)<br/>CRUD round-trip + Chaos Test"]
+    BA --> SEC["/appsec-engineering<br/>(seed seguridad --strict)<br/>OWASP · JWT HttpOnly · RBAC/ABAC<br/>SEC-001..SEC-010"]
+    SEC --> EQA["/engineering-qa<br/>(seed qa --strict)<br/>Unit · Integration · Contract · E2E<br/>QA-001..QA-006"]
+    EQA --> MFA["/mock-free-audit<br/>(seed escanear --strict)<br/>CRUD round-trip + Chaos Test"]
     MFA --> CHG["/change-governance<br/>(CHG-XXXX)"]
     BA -.->|"Si despliega en Edge/Workers"| CF["/cl-flare → 24 Skills Cloudflare"]
 ```
@@ -308,13 +308,13 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-    IT["toolkit.config.json"] --> DTS["/design-tokens-source<br/>(autopilot tokens)<br/>WCAG 2.2 AA · cero hex"]
-    RA["routes-map.json"] --> SSA["/screen-spec-architect<br/>(autopilot pantallas)<br/>SCR-XXX por módulo"]
+    IT["toolkit.config.json"] --> DTS["/design-tokens-source<br/>(seed tokens)<br/>WCAG 2.2 AA · cero hex"]
+    RA["routes-map.json"] --> SSA["/screen-spec-architect<br/>(seed pantallas)<br/>SCR-XXX por módulo"]
     DBG["DICCIONARIO_BD.md"] --> SSA
     DTS --> SSA
 
-    SSA --> SDS["/screen-designer-sdd<br/>(autopilot disenar)<br/>00_relacional + 01_frontend"]
-    SDS --> SBS["/screen-builder-sdd<br/>(autopilot construir)<br/>Multi-agente Frontend-First"]
+    SSA --> SDS["/screen-designer-sdd<br/>(seed disenar)<br/>00_relacional + 01_frontend"]
+    SDS --> SBS["/screen-builder-sdd<br/>(seed construir)<br/>Multi-agente Frontend-First"]
 
     ES["/enterprise-sidebar<br/>(RBAC + WCAG)"] -.-> SBS
     MDES["/motion-design-engineer<br/>(SVG + CSS + WAAPI)"] -.-> SSS["/system-state-screens<br/>(15 estados/errores)"]
@@ -329,14 +329,14 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-    WLC["/website-landing-cloner (autopilot clonar)<br/>Chrome DevTools + Playwright · Fases 0..8<br/>(#auditar | #extraer | #planificar | #reconstruir | #validar | #comparar)"] -->|"TOKENS.json + DESIGN.md"| DTS["/design-tokens-source"]
+    WLC["/website-landing-cloner (seed clonar)<br/>Chrome DevTools + Playwright · Fases 0..8<br/>(#auditar | #extraer | #planificar | #reconstruir | #validar | #comparar)"] -->|"TOKENS.json + DESIGN.md"| DTS["/design-tokens-source"]
     DTS --> LDG["/landing-design-guardian<br/>(aísla landing del sistema privado)"]
     ATAJOS["6 Atajos landing-*<br/>(recopilar · auditar · aplicar<br/>verificar · actualizar · uniformizar)"] -.-> LDG
 
-    RA["routes-map.json"] --> BUS["/busqueda<br/>(autopilot busqueda)<br/>SEO Full-Stack + GEO/AEO + JSON-LD"]
+    RA["routes-map.json"] --> BUS["/busqueda<br/>(seed busqueda)<br/>SEO Full-Stack + GEO/AEO + JSON-LD"]
     LDG -->|"scope.json + tokens"| BUS
 
-    BUS -->|"score 0-100 + Soft-404"| LPO["/landing-page-optimization-engineering<br/>(autopilot optimizar)<br/>CWV · activos · CRO · lighthouserc"]
+    BUS -->|"score 0-100 + Soft-404"| LPO["/landing-page-optimization-engineering<br/>(seed optimizar)<br/>CWV · activos · CRO · lighthouserc"]
     LDG --> LPO
 ```
 
@@ -345,7 +345,7 @@ flowchart LR
 ```mermaid
 flowchart LR
     RP["/repo-playbook<br/>PROJECT_PLAYBOOK.md + AGENTS.md + ADRs"] --> PM["/crear-plan-maestro<br/>RF · CU · RBAC · Out-of-Scope"]
-    CODE["Cambios en código (C2–C4)"] --> CHG["/change-governance<br/>(autopilot cambio)<br/>CHG-XXXX · CHANGELOG_INTERNO"]
+    CODE["Cambios en código (C2–C4)"] --> CHG["/change-governance<br/>(seed cambio)<br/>CHG-XXXX · CHANGELOG_INTERNO"]
     CHG --> ACT["/actualizar-contexto<br/>(desde git diff → docs/arquitectura)"]
     ACT --> GT["/crear-guia-tecnica<br/>(técnica + Mermaid)"]
     GT --> MU["/crear-manual-usuario<br/>(usuario final + .docx)"]
@@ -356,11 +356,11 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-    INF["/infra-as-is-to-be (autopilot infra)<br/>AS-IS (PRE) → TO-BE (6 Capas + Caché 4 Niveles)<br/>→ GAP_ROADMAP (Fases 1..6)"] --> READY["Rama y arquitectura de infra listas"]
+    INF["/infra-as-is-to-be (seed infra)<br/>AS-IS (PRE) → TO-BE (6 Capas + Caché 4 Niveles)<br/>→ GAP_ROADMAP (Fases 1..6)"] --> READY["Rama y arquitectura de infra listas"]
     GIT["/resolver-conflicto-merge<br/>(resolución determinista CLI)"] --> READY
     READY --> CLOUD{"¿Destino Cloud?"}
 
-    CLOUD -->|"Cloudflare / Híbrido"| CF["/cl-flare (autopilot cf)<br/>#crear | #subida | #actualización"] --> CF24["24 Skills Oficiales Cloudflare<br/>(Workers, R2, Queues, KV, DO, Hyperdrive)"]
+    CLOUD -->|"Cloudflare / Híbrido"| CF["/cl-flare (seed cf)<br/>#crear | #subida | #actualización"] --> CF24["24 Skills Oficiales Cloudflare<br/>(Workers, R2, Queues, KV, DO, Hyperdrive)"]
     CLOUD -->|"Google Cloud (GCP)"| UMS["/update-main-staging<br/>(CI/CD Cloud Build + migraciones + smoke)"] --> DS["/diagnostico-staging<br/>(Cloud Run, Cloud SQL, logs)"]
 ```
 
@@ -373,7 +373,7 @@ Esta gráfica muestra el recorrido natural completo con las **21 skills Core** d
 ```mermaid
 flowchart TD
     START(["🎯 Inicio: ¿Qué necesitas hacer?"])
-    PT["⚡ /pt (autopilot pt)<br/>#ejecutar | #plan (Spec Kit/OpenSpec) | #skill | #prompt"]
+    PT["⚡ /pt (seed pt)<br/>#ejecutar | #plan (Spec Kit/OpenSpec) | #skill | #prompt"]
 
     START --> PT
     PT --> N1["🔍 Entender repo ajeno / heredado"]
@@ -385,19 +385,19 @@ flowchart TD
     PT --> N7["📝 Gobernar cambios y documentar cierre"]
 
     subgraph D1["1. Arranque, Enrutamiento y Contexto"]
-        RP["/repo-playbook<br/>(autopilot playbook)"]
-        IT["/iniciar-toolkit<br/>(autopilot iniciar)"]
+        RP["/repo-playbook<br/>(seed playbook)"]
+        IT["/iniciar-toolkit<br/>(seed iniciar)"]
         RP -->|"PROJECT_PLAYBOOK.md + AGENTS.md"| IT
     end
 
     subgraph D2["2. Arquitectura, Backend, BD, AppSec y QA"]
         PM["/crear-plan-maestro"]
-        RA["/routes-architect<br/>(autopilot rutas)"]
-        DBG["/db-guardian<br/>(autopilot bd)"]
-        BA["/backend-architect<br/>(autopilot backend)"]
-        SEC["/appsec-engineering<br/>(autopilot seguridad)"]
-        EQA["/engineering-qa<br/>(autopilot qa)"]
-        MFA["/mock-free-audit<br/>(autopilot escanear)"]
+        RA["/routes-architect<br/>(seed rutas)"]
+        DBG["/db-guardian<br/>(seed bd)"]
+        BA["/backend-architect<br/>(seed backend)"]
+        SEC["/appsec-engineering<br/>(seed seguridad)"]
+        EQA["/engineering-qa<br/>(seed qa)"]
+        MFA["/mock-free-audit<br/>(seed escanear)"]
         PM -->|"RF, CU, RBAC"| RA
         PM -->|"Entidades"| DBG
         RA -->|"routes-map.json"| BA
@@ -406,10 +406,10 @@ flowchart TD
     end
 
     subgraph D3["3. Identidad Visual y Frontend SDD"]
-        DTS["/design-tokens-source<br/>(autopilot tokens)"]
-        SSA["/screen-spec-architect<br/>(autopilot pantallas)"]
-        SDS["/screen-designer-sdd<br/>(autopilot disenar)"]
-        SBS["/screen-builder-sdd<br/>(autopilot construir)"]
+        DTS["/design-tokens-source<br/>(seed tokens)"]
+        SSA["/screen-spec-architect<br/>(seed pantallas)"]
+        SDS["/screen-designer-sdd<br/>(seed disenar)"]
+        SBS["/screen-builder-sdd<br/>(seed construir)"]
         SSS["/system-state-screens"]
         DTS -->|"design-tokens.json"| SSA
         SSA -->|"SCR-XXX por módulo"| SDS
@@ -419,14 +419,14 @@ flowchart TD
 
     subgraph D4["4. Sitio Público, Landing y SEO"]
         LDG["/landing-design-guardian<br/>(+ 6 atajos landing-*)"]
-        BUS["/busqueda<br/>(autopilot busqueda)"]
-        LPO["/landing-page-optimization-engineering<br/>(autopilot optimizar)"]
+        BUS["/busqueda<br/>(seed busqueda)"]
+        LPO["/landing-page-optimization-engineering<br/>(seed optimizar)"]
         LDG -->|"scope.json + tokens"| BUS
         BUS -->|"seo-audit + JSON-LD"| LPO
     end
 
     subgraph D5["5. DevOps, Cloud y Git"]
-        CF["/cl-flare<br/>(autopilot cf)"]
+        CF["/cl-flare<br/>(seed cf)"]
         CFEXT["24 Skills Oficiales<br/>Cloudflare (read-only)"]
         GCP["/update-main-staging<br/>+ /diagnostico-staging"]
         GIT["/resolver-conflicto-merge"]
@@ -434,7 +434,7 @@ flowchart TD
     end
 
     subgraph D6["6. Gobierno de Cambios y Documentación"]
-        CHG["/change-governance<br/>(autopilot cambio)"]
+        CHG["/change-governance<br/>(seed cambio)"]
         ACT["/actualizar-contexto"]
         DOC["/crear-guia-tecnica<br/>+ /crear-manual-usuario"]
         REP["/reporte-semanal-resumen"]
@@ -541,21 +541,21 @@ Para evitar la sensación de "demasiadas skills sin orden", cada una de las **46
 
 | Skill | Nivel | CLI Global | Interconexiones | Diagnóstico de Auditoría |
 | :--- | :---: | :--- | :--- | :--- |
-| **`pt`** | 🟢 Core | `autopilot pt` | Lee el contexto real + catálogo de las 64 skills y las plantillas read-only de `external/spec-kit` (Greenfield) y `external/openspec` (Brownfield) | **Esencial.** Capa rápida de entrada (`#ejecutar`, `#plan`, `#skill`, `#prompt`) que evita alucinaciones y solapamientos. |
-| **`iniciar-toolkit`** | 🟢 Core | `autopilot iniciar` | Alimenta a todo el toolkit vía `toolkit.config.json` | **Esencial.** Puerta de entrada para proyectos propios/nuevos. |
-| **`repo-playbook`** | 🟢 Core | `autopilot playbook` | Conecta con `iniciar-toolkit`, `routes-architect`, `db-guardian`, `design-tokens-source`, `busqueda`, `change-governance` | **Esencial.** Puerta de entrada para repos ajenos/heredados (Vibe Coding seguro). |
+| **`pt`** | 🟢 Core | `seed pt` | Lee el contexto real + catálogo de las 64 skills y las plantillas read-only de `external/spec-kit` (Greenfield) y `external/openspec` (Brownfield) | **Esencial.** Capa rápida de entrada (`#ejecutar`, `#plan`, `#skill`, `#prompt`) que evita alucinaciones y solapamientos. |
+| **`iniciar-toolkit`** | 🟢 Core | `seed iniciar` | Alimenta a todo el toolkit vía `toolkit.config.json` | **Esencial.** Puerta de entrada para proyectos propios/nuevos. |
+| **`repo-playbook`** | 🟢 Core | `seed playbook` | Conecta con `iniciar-toolkit`, `routes-architect`, `db-guardian`, `design-tokens-source`, `busqueda`, `change-governance` | **Esencial.** Puerta de entrada para repos ajenos/heredados (Vibe Coding seguro). |
 
 ### Dominio 2 · Arquitectura, Rutas, Backend, Base de Datos, Seguridad y QA (9 skills)
 
 | Skill | Nivel | CLI Global | Interconexiones | Diagnóstico de Auditoría |
 | :--- | :---: | :--- | :--- | :--- |
 | **`crear-plan-maestro`** | 🟢 Core | — | Alimenta a `routes-architect`, `screen-spec-architect`, `crear-guia-tecnica` | **Esencial.** Fuente primaria de RF, CU, RBAC y Out-of-Scope. |
-| **`routes-architect`** | 🟢 Core | `autopilot rutas` | Consume Plan Maestro; alimenta a `backend-architect`, `screen-spec-architect`, `busqueda`, `system-state-screens`, `landing-design-guardian` | **Esencial.** Fuente única de rutas FE/API/WS (`routes-map.json`). |
-| **`backend-architect`** | 🟢 Core | `autopilot backend` | Consume `routes-map.json` + `DICCIONARIO_BD.md`; audita capas, SQLi, timeouts y fronteras de módulos (`BE-001..BE-008`); entrega a `appsec-engineering` y `engineering-qa` | **Esencial.** Gobierna el interior del backend y fronteras arquitectónicas. |
-| **`appsec-engineering`** | 🟢 Core | `autopilot seguridad` | Seguridad transversal sobre Backend, Frontend y BD (OWASP Top 10, JWT HttpOnly, RBAC/ABAC, multi-tenant, secretos, CORS, TLS `SEC-001..SEC-010`) | **Esencial.** Security-by-Design integrado al ciclo principal. |
-| **`engineering-qa`** | 🟢 Core | `autopilot qa` | Valida Unit/Integration/Contract/E2E contra `tasks.md` y audita salud real de tests (`QA-001..QA-006`) antes de `change-governance` | **Esencial.** Verification-Before-Completion sistemático. |
-| **`db-guardian`** | 🟢 Core | `autopilot bd` | Coordina `support-db`, `diccionario-datos`; alimenta a `screen-spec-architect`, `change-governance` | **Esencial.** Guardián activo de esquema, ER Mermaid y `DB-XXXX`. |
-| **`mock-free-audit`** | 🟢 Core | `autopilot escanear` | Consume `support-db`, `system-state-screens`; valida antes de `change-governance` | **Esencial.** Único verificador anti-mock (`MK-001`–`MK-015`). |
+| **`routes-architect`** | 🟢 Core | `seed rutas` | Consume Plan Maestro; alimenta a `backend-architect`, `screen-spec-architect`, `busqueda`, `system-state-screens`, `landing-design-guardian` | **Esencial.** Fuente única de rutas FE/API/WS (`routes-map.json`). |
+| **`backend-architect`** | 🟢 Core | `seed backend` | Consume `routes-map.json` + `DICCIONARIO_BD.md`; audita capas, SQLi, timeouts y fronteras de módulos (`BE-001..BE-008`); entrega a `appsec-engineering` y `engineering-qa` | **Esencial.** Gobierna el interior del backend y fronteras arquitectónicas. |
+| **`appsec-engineering`** | 🟢 Core | `seed seguridad` | Seguridad transversal sobre Backend, Frontend y BD (OWASP Top 10, JWT HttpOnly, RBAC/ABAC, multi-tenant, secretos, CORS, TLS `SEC-001..SEC-010`) | **Esencial.** Security-by-Design integrado al ciclo principal. |
+| **`engineering-qa`** | 🟢 Core | `seed qa` | Valida Unit/Integration/Contract/E2E contra `tasks.md` y audita salud real de tests (`QA-001..QA-006`) antes de `change-governance` | **Esencial.** Verification-Before-Completion sistemático. |
+| **`db-guardian`** | 🟢 Core | `seed bd` | Coordina `support-db`, `diccionario-datos`; alimenta a `screen-spec-architect`, `change-governance` | **Esencial.** Guardián activo de esquema, ER Mermaid y `DB-XXXX`. |
+| **`mock-free-audit`** | 🟢 Core | `seed escanear` | Consume `support-db`, `system-state-screens`; valida antes de `change-governance` | **Esencial.** Único verificador anti-mock (`MK-001`–`MK-015`). |
 | **`support-db`** | 🔵 Especialista | — | Apoya a `db-guardian` y `mock-free-audit` | **Conservar como apoyo.** Consulta rápida read-only de modelos ORM. *Solapamiento parcial con `db-guardian`.* |
 | **`diccionario-datos`** | 🔵 Especialista | — | Apoya a `db-guardian` | **Conservar o fusionar.** Su valor diferencial hoy es documentar comentarios ORM/PostgreSQL y exportar a Word. *Solapamiento parcial con `db-guardian`.* |
 
@@ -563,10 +563,10 @@ Para evitar la sensación de "demasiadas skills sin orden", cada una de las **46
 
 | Skill | Nivel | CLI Global | Interconexiones | Diagnóstico de Auditoría |
 | :--- | :---: | :--- | :--- | :--- |
-| **`design-tokens-source`** | 🟢 Core | `autopilot tokens` | Alimenta a `screen-spec-architect`, `screen-builder-sdd`, `enterprise-sidebar`, `motion-design-engineer`, `landing-design-guardian`, `busqueda` | **Esencial.** Fuente única de verdad visual (`design-tokens.json` + WCAG). |
-| **`screen-spec-architect`** | 🟢 Core | `autopilot pantallas` | SDD #1: consume `routes-map.json` + `design-tokens.json` + `DICCIONARIO_BD.md` → genera `SCR-XXX` | **Esencial.** Especificación modular Frontend-First. |
-| **`screen-designer-sdd`** | 🟢 Core | `autopilot disenar` | SDD #2: consume `SCR-XXX` → genera `00_relacional.md` + `01_frontend.md` (UI-STD-001) | **Esencial.** Diseño multi-agente por pantalla. |
-| **`screen-builder-sdd`** | 🟢 Core | `autopilot construir` | SDD #3: consume `00_relacional` + `01_frontend` + `design-tokens.json` → programa pantallas reales | **Esencial.** Constructor multi-agente Frontend-First. |
+| **`design-tokens-source`** | 🟢 Core | `seed tokens` | Alimenta a `screen-spec-architect`, `screen-builder-sdd`, `enterprise-sidebar`, `motion-design-engineer`, `landing-design-guardian`, `busqueda` | **Esencial.** Fuente única de verdad visual (`design-tokens.json` + WCAG). |
+| **`screen-spec-architect`** | 🟢 Core | `seed pantallas` | SDD #1: consume `routes-map.json` + `design-tokens.json` + `DICCIONARIO_BD.md` → genera `SCR-XXX` | **Esencial.** Especificación modular Frontend-First. |
+| **`screen-designer-sdd`** | 🟢 Core | `seed disenar` | SDD #2: consume `SCR-XXX` → genera `00_relacional.md` + `01_frontend.md` (UI-STD-001) | **Esencial.** Diseño multi-agente por pantalla. |
+| **`screen-builder-sdd`** | 🟢 Core | `seed construir` | SDD #3: consume `00_relacional` + `01_frontend` + `design-tokens.json` → programa pantallas reales | **Esencial.** Constructor multi-agente Frontend-First. |
 | **`system-state-screens`** | 🟢 Core | — | Consume `routes-architect` y `motion-design-engineer`; usado por `screen-builder-sdd` y `mock-free-audit` | **Esencial.** Cablea las 15 pantallas de estado/error/transición. |
 | **`enterprise-sidebar`** | 🔵 Especialista | — | Consume `design-tokens-source` y `motion-design-engineer`; usado por `screen-builder-sdd` | **Conservar.** Resuelve un patrón complejo (RBAC + WCAG + Flyout/Drawer). |
 | **`motion-design-engineer`** | 🔵 Especialista | CLI interno MDES | Consume `design-tokens-source` y `landing-design-guardian`; apoya a `system-state-screens` | **Conservar.** Sistema completo (38 archivos) de animaciones vectoriales. |
@@ -581,10 +581,10 @@ Para evitar la sensación de "demasiadas skills sin orden", cada una de las **46
 
 | Skill | Nivel | CLI Global | Interconexiones | Diagnóstico de Auditoría |
 | :--- | :---: | :--- | :--- | :--- |
-| **`website-landing-cloner`** | 🟢 Core | `autopilot clonar` | Usa Chrome DevTools + Playwright en 8 fases (`#auditar..#comparar`), genera 13 docs en `docs/landing-clone/`, conecta `TOKENS.json` con `design-tokens-source` | **Esencial.** Motor completo de ingeniería inversa y reconstrucción fiel. |
+| **`website-landing-cloner`** | 🟢 Core | `seed clonar` | Usa Chrome DevTools + Playwright en 8 fases (`#auditar..#comparar`), genera 13 docs en `docs/landing-clone/`, conecta `TOKENS.json` con `design-tokens-source` | **Esencial.** Motor completo de ingeniería inversa y reconstrucción fiel. |
 | **`landing-design-guardian`** | 🟢 Core | CLI interno | Consume `design-tokens-source` y `routes-architect`; coordina las 6 `landing-*` | **Esencial.** Protege el sistema privado del diseño del landing público. |
-| **`busqueda`** | 🟢 Core | `autopilot busqueda` | Consume `routes-map.json`, `design-tokens.json`, `scope.json`; alimenta a `landing-page-optimization-engineering` | **Esencial.** Ingeniería SEO Full-Stack + AI Search (GEO/AEO). |
-| **`landing-page-optimization-engineering`** | 🟢 Core | `autopilot optimizar` | Consume `busqueda`, `design-tokens-source`, `landing-design-guardian` | **Esencial.** Optimización de Core Web Vitals, activos y CRO (`F0–F10`). |
+| **`busqueda`** | 🟢 Core | `seed busqueda` | Consume `routes-map.json`, `design-tokens.json`, `scope.json`; alimenta a `landing-page-optimization-engineering` | **Esencial.** Ingeniería SEO Full-Stack + AI Search (GEO/AEO). |
+| **`landing-page-optimization-engineering`** | 🟢 Core | `seed optimizar` | Consume `busqueda`, `design-tokens-source`, `landing-design-guardian` | **Esencial.** Optimización de Core Web Vitals, activos y CRO (`F0–F10`). |
 | **`landing-uniformizar`** | 🟠 Atajo / Wrapper | — | Wrapper (20 líneas) de `landing-design-guardian` | **Candidata a consolidar.** Es un atajo de flujo completo; no tiene lógica ni script propio. |
 | **`landing-recopilar`** | 🟠 Atajo / Wrapper | — | Wrapper (26 líneas) de `landing-design-guardian` | **Candidata a consolidar.** Subfase de extracción. |
 | **`landing-auditar`** | 🟠 Atajo / Wrapper | — | Wrapper (19 líneas) de `landing-design-guardian` | **Candidata a consolidar.** Subfase de auditoría. |
@@ -596,8 +596,8 @@ Para evitar la sensación de "demasiadas skills sin orden", cada una de las **46
 
 | Skill | Nivel | CLI Global | Interconexiones | Diagnóstico de Auditoría |
 | :--- | :---: | :--- | :--- | :--- |
-| **`generador-requerimientos-csv`** | 🟢 Core | `autopilot requerimientos` | Consume `plan-maestro.md`, `RF`/`CU` y diagramas bajo Frontera del Sitio (`IREB CPRE`), traduce a lenguaje coloquial (`ISO 29148` / `BABOK v3`) y valida `stakeholders.csv` + `requerimientos_sistema.csv` (`RFC 4180`) | **Esencial.** Puente entre negocio/stakeholders y especificaciones técnicas. |
-| **`change-governance`** | 🟢 Core | `autopilot cambio` | Cierra el ciclo de `mock-free-audit` y dispara `actualizar-contexto` | **Esencial.** Registro trazable `CHG-XXXX` (SIGCS) para cambios C2–C4. |
+| **`generador-requerimientos-csv`** | 🟢 Core | `seed requerimientos` | Consume `plan-maestro.md`, `RF`/`CU` y diagramas bajo Frontera del Sitio (`IREB CPRE`), traduce a lenguaje coloquial (`ISO 29148` / `BABOK v3`) y valida `stakeholders.csv` + `requerimientos_sistema.csv` (`RFC 4180`) | **Esencial.** Puente entre negocio/stakeholders y especificaciones técnicas. |
+| **`change-governance`** | 🟢 Core | `seed cambio` | Cierra el ciclo de `mock-free-audit` y dispara `actualizar-contexto` | **Esencial.** Registro trazable `CHG-XXXX` (SIGCS) para cambios C2–C4. |
 | **`actualizar-contexto`** | 🟢 Core | — | Disparada al cerrar cambios; enlaza con `db-guardian` | **Esencial.** Mantiene `docs/arquitectura` viva desde `git diff`. |
 | **`crear-guia-tecnica`** | 🔵 Especialista | — | Enlaza con `crear-manual-usuario` | **Conservar.** Documentación técnica de módulo con Mermaid. |
 | **`crear-manual-usuario`** | 🔵 Especialista | Conversor `.docx` | Complemento no técnico de `crear-guia-tecnica` | **Conservar.** Entregable final en Word para clientes/usuarios. |
@@ -606,13 +606,13 @@ Para evitar la sensación de "demasiadas skills sin orden", cada una de las **46
 
 | Skill | Nivel | CLI Global | Interconexiones | Diagnóstico de Auditoría |
 | :--- | :---: | :--- | :--- | :--- |
-| **`infra-as-is-to-be`** | 🟢 Core | `autopilot infra` | Consume `toolkit.config.json`, `PROJECT_PLAYBOOK.md`, `BACKEND_ARCHITECTURE.md`; genera `INFRA_AS_IS.md`, `INFRA_TO_BE.md` (6 capas + caché 4 niveles) y `INFRA_GAP_ROADMAP.md`; entrega a `cl-flare` / `update-main-staging` | **Esencial.** Documenta la pre-arquitectura real y el roadmap escalable por fases. |
-| **`cl-flare`** | 🟢 Core | `autopilot cf` | Orquesta las **24 skills externas de Cloudflare**; se apoya en `routes-architect`, `db-guardian`, `busqueda`, `change-governance` | **Esencial.** Orquestador multi-agente para Cloudflare. |
+| **`infra-as-is-to-be`** | 🟢 Core | `seed infra` | Consume `toolkit.config.json`, `PROJECT_PLAYBOOK.md`, `BACKEND_ARCHITECTURE.md`; genera `INFRA_AS_IS.md`, `INFRA_TO_BE.md` (6 capas + caché 4 niveles) y `INFRA_GAP_ROADMAP.md`; entrega a `cl-flare` / `update-main-staging` | **Esencial.** Documenta la pre-arquitectura real y el roadmap escalable por fases. |
+| **`cl-flare`** | 🟢 Core | `seed cf` | Orquesta las **24 skills externas de Cloudflare**; se apoya en `routes-architect`, `db-guardian`, `busqueda`, `change-governance` | **Esencial.** Orquestador multi-agente para Cloudflare. |
 | **`resolver-conflicto-merge`** | 🔵 Especialista | — | Utilidad Git independiente | **Conservar.** Alto valor táctico, cero solapamiento. |
 | **`reporte-semanal-resumen`** | 🔵 Especialista | Script Git | Utilidad de gestión independiente | **Conservar.** Traduce commits semanales a lenguaje de gerencia. |
 | **`diagnostico-staging`** | 🔵 Especialista | — | Apoya a `update-main-staging` | **Nicho GCP.** Conservar si usas Cloud Run / Cloud SQL; opcional si migras 100% a Cloudflare. |
 | **`update-main-staging`** | 🔵 Especialista | — | Usa `diagnostico-staging` | **Nicho GCP.** Conservar si despliegas en GCP Cloud Build / Cloud Run. |
-| **`external/cloudflare-skills` (24)** | ☁️ Externa | `autopilot externas` | Invocadas selectivamente por `/cl-flare` | **Read-Only.** Nunca editar manualmente; se actualizan con `sync-external.mjs`. |
+| **`external/cloudflare-skills` (24)** | ☁️ Externa | `seed externas` | Invocadas selectivamente por `/cl-flare` | **Read-Only.** Nunca editar manualmente; se actualizan con `sync-external.mjs`. |
 
 ---
 

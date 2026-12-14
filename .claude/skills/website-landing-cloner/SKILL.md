@@ -1,6 +1,6 @@
 ---
 name: website-landing-cloner
-description: Motor de ingeniería inversa, reconstrucción fiel y validación visual/funcional de landing pages usando Chrome DevTools MCP (DOM, CSS computado, Network, Console, Lighthouse, trazas) y Playwright MCP (capturas en 5 resoluciones, interacciones, responsive y E2E). Opera en 8 fases con Punto de Autorización obligatorio tras Fase 4, genera 13 entregables en `docs/landing-clone/` y evalúa fidelidad 0–100 mediante `autopilot clonar`.
+description: Motor de ingeniería inversa, reconstrucción fiel y validación visual/funcional de landing pages usando Chrome DevTools MCP (DOM, CSS computado, Network, Console, Lighthouse, trazas) y Playwright MCP (capturas en 5 resoluciones, interacciones, responsive y E2E). Opera en 8 fases con Punto de Autorización obligatorio tras Fase 4, genera 13 entregables en `docs/landing-clone/` y evalúa fidelidad 0–100 mediante `seed clonar`.
 ---
 
 # 🧬 `/website-landing-cloner` — Website Landing Reverse Engineering & Cloning Engine
@@ -11,14 +11,14 @@ description: Motor de ingeniería inversa, reconstrucción fiel y validación vi
 
 ## 1. Nuevos Comandos del Motor (Sin Colisión con `landing-*`)
 
-| Submodo en Chat | Comando CLI (`autopilot clonar`) | Fases | Responsabilidad |
+| Submodo en Chat | Comando CLI (`seed clonar`) | Fases | Responsabilidad |
 | :--- | :--- | :---: | :--- |
-| `/website-landing-cloner #auditar <url>` | `autopilot clonar iniciar` | `0–1` | Audita el repo destino (`PROJECT_AUDIT.md`) y la URL de referencia (`REFERENCE_AUDIT.md`, `SECTION_INVENTORY.md`, `INTERACTIONS.md`, `RESPONSIVE_ANALYSIS.md`). |
-| `/website-landing-cloner #extraer` | `autopilot clonar estado` | `2–3` | Extrae tokens (`DESIGN.md`, `TOKENS.json`), componentes (`COMPONENTS.md`) e inventario de assets (`ASSETS.md`). |
-| `/website-landing-cloner #planificar` | `autopilot clonar autorizar` | `4` | Genera `IMPLEMENTATION_PLAN.md` y **se detiene en el Punto de Autorización 1** antes de tocar código. |
+| `/website-landing-cloner #auditar <url>` | `seed clonar iniciar` | `0–1` | Audita el repo destino (`PROJECT_AUDIT.md`) y la URL de referencia (`REFERENCE_AUDIT.md`, `SECTION_INVENTORY.md`, `INTERACTIONS.md`, `RESPONSIVE_ANALYSIS.md`). |
+| `/website-landing-cloner #extraer` | `seed clonar estado` | `2–3` | Extrae tokens (`DESIGN.md`, `TOKENS.json`), componentes (`COMPONENTS.md`) e inventario de assets (`ASSETS.md`). |
+| `/website-landing-cloner #planificar` | `seed clonar autorizar` | `4` | Genera `IMPLEMENTATION_PLAN.md` y **se detiene en el Punto de Autorización 1** antes de tocar código. |
 | `/website-landing-cloner #reconstruir` | — | `5` | Reconstruye Header, Hero, secciones, Footer, animaciones (`prefers-reduced-motion`) y responsive en el stack real del repo. |
-| `/website-landing-cloner #validar` | `autopilot clonar verificar --strict` | `6–7` | Ejecuta Playwright en 5 viewports (`QA_REPORT.md`) + Chrome DevTools/Lighthouse (`PERFORMANCE_REPORT.md`). |
-| `/website-landing-cloner #comparar` | `autopilot clonar verificar --strict` | `8` | Ciclo iterativo de comparación visual + corrección de diferencias hasta aprobar `FINAL_REPORT.md` (rúbrica 0–100). |
+| `/website-landing-cloner #validar` | `seed clonar verificar --strict` | `6–7` | Ejecuta Playwright en 5 viewports (`QA_REPORT.md`) + Chrome DevTools/Lighthouse (`PERFORMANCE_REPORT.md`). |
+| `/website-landing-cloner #comparar` | `seed clonar verificar --strict` | `8` | Ciclo iterativo de comparación visual + corrección de diferencias hasta aprobar `FINAL_REPORT.md` (rúbrica 0–100). |
 
 ---
 
@@ -35,7 +35,7 @@ description: Motor de ingeniería inversa, reconstrucción fiel y validación vi
 
 ## 3. Reglas Innegociables y Protocolo de Autorización
 
-1. **Cero código antes de Fases 0–4:** Prohibido editar archivos fuente antes de completar `PROJECT_AUDIT.md` .. `IMPLEMENTATION_PLAN.md` y obtener aprobación explícita en el **Punto de Autorización 1** (`autopilot clonar autorizar`).
+1. **Cero código antes de Fases 0–4:** Prohibido editar archivos fuente antes de completar `PROJECT_AUDIT.md` .. `IMPLEMENTATION_PLAN.md` y obtener aprobación explícita en el **Punto de Autorización 1** (`seed clonar autorizar`).
 2. **Respeta el stack real del destino:** Nunca impongas React/Angular/Vue/Next.js si el repositorio usa otro framework; reutiliza componentes, rutas y tokens existentes.
 3. **Cero contenido o assets inventados:** Prohibido sustituir logotipos por texto, usar emojis en lugar de iconos, dejar botones decorativos o enlaces rotos, o usar recursos sin autorización.
 4. **Alcance y seguridad:** No tocar backend, APIs, autenticación o BD si el alcance es exclusivamente frontend; no ocultar fallos ni declarar porcentajes de fidelidad sin evidencia real.

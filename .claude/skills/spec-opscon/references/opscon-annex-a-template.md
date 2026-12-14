@@ -67,4 +67,4 @@ stateDiagram-v2
 5. Escenarios responden Quién/Qué/Cuándo/Dónde/Por qué/Cómo.
 6. Cada escenario declara precondición, disparador, excepciones y postcondición.
 7. Todo `OPS-XX` enlaza a un `STRS-XX` válido.
-8. Pasa `autopilot ciclo validar-doc opscon --strict`.
+8. Pasa `seed ciclo validar-doc opscon --strict`.

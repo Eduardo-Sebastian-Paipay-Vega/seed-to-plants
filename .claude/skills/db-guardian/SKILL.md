@@ -1,6 +1,6 @@
 ---
 name: db-guardian
-description: Guardián activo de Base de Datos, Diccionario de Datos vivo, Diagrama ER (Mermaid) y Registro Automático de Cambios de Esquema (`DB-0001`, `DB-0002`...) para cualquier stack (SQL/PostgreSQL/MySQL/SQLite, Prisma, Django ORM, TypeORM, Drizzle). Cada vez que se crea o modifica una tabla, columna, relación FK, índice o política RLS, detecta el diff exacto contra el snapshot previo (`docs/bd/db-schema.json`), registra el cambio en `docs/bd/HISTORIAL_CAMBIOS_BD.md`, regenera `docs/bd/DICCIONARIO_BD.md` con su diagrama ER completo y audita riesgos destructivos (`DROP TABLE/COLUMN`, `TRUNCATE`, FKs sin índice, PII y drift). Incluye el CLI `scripts/db-guardian-cli.mjs` (`autopilot bd`). Úsala obligatoriamente ante cualquier cambio en modelos, migraciones o esquema SQL.
+description: Guardián activo de Base de Datos, Diccionario de Datos vivo, Diagrama ER (Mermaid) y Registro Automático de Cambios de Esquema (`DB-0001`, `DB-0002`...) para cualquier stack (SQL/PostgreSQL/MySQL/SQLite, Prisma, Django ORM, TypeORM, Drizzle). Cada vez que se crea o modifica una tabla, columna, relación FK, índice o política RLS, detecta el diff exacto contra el snapshot previo (`docs/bd/db-schema.json`), registra el cambio en `docs/bd/HISTORIAL_CAMBIOS_BD.md`, regenera `docs/bd/DICCIONARIO_BD.md` con su diagrama ER completo y audita riesgos destructivos (`DROP TABLE/COLUMN`, `TRUNCATE`, FKs sin índice, PII y drift). Incluye el CLI `scripts/db-guardian-cli.mjs` (`seed bd`). Úsala obligatoriamente ante cualquier cambio en modelos, migraciones o esquema SQL.
 ---
 
 # `/db-guardian` — Guardián Activo de BD, Diccionario Vivo y Registro de Cambios
@@ -9,7 +9,7 @@ Mantiene la **base de datos siempre bajo control y documentada automáticamente*
 
 > [!IMPORTANT]
 > **Regla obligatoria del Guardián Activo:**
-> 1. **Ningún cambio de esquema queda sin registro:** tras crear o editar migraciones SQL, `schema.prisma`, `models.py` o entidades TypeORM/Drizzle, ejecutar `autopilot bd registrar --motivo "..."`.
+> 1. **Ningún cambio de esquema queda sin registro:** tras crear o editar migraciones SQL, `schema.prisma`, `models.py` o entidades TypeORM/Drizzle, ejecutar `seed bd registrar --motivo "..."`.
 > 2. **Bloqueo anti-destrucción:** nunca ejecutar `DROP TABLE`, `DROP COLUMN`, `TRUNCATE` ni `DELETE` sin `WHERE` sin autorización explícita y plan de respaldo/rollback.
 > 3. **Fuente única viva:** `docs/bd/db-schema.json`, `docs/bd/DICCIONARIO_BD.md` y `docs/bd/HISTORIAL_CAMBIOS_BD.md`.
 >
@@ -23,10 +23,10 @@ Mantiene la **base de datos siempre bajo control y documentada automáticamente*
 
 | Modo | Cuándo usarlo | Comando CLI |
 | :--- | :--- | :--- |
-| **1. Extraer esquema vivo** | Inspeccionar en solo lectura todas las tablas, columnas, tipos, FKs, índices y políticas RLS del repo actual. | `autopilot bd extraer` |
-| **2. Registrar cambio (Guardián Activo)** | **Después de cada cambio en BD/migraciones/ORM:** calcula el diff exacto vs snapshot previo, agrega entrada `DB-XXXX` a `HISTORIAL_CAMBIOS_BD.md`, actualiza `db-schema.json` y regenera `DICCIONARIO_BD.md` + diagrama ER. | `autopilot bd registrar --motivo "Descripción del cambio"` |
-| **3. Regenerar Diccionario + ER** | Reconstruir `docs/bd/DICCIONARIO_BD.md` (tablas, columnas, matriz de relaciones y `erDiagram` Mermaid) desde `db-schema.json`. | `autopilot bd generar` |
-| **4. Auditar seguridad y drift** | Detectar **drift** (cambios de BD sin registrar), operaciones destructivas (`DROP`/`TRUNCATE`), tablas sin PK, FKs sin índice y exposición PII. | `autopilot bd auditar --strict` |
+| **1. Extraer esquema vivo** | Inspeccionar en solo lectura todas las tablas, columnas, tipos, FKs, índices y políticas RLS del repo actual. | `seed bd extraer` |
+| **2. Registrar cambio (Guardián Activo)** | **Después de cada cambio en BD/migraciones/ORM:** calcula el diff exacto vs snapshot previo, agrega entrada `DB-XXXX` a `HISTORIAL_CAMBIOS_BD.md`, actualiza `db-schema.json` y regenera `DICCIONARIO_BD.md` + diagrama ER. | `seed bd registrar --motivo "Descripción del cambio"` |
+| **3. Regenerar Diccionario + ER** | Reconstruir `docs/bd/DICCIONARIO_BD.md` (tablas, columnas, matriz de relaciones y `erDiagram` Mermaid) desde `db-schema.json`. | `seed bd generar` |
+| **4. Auditar seguridad y drift** | Detectar **drift** (cambios de BD sin registrar), operaciones destructivas (`DROP`/`TRUNCATE`), tablas sin PK, FKs sin índice y exposición PII. | `seed bd auditar --strict` |
 
 ---
 
@@ -44,7 +44,7 @@ Mantiene la **base de datos siempre bajo control y documentada automáticamente*
 ### Paso 3: Activar el Guardián (`registrar`)
 Ejecuta inmediatamente tras el cambio:
 ```bash
-autopilot bd registrar --motivo "Agrega tabla X / columna Y para RF-XX"
+seed bd registrar --motivo "Agrega tabla X / columna Y para RF-XX"
 ```
 Esto ejecuta automáticamente:
 1. Extracción real del esquema desde SQL / Prisma / Django / TypeORM / Drizzle.
@@ -53,7 +53,7 @@ Esto ejecuta automáticamente:
 4. Actualización de `docs/bd/db-schema.json` y regeneración completa de **`docs/bd/DICCIONARIO_BD.md`** con su **diagrama ER Mermaid (`erDiagram`)** y matriz de relaciones.
 
 ### Paso 4: Auditar Integridad, Drift y Seguridad (`auditar --strict`)
-Ejecuta `autopilot bd auditar --strict` para comprobar:
+Ejecuta `seed bd auditar --strict` para comprobar:
 - **Cero drift:** el código y las migraciones coinciden 100% con `docs/bd/db-schema.json`.
 - **Cero destructivos no autorizados:** sin `DROP TABLE`, `DROP COLUMN` o `TRUNCATE` ocultos.
 - **Integridad:** todas las tablas tienen PK, las FKs tienen índice y los campos sensibles (contraseña, DNI, token) cumplen convención de cifrado/hash.

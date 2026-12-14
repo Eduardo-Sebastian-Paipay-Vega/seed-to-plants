@@ -192,7 +192,7 @@ function runAssetAudit(root) {
           `Imagen sobredimensionada (${sizeKb} KB > presupuesto ${heroBudgetKb} KB)`,
           rel, `${sizeKb} KB`, 'Afecta directamente LCP y peso inicial en móvil.',
           `Archivo ${ext.toUpperCase()} sin compresión moderna ni variantes responsivas.`,
-          ['Convertir a AVIF/WebP', 'Implementar srcset y sizes (480w/768w/1280w/1920w)', 'Validar con autopilot optimizar comparar']
+          ['Convertir a AVIF/WebP', 'Implementar srcset y sizes (480w/768w/1280w/1920w)', 'Validar con seed optimizar comparar']
         );
       } else if (sizeKb > 50) {
         const baseNoExt = f.slice(0, -ext.length);
@@ -289,7 +289,7 @@ function cmdAuditAssets(root, strict, asJson) {
       console.log(`  [${f.id}] (${f.severity.toUpperCase()}) ${f.title} — ${f.evidence.file}`);
     }
     if (!res.seoBridgeConfigured) {
-      console.log(`ℹ️  Pilar LP-05 (SEO): ejecuta "autopilot busqueda iniciar && autopilot busqueda auditar --strict" para auditar SEO.`);
+      console.log(`ℹ️  Pilar LP-05 (SEO): ejecuta "seed busqueda iniciar && seed busqueda auditar --strict" para auditar SEO.`);
     }
   }
   if (strict && (res.counts.critical > 0 || res.counts.high > 0)) process.exit(1);

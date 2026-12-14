@@ -17,10 +17,10 @@ finding:
   risk: low # low | medium | high
   estimated_effort: medium
   requires_approval: true
-  verification_method: "<Lighthouse / Network / autopilot optimizar comparar>"
+  verification_method: "<Lighthouse / Network / seed optimizar comparar>"
 ```
 
 ## 2. Plan de Tareas Priorizado (`P0`–`P3`)
 | TASK_ID | Prioridad | FINDING_ID | Objetivo | Archivos afectados | Impacto esperado | Riesgo | Esfuerzo | Plan de pruebas (`TEST_PLAN`) | Plan de reversión (`ROLLBACK_PLAN`) |
 | :--- | :---: | :--- | :--- | :--- | :--- | :---: | :---: | :--- | :--- |
-| `T-01` | P0 | `LP-PERF-001` | ... | ... | ... | Bajo | Medio | `autopilot optimizar comparar` + build | `git checkout -- <archivo>` |
+| `T-01` | P0 | `LP-PERF-001` | ... | ... | ... | Bajo | Medio | `seed optimizar comparar` + build | `git checkout -- <archivo>` |

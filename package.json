@@ -1,16 +1,15 @@
 {
-  "name": "developer-autopilot-skills",
+  "name": "seed-to-plants",
   "version": "1.0.0",
-  "description": "Enterprise & Fullstack AI Agent Skills Toolkit (Claude Code, Antigravity, Codex, Cursor, Windsurf, Cline)",
+  "description": "Seed to Plants — Enterprise & Fullstack AI Agent Skills Toolkit (Claude Code, Antigravity, Codex, Cursor, Windsurf, Cline)",
   "type": "module",
   "license": "MIT",
   "bin": {
-    "autopilot": "./scripts/autopilot.mjs",
-    "das": "./scripts/autopilot.mjs"
+    "seed": "./scripts/seed.mjs"
   },
   "scripts": {
     "verify": "node tests/verify-toolkit.mjs",
-    "sync:global": "node scripts/autopilot.mjs sync-global",
+    "sync:global": "node scripts/seed.mjs sync-global",
     "sync:external": "node scripts/sync-external.mjs"
   }
 }

@@ -48,5 +48,5 @@
 - Sincronizada en `docs/requisitos/05-RTM.json` y `docs/requisitos/05-RTM.md`.
 
 ## 8. Apéndices y Gestión de `TBD`
-- Cero `[TBD-CRITICO]` abiertos antes de ejecutar `autopilot ciclo congelar`.
+- Cero `[TBD-CRITICO]` abiertos antes de ejecutar `seed ciclo congelar`.
 ```

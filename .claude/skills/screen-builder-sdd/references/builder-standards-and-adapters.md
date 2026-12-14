@@ -22,7 +22,7 @@ export interface UsuariosAdapter {
 **Reglas del adaptador:**
 1. Los componentes UI (`page.tsx`, tablas, formularios) **solo** consumen la interfaz `Adapter` y los `DTO` tipados — jamás importan archivos `.mock.ts` directamente.
 2. El adaptador soporta simular explícitamente los estados `loading`, `empty` y `error` en desarrollo para verificar los **5 UI States** antes de tener backend.
-3. Al conectar el backend real, se sustituye la implementación del adaptador por `apiFetch` (`REAL_API`), se elimina el stub y se audita con `/mock-free-audit` (`autopilot escanear --strict`).
+3. Al conectar el backend real, se sustituye la implementación del adaptador por `apiFetch` (`REAL_API`), se elimina el stub y se audita con `/mock-free-audit` (`seed escanear --strict`).
 
 ---
 
@@ -39,10 +39,10 @@ export interface UsuariosAdapter {
 
 ## 3. Checklist del Agente Verificador de Código (antes de `UI_READY`)
 
-- [ ] `00_relacional.md` y `01_frontend.md` existen y pasan `autopilot disenar verificar --strict`.
+- [ ] `00_relacional.md` y `01_frontend.md` existen y pasan `seed disenar verificar --strict`.
 - [ ] Todos los `CMP-XXX` de `01_frontend.md` están implementados con la librería UI oficial del proyecto.
 - [ ] Cero valores hex hardcoded (`bg-[#...]`, `text-[#...]`, `border-[#...]`).
 - [ ] Cero mezcla de librerías UI (ej. sin `primeng` en un proyecto `PrimeReact`/`shadcn`).
 - [ ] Los 5 estados UI (`Ideal`, `Loading/Skeleton`, `Empty`, `Error`, `Overflow`) funcionan en la vista.
 - [ ] Formularios con validación `onBlur`, bloqueo `isLoading` anti-double-submit y preservación de datos ante error.
-- [ ] `autopilot construir verificar --strict`, `typecheck` y `build` del proyecto pasan sin errores.
+- [ ] `seed construir verificar --strict`, `typecheck` y `build` del proyecto pasan sin errores.

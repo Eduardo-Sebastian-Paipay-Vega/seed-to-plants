@@ -15,7 +15,7 @@
 | **`SEC-007`** | `CRITICAL` | Desactivación de verificación TLS | `rejectUnauthorized: false` o `NODE_TLS_REJECT_UNAUTHORIZED = '0'`. Mantener validación TLS activa. |
 | **`SEC-008`** | `HIGH` | `.env` presente sin exclusión en `.gitignore` | Agregar `.env` y `.env.*` (excepto `.env.example`) a `.gitignore`. |
 | **`SEC-009`** | `MEDIUM` | Cookie de sesión sin `httpOnly` o `sameSite` | Configurar `{ httpOnly: true, secure: true, sameSite: 'lax' }`. |
-| **`SEC-010`** | `MEDIUM` | Falta baseline AppSec documental | Ejecutar `autopilot seguridad iniciar` para crear `docs/seguridad/APPSEC_BASELINE.md`. |
+| **`SEC-010`** | `MEDIUM` | Falta baseline AppSec documental | Ejecutar `seed seguridad iniciar` para crear `docs/seguridad/APPSEC_BASELINE.md`. |
 
 ---
 

@@ -303,7 +303,7 @@ function cmdVerify(opts) {
 
   for (const f of requiredFiles) {
     if (!fs.existsSync(path.join(outDir, f))) {
-      errors.push(`Falta archivo obligatorio: docs/infraestructura/${f} (ejecuta \`autopilot infra iniciar\`)`);
+      errors.push(`Falta archivo obligatorio: docs/infraestructura/${f} (ejecuta \`seed infra iniciar\`)`);
     }
   }
 

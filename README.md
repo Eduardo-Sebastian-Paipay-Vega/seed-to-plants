@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="assets/logo.jpg" alt="Developer Autopilot Skills Logo" width="180" />
+  <img src="assets/logo.png" alt="Seed to Plants Logo" width="180" />
 </p>
 
-<h1 align="center">🚀 Developer Autopilot Skills — Enterprise & Fullstack AI Toolkit</h1>
+<h1 align="center">🌱 Seed to Plants — Enterprise & Fullstack AI Toolkit</h1>
 
 > **Kit integral de 53 skills de ingeniería de software, diseño visual, motion engineering, gobierno de cambios y DevOps para agentes de IA (Claude Code, Cursor, Antigravity, Gemini CLI, Windsurf).**  
 > Diseñado para que cualquier desarrollador pueda llegar a cualquier proyecto, empresa o cliente y disponer de un copiloto con estándares de clase mundial sin fricción ni configuraciones manuales.
@@ -25,7 +25,7 @@
 ```mermaid
 flowchart TD
     REQ(["💡 Idea, Feature, Bug o Repo Ajeno"])
-    PT["⚡ FASE 0 · Orquestador /pt (autopilot pt)<br/>#auto/#loop | #ejecutar | #plan | #prompt | #skill"]
+    PT["⚡ FASE 0 · Orquestador /pt (seed pt)<br/>#auto/#loop | #ejecutar | #plan | #prompt | #skill"]
 
     REQ --> PT
 
@@ -42,7 +42,7 @@ flowchart TD
     CON --> BE["🗄️ Backend & BD<br/>/backend-architect + /db-guardian + /support-db"]
     CON --> PUB["🌐 Landing, SEO & CWV<br/>/landing-design-guardian → /busqueda → /landing-page-optimization-engineering"]
 
-    FE --> GATE["🔁 Self-Review Gate: autopilot pt gate --strict<br/>/backend-architect · /appsec-engineering · /engineering-qa · /mock-free-audit"]
+    FE --> GATE["🔁 Self-Review Gate: seed pt gate --strict<br/>/backend-architect · /appsec-engineering · /engineering-qa · /mock-free-audit"]
     BE --> GATE
     PUB --> GATE
 
@@ -59,14 +59,14 @@ flowchart TD
 <details>
 <summary><b>🁣 CAPA 0 · Arranque, Orquestación y Requisitos ISO 29148 (9 skills)</b></summary>
 
-`Entrada` → `/pt` (`autopilot pt contexto`) → `/repo-playbook` *(si es ajeno)* → `/iniciar-toolkit` → `/spec-conops` + `/spec-brs` *(Macro)* → `/spec-opscon` + `/spec-strs` *(Meso)* → `/crear-plan-maestro` → `/generador-requerimientos-csv` → **Gate C0** (`autopilot ciclo validar-doc`) → *Dispara Capa 1*.
+`Entrada` → `/pt` (`seed pt contexto`) → `/repo-playbook` *(si es ajeno)* → `/iniciar-toolkit` → `/spec-conops` + `/spec-brs` *(Macro)* → `/spec-opscon` + `/spec-strs` *(Meso)* → `/crear-plan-maestro` → `/generador-requerimientos-csv` → **Gate C0** (`seed ciclo validar-doc`) → *Dispara Capa 1*.
 
 </details>
 
 <details>
 <summary><b>🁤 CAPA 1 · Sistema Integrado, SRS y Contratos Técnicos (7 skills)</b></summary>
 
-`Desde Capa 0` → `/spec-syrs` *(si HW/IoT/híbrido)* → `/spec-srs` (`04-SRS.md` + `ISO 25010`) → `/routes-architect` (`routes-map.json`) + `/db-guardian` (`DICCIONARIO_BD.md`, apoyado por `/support-db` y `/diccionario-datos`) + `/design-tokens-source` (`design-tokens.json`) → **Gate C1** (`autopilot ciclo auditar --strict`) → *Dispara Capa 2*.
+`Desde Capa 0` → `/spec-syrs` *(si HW/IoT/híbrido)* → `/spec-srs` (`04-SRS.md` + `ISO 25010`) → `/routes-architect` (`routes-map.json`) + `/db-guardian` (`DICCIONARIO_BD.md`, apoyado por `/support-db` y `/diccionario-datos`) + `/design-tokens-source` (`design-tokens.json`) → **Gate C1** (`seed ciclo auditar --strict`) → *Dispara Capa 2*.
 
 </details>
 
@@ -87,7 +87,7 @@ flowchart TD
 <details>
 <summary><b>🁧 CAPA 4 · Calidad, Seguridad, Anti-Mock e Infraestructura (9 skills + 24 Cloudflare)</b></summary>
 
-`Desde Capa 3` → `autopilot pt gate --strict` (`/backend-architect` + `/appsec-engineering` + `/engineering-qa` + `/mock-free-audit`) + `/frontend-review` → *(Auto-fix si falla)* → `/infra-as-is-to-be` → `/cl-flare` *(24 CF)* | `/update-main-staging` + `/diagnostico-staging` + `/resolver-conflicto-merge` → **Gate C4** → *Dispara Capa 5*.
+`Desde Capa 3` → `seed pt gate --strict` (`/backend-architect` + `/appsec-engineering` + `/engineering-qa` + `/mock-free-audit`) + `/frontend-review` → *(Auto-fix si falla)* → `/infra-as-is-to-be` → `/cl-flare` *(24 CF)* | `/update-main-staging` + `/diagnostico-staging` + `/resolver-conflicto-merge` → **Gate C4** → *Dispara Capa 5*.
 
 </details>
 
@@ -124,40 +124,40 @@ Esta skill inspecciona el repositorio en 2 segundos:
 > [!IMPORTANT]
 > Este repositorio contiene internamente `.claude/skills/`. **Nunca** lo agregues como submódulo directamente en `.claude/skills` (produciría `.claude/skills/.claude/skills/`). Usa el instalador oficial [`scripts/install.mjs`](scripts/install.mjs) que copia cada skill directamente a la ruta que espera tu agente.
 
-### Opción 1: CLI Global Contextual (`autopilot` / `das`) — ¡Sin rutas largas!
-Clona este repositorio **una sola vez** y enlázalo con `npm link`. A partir de ahí, puedes ejecutar `autopilot` (o `das`) desde **cualquier carpeta o proyecto** de tu PC y detectará automáticamente tanto dónde vive el toolkit como en qué proyecto estás parado:
+### Opción 1: CLI Global Contextual (`seed`) — ¡Sin rutas largas!
+Clona este repositorio **una sola vez** y enlázalo con `npm link`. A partir de ahí, puedes ejecutar `seed` desde **cualquier carpeta o proyecto** de tu PC y detectará automáticamente tanto dónde vive el toolkit como en qué proyecto estás parado:
 
 ```bash
-git clone --recurse-submodules https://github.com/Eduardo-Sebastian-Paipay-Vega/developer-autopilot-skills.git ~/tools/developer-autopilot-skills
-cd ~/tools/developer-autopilot-skills
+git clone --recurse-submodules https://github.com/Eduardo-Sebastian-Paipay-Vega/developer-seed-skills.git ~/tools/seed-to-plants
+cd ~/tools/seed-to-plants
 npm link
 
 # Ya desde CUALQUIER proyecto en tu terminal (soporta español e inglés):
-autopilot donde                 # (where)       Verifica rutas detectadas automáticamente
-autopilot actualizar-global     # (sync-global) Actualiza Claude + Antigravity + Codex + Cloudflare
-autopilot actualizar            # (sync)        Instala/actualiza el proyecto actual (Claude + Codex + Cursor)
-autopilot iniciar               # (init)        Detecta stack/UI/BD y crea toolkit.config.json en el proyecto actual
-autopilot escanear --strict     # (scan)        Escaneo anti-mock en el proyecto actual
-autopilot cambio metricas       # (chg metrics) Métricas SIGCS del registro de cambios del proyecto actual
-autopilot ciclo mapa            # (iso)         Muestra jerarquía ISO 29148/15288 de las 53 skills (iniciar|crear|tokens|validar-doc|auditar|congelar|impacto|exportar-docx)
-autopilot externas --check      # (external)    Verifica si hay nueva versión de Cloudflare Skills
-autopilot nueva-skill mi-skill "Descripción clara de qué resuelve."
-autopilot verificar             # (verify)      Corre todas las pruebas automatizadas del toolkit
+seed donde                 # (where)       Verifica rutas detectadas automáticamente
+seed actualizar-global     # (sync-global) Actualiza Claude + Antigravity + Codex + Cloudflare
+seed actualizar            # (sync)        Instala/actualiza el proyecto actual (Claude + Codex + Cursor)
+seed iniciar               # (init)        Detecta stack/UI/BD y crea toolkit.config.json en el proyecto actual
+seed escanear --strict     # (scan)        Escaneo anti-mock en el proyecto actual
+seed cambio metricas       # (chg metrics) Métricas SIGCS del registro de cambios del proyecto actual
+seed ciclo mapa            # (iso)         Muestra jerarquía ISO 29148/15288 de las 53 skills (iniciar|crear|tokens|validar-doc|auditar|congelar|impacto|exportar-docx)
+seed externas --check      # (external)    Verifica si hay nueva versión de Cloudflare Skills
+seed nueva-skill mi-skill "Descripción clara de qué resuelve."
+seed verificar             # (verify)      Corre todas las pruebas automatizadas del toolkit
 ```
 
 ### Opción 2: Submódulo aislado por Proyecto (Equipos)
-Monta el repositorio en `.developer-autopilot/` y ejecuta el instalador hacia tu proyecto:
+Monta el repositorio en `.seed-to-plants/` y ejecuta el instalador hacia tu proyecto:
 
 ```bash
-git submodule add https://github.com/Eduardo-Sebastian-Paipay-Vega/developer-autopilot-skills.git .developer-autopilot
-node .developer-autopilot/scripts/install.mjs --target claude-project
+git submodule add https://github.com/Eduardo-Sebastian-Paipay-Vega/developer-seed-skills.git .seed-to-plants
+node .seed-to-plants/scripts/install.mjs --target claude-project
 # Otros targets: --target cursor | --target windsurf | --target cline
 ```
 
 Para actualizar en cualquier momento:
 ```bash
-git submodule update --remote --merge .developer-autopilot
-node .developer-autopilot/scripts/install.mjs --target claude-project
+git submodule update --remote --merge .seed-to-plants
+node .seed-to-plants/scripts/install.mjs --target claude-project
 ```
 
 ### Opción 3: Verificación automatizada del repositorio
@@ -211,9 +211,9 @@ Organizado por **6 dominios funcionales** separando **🟢 Core** (motor diario)
 
 | Comando | Nivel | Descripción |
 | :--- | :---: | :--- |
-| **`/pt`** | 🟢 Core | **Orquestador Autónomo con Loop de Auto-Revisión** (`autopilot pt`): opera en bucle cerrado (`#auto`/`#loop`) con `autopilot pt gate --strict` (Backend + AppSec + QA + Anti-Mock) y Circuit Breaker, además de `#plan` (`spec-kit`/`openspec`), `#prompt` (12 parámetros) y `#skill` (anti-solapamiento). |
-| **`/iniciar-toolkit`** | 🟢 Core | Arrancador automático (`autopilot iniciar`): detecta stack técnico real, genera `toolkit.config.json` y sincroniza el ecosistema. |
-| **`/repo-playbook`** | 🟢 Core | **Engineering Repository Playbook** (`autopilot playbook`): reconoce repos ajenos/heredados en modo solo lectura (`F0–F7`) y genera `PROJECT_PLAYBOOK.md`, `AGENTS.md` y `docs/engineering/baseline.json` + ADRs. |
+| **`/pt`** | 🟢 Core | **Orquestador Autónomo con Loop de Auto-Revisión** (`seed pt`): opera en bucle cerrado (`#auto`/`#loop`) con `seed pt gate --strict` (Backend + AppSec + QA + Anti-Mock) y Circuit Breaker, además de `#plan` (`spec-kit`/`openspec`), `#prompt` (12 parámetros) y `#skill` (anti-solapamiento). |
+| **`/iniciar-toolkit`** | 🟢 Core | Arrancador automático (`seed iniciar`): detecta stack técnico real, genera `toolkit.config.json` y sincroniza el ecosistema. |
+| **`/repo-playbook`** | 🟢 Core | **Engineering Repository Playbook** (`seed playbook`): reconoce repos ajenos/heredados en modo solo lectura (`F0–F7`) y genera `PROJECT_PLAYBOOK.md`, `AGENTS.md` y `docs/engineering/baseline.json` + ADRs. |
 
 </details>
 
@@ -223,12 +223,12 @@ Organizado por **6 dominios funcionales** separando **🟢 Core** (motor diario)
 | Comando | Nivel | Descripción |
 | :--- | :---: | :--- |
 | **`/crear-plan-maestro`** | 🟢 Core | Genera el Plan Maestro de Arquitectura y Dominio (Información Primaria): RFs, Casos de Uso, RBAC y delimitaciones Out-of-Scope. |
-| **`/routes-architect`** | 🟢 Core | Fuente única de rutas FE/API/WS y errores (`autopilot rutas`): genera `routes-map.json` + `CATALOGO_RUTAS.md` con Mermaid y audita OpenAPI/RBAC. |
-| **`/backend-architect`** | 🟢 Core | **Arquitectura Interna de Backend & Fronteras** (`autopilot backend`): gobierna capas Controller/Service/Domain/Repository, transacciones, idempotencia, concurrencia, colas y audita reglas `BE-001..BE-008`. |
-| **`/appsec-engineering`** | 🟢 Core | **Ciberseguridad AppSec & DevSecOps** (`autopilot seguridad`): OWASP Top 10, JWT HttpOnly, RBAC/ABAC, multi-tenant, CORS/headers, secretos y auditoría `SEC-001..SEC-010`. |
-| **`/engineering-qa`** | 🟢 Core | **Engineering QA & Verification-Before-Completion** (`autopilot qa`): pirámide Unit/Integration/Contract/E2E, trazabilidad con `tasks.md` y auditoría `QA-001..QA-006`. |
-| **`/db-guardian`** | 🟢 Core | Guardián activo de BD (`autopilot bd`): registra cambios `DB-XXXX`, mantiene `docs/bd/DICCIONARIO_BD.md` con **diagrama ER Mermaid** y audita drift/operaciones destructivas/PII. |
-| **`/mock-free-audit`** | 🟢 Core | Auditoría anti-mock e integración real con backend (`autopilot escanear`, `MK-001`–`MK-015`, CRUD round-trip y Chaos Test). |
+| **`/routes-architect`** | 🟢 Core | Fuente única de rutas FE/API/WS y errores (`seed rutas`): genera `routes-map.json` + `CATALOGO_RUTAS.md` con Mermaid y audita OpenAPI/RBAC. |
+| **`/backend-architect`** | 🟢 Core | **Arquitectura Interna de Backend & Fronteras** (`seed backend`): gobierna capas Controller/Service/Domain/Repository, transacciones, idempotencia, concurrencia, colas y audita reglas `BE-001..BE-008`. |
+| **`/appsec-engineering`** | 🟢 Core | **Ciberseguridad AppSec & DevSecOps** (`seed seguridad`): OWASP Top 10, JWT HttpOnly, RBAC/ABAC, multi-tenant, CORS/headers, secretos y auditoría `SEC-001..SEC-010`. |
+| **`/engineering-qa`** | 🟢 Core | **Engineering QA & Verification-Before-Completion** (`seed qa`): pirámide Unit/Integration/Contract/E2E, trazabilidad con `tasks.md` y auditoría `QA-001..QA-006`. |
+| **`/db-guardian`** | 🟢 Core | Guardián activo de BD (`seed bd`): registra cambios `DB-XXXX`, mantiene `docs/bd/DICCIONARIO_BD.md` con **diagrama ER Mermaid** y audita drift/operaciones destructivas/PII. |
+| **`/mock-free-audit`** | 🟢 Core | Auditoría anti-mock e integración real con backend (`seed escanear`, `MK-001`–`MK-015`, CRUD round-trip y Chaos Test). |
 | **`/support-db`** | 🔵 Especialista | Consulta rápida solo-lectura de modelos ORM (`models.py`, entidades), relaciones FK/M2M y enums. |
 | **`/diccionario-datos`** | 🔵 Especialista | Documenta comentarios ORM/PostgreSQL y exporta el diccionario de datos a Markdown y Word (`.docx`). |
 
@@ -239,10 +239,10 @@ Organizado por **6 dominios funcionales** separando **🟢 Core** (motor diario)
 
 | Comando | Nivel | Descripción |
 | :--- | :---: | :--- |
-| **`/design-tokens-source`** | 🟢 Core | Fuente única de identidad visual (`autopilot tokens`): tokens de marca, neutros, HSL, tipografía y contraste **WCAG 2.2 AA**. |
-| **`/screen-spec-architect`** | 🟢 Core | **Gestor Frontend SDD #1** (`autopilot pantallas`): genera especificaciones `SCR-XXX` por módulo desde `routes-map.json`, RF y RBAC. |
-| **`/screen-designer-sdd`** | 🟢 Core | **Gestor Frontend SDD #2** (`autopilot disenar`): diseña cada pantalla en 3 niveles (`00_relacional.md`, `01_frontend.md` UI-STD-001) con subagentes. |
-| **`/screen-builder-sdd`** | 🟢 Core | **Gestor Frontend SDD #3** (`autopilot construir`): construye pantallas reales Frontend-First multi-agente (cero hex, librería UI real, 5 estados, WCAG). |
+| **`/design-tokens-source`** | 🟢 Core | Fuente única de identidad visual (`seed tokens`): tokens de marca, neutros, HSL, tipografía y contraste **WCAG 2.2 AA**. |
+| **`/screen-spec-architect`** | 🟢 Core | **Gestor Frontend SDD #1** (`seed pantallas`): genera especificaciones `SCR-XXX` por módulo desde `routes-map.json`, RF y RBAC. |
+| **`/screen-designer-sdd`** | 🟢 Core | **Gestor Frontend SDD #2** (`seed disenar`): diseña cada pantalla en 3 niveles (`00_relacional.md`, `01_frontend.md` UI-STD-001) con subagentes. |
+| **`/screen-builder-sdd`** | 🟢 Core | **Gestor Frontend SDD #3** (`seed construir`): construye pantallas reales Frontend-First multi-agente (cero hex, librería UI real, 5 estados, WCAG). |
 | **`/system-state-screens`** | 🟢 Core | Genera y cablea las **15 pantallas de estado y error** (Loader, Skeleton, Empty ×3, HTTP `400–504`, Offline, Force Update). |
 | **`/enterprise-sidebar`** | 🔵 Especialista | Sidebars empresariales (`260px`/`68px`, Flyout/Drawer, RBAC recursivo, WCAG 2.2 AA y `Ctrl+B`). |
 | **`/motion-design-engineer`** | 🔵 Especialista | **MDES:** animaciones e ilustraciones vectoriales (`SVG + CSS + WAAPI`) sin GIF ni Lottie de pago, con tokens `--motion-*` y validadores CLI. |
@@ -260,10 +260,10 @@ Organizado por **6 dominios funcionales** separando **🟢 Core** (motor diario)
 
 | Comando | Nivel | Descripción |
 | :--- | :---: | :--- |
-| **`/website-landing-cloner`** | 🟢 Core | **Motor de Ingeniería Inversa y Reconstrucción de Landings** (`autopilot clonar`): usa Chrome DevTools + Playwright en 8 fases (`#auditar`, `#extraer`, `#planificar`, `#reconstruir`, `#validar`, `#comparar`) con Gate 1 y rúbrica 0–100. |
+| **`/website-landing-cloner`** | 🟢 Core | **Motor de Ingeniería Inversa y Reconstrucción de Landings** (`seed clonar`): usa Chrome DevTools + Playwright en 8 fases (`#auditar`, `#extraer`, `#planificar`, `#reconstruir`, `#validar`, `#comparar`) con Gate 1 y rúbrica 0–100. |
 | **`/landing-design-guardian`** | 🟢 Core | Extrae la identidad visual del landing público y aísla el sistema privado contra cambios accidentales de estilo. |
-| **`/busqueda`** | 🟢 Core | Estándar integral de **SEO & AI Search (GEO/AEO)** (`autopilot busqueda`): `sitemap.xml`, `robots.txt`, `JSON-LD`, Soft-404 y score 0–100. |
-| **`/landing-page-optimization-engineering`** | 🟢 Core | Optimización integral de Landing Pages (`autopilot optimizar`, `F0–F10`): presupuestos CWV, activos, CRO y `lighthouserc.json`. |
+| **`/busqueda`** | 🟢 Core | Estándar integral de **SEO & AI Search (GEO/AEO)** (`seed busqueda`): `sitemap.xml`, `robots.txt`, `JSON-LD`, Soft-404 y score 0–100. |
+| **`/landing-page-optimization-engineering`** | 🟢 Core | Optimización integral de Landing Pages (`seed optimizar`, `F0–F10`): presupuestos CWV, activos, CRO y `lighthouserc.json`. |
 | **`/landing-uniformizar`** | 🟠 Atajo | Wrapper de flujo completo de `landing-design-guardian`. |
 | **`/landing-recopilar`** | 🟠 Atajo | Wrapper de captura de tokens computados del landing con Playwright. |
 | **`/landing-auditar`** | 🟠 Atajo | Wrapper de auditoría de divergencias en rutas públicas. |
@@ -285,8 +285,8 @@ Organizado por **6 dominios funcionales** separando **🟢 Core** (motor diario)
 | **`/spec-syrs`** | 🟢 Core | **Requisitos del Sistema Integrado (`03-SyRS.md` · Macro):** sistemas sociotécnicos (SW+HW+Comms+Factor Humano), ICDs y Matriz RTVM (`I\|A\|D\|T`); consolidable en SW puro. |
 | **`/spec-srs`** | 🟢 Core | **Requisitos de Software (`04-SRS.md` · Meso/Micro):** ISO 29148 + **ISO/IEC 25010:2023**, `RF-XX` con RFC 2119 + **EARS** + **Gherkin**, `RNF-XX` cuantificados y 0 `TBD` críticos. |
 | **`/spec-deliverables-docx`** | 🟢 Core | **Compilador Editorial Fase 1.1 (`.docx` · ISO 15289):** ensambla los artefactos validados de `docs/requirements/` en 7 entregables Word consolidados (`01-BRS`..`07-RTM`) con diagramas PNG, fichas tabulares y actas de firma. |
-| **`/generador-requerimientos-csv`** | 🟢 Core | **Requerimientos Coloquiales & Stakeholders CSV** (`autopilot requerimientos`): audita frontera del sitio (`IREB CPRE`), traduce `RF` a lenguaje cotidiano (`ISO 29148` / `BABOK v3`) y genera/valida `stakeholders.csv` y `requerimientos_sistema.csv` (`RFC 4180`). |
-| **`/change-governance`** | 🟢 Core | **SIGCS** (`autopilot cambio`): registro trazable `CHG-XXXX` en 15 dimensiones, métricas reales, `CHANGELOG_INTERNO.md` y commits convencionales. |
+| **`/generador-requerimientos-csv`** | 🟢 Core | **Requerimientos Coloquiales & Stakeholders CSV** (`seed requerimientos`): audita frontera del sitio (`IREB CPRE`), traduce `RF` a lenguaje cotidiano (`ISO 29148` / `BABOK v3`) y genera/valida `stakeholders.csv` y `requerimientos_sistema.csv` (`RFC 4180`). |
+| **`/change-governance`** | 🟢 Core | **SIGCS** (`seed cambio`): registro trazable `CHG-XXXX` en 15 dimensiones, métricas reales, `CHANGELOG_INTERNO.md` y commits convencionales. |
 | **`/actualizar-contexto`** | 🟢 Core | Analiza `git diff` al final de la sesión y actualiza `docs/arquitectura` sin perder historial. |
 | **`/crear-guia-tecnica`** | 🔵 Especialista | Genera especificaciones técnicas de módulos para desarrollo y soporte con diagramas Mermaid. |
 | **`/crear-manual-usuario`** | 🔵 Especialista | Redacta manuales en lenguaje no técnico para usuario final y exporta a Word (`.docx`). |
@@ -298,8 +298,8 @@ Organizado por **6 dominios funcionales** separando **🟢 Core** (motor diario)
 
 | Comando | Nivel | Descripción |
 | :--- | :---: | :--- |
-| **`/infra-as-is-to-be`** | 🟢 Core | **Pre-Arquitectura (AS-IS) & Arquitectura Objetivo (TO-BE)** (`autopilot infra`): documenta infraestructura en 6 capas, jerarquía de caché de 4 niveles, distribución híbrida (Cloudflare + servicios administrados) y roadmap por fases `1..6`. |
-| **`/cl-flare`** | 🟢 Core | **Orquestador Multi-Agente Cloudflare** (`autopilot cf`, `#crear`, `#subida`, `#actualización`): coordina las 24 skills oficiales de Cloudflare con 5 subagentes de evaluación. |
+| **`/infra-as-is-to-be`** | 🟢 Core | **Pre-Arquitectura (AS-IS) & Arquitectura Objetivo (TO-BE)** (`seed infra`): documenta infraestructura en 6 capas, jerarquía de caché de 4 niveles, distribución híbrida (Cloudflare + servicios administrados) y roadmap por fases `1..6`. |
+| **`/cl-flare`** | 🟢 Core | **Orquestador Multi-Agente Cloudflare** (`seed cf`, `#crear`, `#subida`, `#actualización`): coordina las 24 skills oficiales de Cloudflare con 5 subagentes de evaluación. |
 | **`/resolver-conflicto-merge`** | 🔵 Especialista | Resolución determinista de conflictos Git en CLI con verificación de hunks, grep de imports y tests. |
 | **`/reporte-semanal-resumen`** | 🔵 Especialista | Extrae commits de Git de la semana y redacta el informe ejecutivo de avance en lenguaje de gerencia. |
 | **`/diagnostico-staging`** | 🔵 Especialista | Diagnóstico en Google Cloud Platform: Cloud Run, Cloud SQL, sincronización de Jobs de migración y logs. |
@@ -339,7 +339,7 @@ Incluye las **24 skills oficiales de Cloudflare**: `agents-sdk`, `artifacts`, `b
 ## 🛠️ Estructura del Repositorio
 
 ```text
-developer-autopilot-skills/
+seed-to-plants/
 ├── .claude/
 │   ├── landing-design/            # Configuración de scope y evidencias visuales
 │   └── skills/                    # Directorio unificado de las 39 skills

@@ -11,7 +11,7 @@
 | **`QA-003`** | `MEDIUM` | Test saltado (`.skip` / `xit` / `pytest.mark.skip`) | Revisar si oculta una regresión; reactivar o documentar issue con fecha límite. |
 | **`QA-004`** | `HIGH` | Archivo de prueba sin aserciones | Archivo de test sin `expect(`, `assert`, `should`, `toEqual`, `toBe`, `check(`. Agregar aserciones verificables de comportamiento. |
 | **`QA-005`** | `HIGH` | Aserción tautológica | `expect(true).toBe(true)`, `expect(1).toBe(1)`, `assert True`. Reemplazar por aserción real sobre el sistema bajo prueba. |
-| **`QA-006`** | `MEDIUM` | Falta estrategia QA documental | Ejecutar `autopilot qa iniciar` para crear `docs/qa/QA_STRATEGY.md`. |
+| **`QA-006`** | `MEDIUM` | Falta estrategia QA documental | Ejecutar `seed qa iniciar` para crear `docs/qa/QA_STRATEGY.md`. |
 
 ---
 

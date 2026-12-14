@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Developer Autopilot Skills — Sincronizador de Skills Externas Oficiales (Read-Only)
+ * Seed to Plants — Sincronizador de Skills Externas Oficiales (Read-Only)
  *
  * Mantiene actualizados los repositorios externos oficiales (ej. cloudflare/skills)
  * sin permitir modificaciones locales manuales, e informa siempre cuál es la última

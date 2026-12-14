@@ -7,7 +7,7 @@ description: Especificación de Requisitos del Sistema Integrado (SyRS) bajo ISO
 
 ## 1. Propósito y Regla de *Tailoring* (Cuándo Usar vs Consolidar)
 Genera y valida `docs/requisitos/03-SyRS.md` bajo **ISO/IEC/IEEE 29148:2018**, **ISO/IEC/IEEE 15288:2023** e **INCOSE GtWR (EARS)**.
-- **Activar `03-SyRS.md` (`autopilot ciclo iniciar --con-syrs`, `syrsConsolidated: false`):** Cuando el sistema incluye **Hardware, IoT/Edge, redes dedicadas, múltiples subsistemas, instalaciones físicas o integración sociotécnica compleja**. Conecta directamente con `/infra-as-is-to-be` y `/cl-flare`.
+- **Activar `03-SyRS.md` (`seed ciclo iniciar --con-syrs`, `syrsConsolidated: false`):** Cuando el sistema incluye **Hardware, IoT/Edge, redes dedicadas, múltiples subsistemas, instalaciones físicas o integración sociotécnica compleja**. Conecta directamente con `/infra-as-is-to-be` y `/cl-flare`.
 - **Consolidar en `04-SRS.md` (`syrsConsolidated: true`):** En aplicaciones de **software puro** (web, SaaS, móvil estándar sin hardware propio).
 
 ## 2. Taxonomía de Requisitos del Sistema y Matriz RTVM
@@ -26,14 +26,14 @@ Genera y valida `docs/requisitos/03-SyRS.md` bajo **ISO/IEC/IEEE 29148:2018**, *
 4. **Paso 3 · Matriz RTVM (`I | A | D | T`, Sección 3.4):** Vincula cada `SYS-*` con `STRS-XX`, su destino (`SRS`/HW/Infra) y su método `I|A|D|T`.
 5. **Paso 4 · Validación Mecánica:** Ejecuta:
    ```bash
-   autopilot ciclo validar-doc syrs --strict
+   seed ciclo validar-doc syrs --strict
    ```
 
 ## 4. Artefactos Ejecutables para IA, Script de Creación y Presupuesto de Tokens
 Además de `docs/requisitos/03-SyRS.md`, cuando el sistema requiere SyRS genera en `docs/requirements/03-system-software/`:
 - **`syrs.md`** (YAML frontmatter + frontera + RTVM) + **`system-interfaces.yaml`** (protocolos, puertos, TLS, `max_latency_p95_ms`, `rate_limit_rpm` y `verification_method`).
 - **Presupuesto de Tokens:** `~2,000–4,500` tokens conjuntos (techo estricto `4,500`).
-- **Creación ejecutable:** Usa `scripts/create-syrs.mjs` o `autopilot ciclo crear syrs`.
+- **Creación ejecutable:** Usa `scripts/create-syrs.mjs` o `seed ciclo crear syrs`.
 
 ## 5. Guardrails Inquebrantables
 - Ningún `SYS-*` puede quedar sin enlace a `STRS-XX` ni sin método de verificación `I | A | D | T`.

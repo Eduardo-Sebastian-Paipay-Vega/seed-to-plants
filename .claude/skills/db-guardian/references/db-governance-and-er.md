@@ -11,7 +11,7 @@
 
 ## 2. Qué Registra Automáticamente cada Entrada `DB-XXXX`
 
-Cada ejecución de `autopilot bd registrar` que detecta diferencias reales escribe un bloque trazable en `docs/bd/HISTORIAL_CAMBIOS_BD.md`:
+Cada ejecución de `seed bd registrar` que detecta diferencias reales escribe un bloque trazable en `docs/bd/HISTORIAL_CAMBIOS_BD.md`:
 - **ID:** `DB-0001`, `DB-0002`, ...
 - **Fecha y Motivo:** timestamp ISO + `--motivo` (o `--ref CHG-XXXX`).
 - **Tablas:** añadidas (`+`) y eliminadas (`-`, marcadas como destructivas).

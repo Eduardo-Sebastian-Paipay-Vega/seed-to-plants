@@ -1,6 +1,6 @@
 ---
 name: appsec-engineering
-description: Estándar de ingeniería de ciberseguridad (AppSec & DevSecOps) integrado en el flujo principal de diseño e implementación: OWASP Top 10 (XSS, SQLi, CSRF, SSRF, IDOR/BOLA), IAM/JWT en cookies HttpOnly, RBAC/ABAC, aislamiento multi-tenant, validación estricta de entradas, CORS, Rate Limiting, cabeceras HTTP de seguridad, gestión de secretos y auditoría de dependencias. Incluye CLI `autopilot seguridad` (`escanear|iniciar|auditar`).
+description: Estándar de ingeniería de ciberseguridad (AppSec & DevSecOps) integrado en el flujo principal de diseño e implementación: OWASP Top 10 (XSS, SQLi, CSRF, SSRF, IDOR/BOLA), IAM/JWT en cookies HttpOnly, RBAC/ABAC, aislamiento multi-tenant, validación estricta de entradas, CORS, Rate Limiting, cabeceras HTTP de seguridad, gestión de secretos y auditoría de dependencias. Incluye CLI `seed seguridad` (`escanear|iniciar|auditar`).
 ---
 
 # 🛡️ `/appsec-engineering` — AppSec Engineering & DevSecOps (Security-by-Design)
@@ -46,20 +46,20 @@ description: Estándar de ingeniería de ciberseguridad (AppSec & DevSecOps) int
 
 ## 3. Protocolo de Ejecución (`S0–S4`)
 
-1. **`S0 · Escaneo:**` `autopilot seguridad escanear` (detecta `.gitignore`, `.env`, gestor de paquetes, middlewares de seguridad y baseline).
-2. **`S1 · Baseline:**` Si no existe `docs/seguridad/APPSEC_BASELINE.md`, ejecuta `autopilot seguridad iniciar`.
-3. **`S2 · Auditoría estática:**` `autopilot seguridad auditar --strict` para validar cero hallazgos `CRITICAL/HIGH` (`SEC-001`–`SEC-010`).
+1. **`S0 · Escaneo:**` `seed seguridad escanear` (detecta `.gitignore`, `.env`, gestor de paquetes, middlewares de seguridad y baseline).
+2. **`S1 · Baseline:**` Si no existe `docs/seguridad/APPSEC_BASELINE.md`, ejecuta `seed seguridad iniciar`.
+3. **`S2 · Auditoría estática:**` `seed seguridad auditar --strict` para validar cero hallazgos `CRITICAL/HIGH` (`SEC-001`–`SEC-010`).
 4. **`S3 · Dependencias:**` Corre el auditor nativo de dependencias del stack (`npm audit --omit=dev` / `pip-audit`).
 5. **`S4 · Evidencia:**` Adjunta el resultado de `auditar --strict` al PR o registro `CHG-XXXX` (`/change-governance`).
 
 ---
 
-## 4. Comandos CLI (`autopilot seguridad` / `autopilot appsec`)
+## 4. Comandos CLI (`seed seguridad` / `seed appsec`)
 
 ```bash
-autopilot seguridad escanear [--json]           # Inspecciona postura base de seguridad del proyecto
-autopilot seguridad iniciar                     # Genera docs/seguridad/APPSEC_BASELINE.md
-autopilot seguridad auditar [--strict] [--json] # Audita reglas SEC-001..SEC-010 sobre el código fuente
+seed seguridad escanear [--json]           # Inspecciona postura base de seguridad del proyecto
+seed seguridad iniciar                     # Genera docs/seguridad/APPSEC_BASELINE.md
+seed seguridad auditar [--strict] [--json] # Audita reglas SEC-001..SEC-010 sobre el código fuente
 ```
 
 Consulta el catálogo completo de reglas `SEC-001`–`SEC-010` y cabeceras HTTP en `references/owasp-and-sec-rules.md`.

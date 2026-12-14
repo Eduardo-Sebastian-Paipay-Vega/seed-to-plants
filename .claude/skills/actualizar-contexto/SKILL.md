@@ -42,8 +42,8 @@ Localizar los archivos vivos del repositorio actual:
 
 #### ✅ QUÉ ES RELEVANTE DOCUMENTAR:
 * **Evolución de estado:** Un módulo pasó de mock / datos simulados a integración con API real (o viceversa).
-* **Rutas, endpoints y WebSockets:** si se agregaron, movieron o eliminaron rutas frontend o endpoints API, sincroniza `docs/arquitectura/routes-map.json` y `CATALOGO_RUTAS.md` vía `autopilot rutas extraer --merge && autopilot rutas generar`.
-* **Base de datos y migraciones:** si se modificaron archivos `.sql`, `schema.prisma`, `models.py` o entidades ORM, ejecuta `autopilot bd registrar --motivo "..."` (`/db-guardian`) para guardar el diff `DB-XXXX` y regenerar `DICCIONARIO_BD.md` con su diagrama ER.
+* **Rutas, endpoints y WebSockets:** si se agregaron, movieron o eliminaron rutas frontend o endpoints API, sincroniza `docs/arquitectura/routes-map.json` y `CATALOGO_RUTAS.md` vía `seed rutas extraer --merge && seed rutas generar`.
+* **Base de datos y migraciones:** si se modificaron archivos `.sql`, `schema.prisma`, `models.py` o entidades ORM, ejecuta `seed bd registrar --motivo "..."` (`/db-guardian`) para guardar el diff `DB-XXXX` y regenerar `DICCIONARIO_BD.md` con su diagrama ER.
 * **Estructura de directorios:** Creación, reubicación o eliminación de módulos de primer y segundo nivel.
 * **Contratos de datos:** Nuevos modelos de entidad, endpoints REST, serializers, schemas de base de datos o contratos gRPC.
 * **Decisiones técnicas:** Modificación de librerías base, integraciones con servicios externos o cambios en políticas de seguridad/autenticación.
@@ -70,4 +70,4 @@ Localizar los archivos vivos del repositorio actual:
 - [ ] Los nombres de módulos, carpetas y endpoints coinciden 1:1 con el código fuente real.
 - [ ] No se eliminaron explicaciones o contextos históricos previos sin justificación explícita.
 - [ ] El formato Markdown mantiene consistencia visual con el resto de la documentación existente.
-- [ ] **Sincronización ISO 29148 (si aplica):** Si el `git diff` alteró flujos operativos o reglas de negocio, se ejecutó `autopilot ciclo impacto <ID>` para propagar primero en `02-OpsCon.md` / `02-StRS.md` → `04-SRS.md` → `05-RTM.json` y se verificó con `autopilot ciclo auditar --strict`.
+- [ ] **Sincronización ISO 29148 (si aplica):** Si el `git diff` alteró flujos operativos o reglas de negocio, se ejecutó `seed ciclo impacto <ID>` para propagar primero en `02-OpsCon.md` / `02-StRS.md` → `04-SRS.md` → `05-RTM.json` y se verificó con `seed ciclo auditar --strict`.

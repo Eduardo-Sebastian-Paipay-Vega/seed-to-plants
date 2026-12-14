@@ -1,6 +1,6 @@
 ---
 name: backend-architect
-description: Estándar de ingeniería y auditoría para la arquitectura interna del backend (capas Controller/Service/Repository, Domain/Application Services, fronteras de módulos, transacciones, idempotencia, concurrencia, colas/jobs, resiliencia de integraciones y manejo de excepciones RFC 9457). Complementa a /routes-architect y /db-guardian con CLI `autopilot backend` (`escanear|iniciar|auditar`).
+description: Estándar de ingeniería y auditoría para la arquitectura interna del backend (capas Controller/Service/Repository, Domain/Application Services, fronteras de módulos, transacciones, idempotencia, concurrencia, colas/jobs, resiliencia de integraciones y manejo de excepciones RFC 9457). Complementa a /routes-architect y /db-guardian con CLI `seed backend` (`escanear|iniciar|auditar`).
 ---
 
 # ⚙️ `/backend-architect` — Arquitectura Interna de Backend & Fronteras de Módulos
@@ -59,22 +59,22 @@ HTTP / RPC / Queue Event
 
 ## 4. Protocolo de Trabajo (`B0–B6`)
 
-1. **`B0 · Escaneo:**` Ejecuta `autopilot backend escanear` para detectar stack real, capas y contratos existentes (`routes-map.json`, `DICCIONARIO_BD.md`).
-2. **`B1 · Base documental:**` Si no existe `docs/backend/BACKEND_ARCHITECTURE.md`, ejecuta `autopilot backend iniciar` para generar el contrato de capas y `docs/backend/boundaries.json`.
+1. **`B0 · Escaneo:**` Ejecuta `seed backend escanear` para detectar stack real, capas y contratos existentes (`routes-map.json`, `DICCIONARIO_BD.md`).
+2. **`B1 · Base documental:**` Si no existe `docs/backend/BACKEND_ARCHITECTURE.md`, ejecuta `seed backend iniciar` para generar el contrato de capas y `docs/backend/boundaries.json`.
 3. **`B2 · Blueprint del módulo:**` Para features C2–C4, documenta el módulo usando `templates/module-blueprint.md` (entidades, casos de uso, transacciones, idempotencia, concurrencia y errores).
 4. **`B3 · Implementación por capas:**` Implementa estrictamente de adentro hacia afuera (`Domain → Repository → Application Service → Controller`) respetando `routes-map.json` y `DICCIONARIO_BD.md`.
-5. **`B4 · Auditoría estática estricta:**` Ejecuta `autopilot backend auditar --strict` para verificar cero violaciones `BE-001`–`BE-008`.
-6. **`B5 · Verificación de ejecución:**` Corre los tests unitarios e integración reales + `autopilot escanear --strict` (`/mock-free-audit`).
+5. **`B4 · Auditoría estática estricta:**` Ejecuta `seed backend auditar --strict` para verificar cero violaciones `BE-001`–`BE-008`.
+6. **`B5 · Verificación de ejecución:**` Corre los tests unitarios e integración reales + `seed escanear --strict` (`/mock-free-audit`).
 7. **`B6 · Cierre:**` Registra el cambio en `/change-governance` (`CHG-XXXX`) y actualiza el contexto con `/actualizar-contexto`.
 
 ---
 
-## 5. Comandos CLI (`autopilot backend`)
+## 5. Comandos CLI (`seed backend`)
 
 ```bash
-autopilot backend escanear [--json]           # Detecta stack backend, capas, ORM y contratos del toolkit
-autopilot backend iniciar                     # Crea docs/backend/BACKEND_ARCHITECTURE.md y boundaries.json
-autopilot backend auditar [--strict] [--json] # Audita violaciones de capas, SQL inseguro, timeouts, fronteras (BE-001..BE-008)
+seed backend escanear [--json]           # Detecta stack backend, capas, ORM y contratos del toolkit
+seed backend iniciar                     # Crea docs/backend/BACKEND_ARCHITECTURE.md y boundaries.json
+seed backend auditar [--strict] [--json] # Audita violaciones de capas, SQL inseguro, timeouts, fronteras (BE-001..BE-008)
 ```
 
 Consulta patrones detallados y catálogo completo de reglas en `references/backend-patterns-and-boundaries.md`.

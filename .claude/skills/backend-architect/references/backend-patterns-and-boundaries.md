@@ -13,7 +13,7 @@
 | **`BE-005`** | `HIGH` | Fuga de stack trace o secreto en respuesta | Respuestas HTTP que devuelven `err.stack` o credenciales embebidas en código. Usar sobre canónico / RFC 9457 con `traceId` interno. |
 | **`BE-006`** | `MEDIUM` | `console.log` en código backend | Reemplazar por logger estructurado (`pino`, `winston`, `structlog`, `logging`) con `correlationId` y redacción de PII. |
 | **`BE-007`** | `HIGH` | Violación de frontera entre módulos | Archivo dentro de `modules/<A>/` que importa `../<B>/repositories/` o `../<B>/domain/` directamente. Importar únicamente desde el entrypoint público del módulo `<B>`. |
-| **`BE-008`** | `MEDIUM` | Falta contrato documental backend | No existe `docs/backend/BACKEND_ARCHITECTURE.md`. Ejecutar `autopilot backend iniciar`. |
+| **`BE-008`** | `MEDIUM` | Falta contrato documental backend | No existe `docs/backend/BACKEND_ARCHITECTURE.md`. Ejecutar `seed backend iniciar`. |
 
 ---
 

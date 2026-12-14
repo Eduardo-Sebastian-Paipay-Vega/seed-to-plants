@@ -25,14 +25,14 @@ A diferencia del `ConOps` (organizacional), el `OpsCon` describe el **Sistema de
 5. **Paso 4 · Escenarios Operacionales (`OPS-01..` / `OPS-ESC-01..`, Sección 6):** Cada escenario responde **Quién, Qué, Cuándo, Dónde, Por qué y Cómo**, con **Precondición**, **Disparador**, **Flujo Principal**, **Flujos Alternos / Excepciones** y **Postcondición**, trazado a `STRS-XX`.
 6. **Paso 5 · Impactos, Trade-offs y Validación (Secciones 7–9):** Documenta impactos de transición/migración, `trade-offs` y limitaciones, y valida con:
    ```bash
-   autopilot ciclo validar-doc opscon --strict
+   seed ciclo validar-doc opscon --strict
    ```
 
 ## 4. Artefactos Ejecutables para IA, Script de Creación y Presupuesto de Tokens
 Además de `docs/requisitos/02-OpsCon.md`, esta skill genera escenarios atómicos por flujo en `docs/requirements/02-operational/opscon/`:
 - **`ESC-XXX-<slug>.md`** (un archivo por flujo con YAML frontmatter, precondición, disparador, pasos y excepciones).
 - **Presupuesto de Tokens:** **`~700–1,400` tokens por escenario** (techo estricto `1,600` tokens/archivo).
-- **Creación ejecutable:** Usa `scripts/create-opscon.mjs` (o `autopilot ciclo crear esc --id ESC-002 --title "..." --slug liquidacion`).
+- **Creación ejecutable:** Usa `scripts/create-opscon.mjs` (o `seed ciclo crear esc --id ESC-002 --title "..." --slug liquidacion`).
 
 ## 5. Guardrails Inquebrantables
 - Todo escenario `OPS-XX` debe vincularse a una necesidad `STRS-XX` existente (en `05-RTM.json` / `02-StRS.md`).

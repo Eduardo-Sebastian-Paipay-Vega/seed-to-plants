@@ -23,7 +23,7 @@ No todos los agentes descubren `SKILL.md` de la misma manera. Esta tabla disting
 | **Google Antigravity / Gemini CLI** | Nativo en `~/.gemini/config/skills/<skill>/SKILL.md` | `--target antigravity` | Verificado en entorno real |
 | **Claude Code (Anthropic CLI)** | Nativo en `.claude/skills/<skill>/SKILL.md` o `~/.claude/skills/<skill>/SKILL.md` | `--target claude-project` / `claude-global` | Formato estándar nativo |
 | **OpenAI Codex CLI** | Nativo en `.agents/skills/<skill>/SKILL.md` o `~/.codex/skills/<skill>/SKILL.md` | `--target codex-project` / `codex-global` | Formato estándar Agent Skills |
-| **Todos los agentes a la vez** | Propaga simultáneamente a Claude + Antigravity + Codex (global) o Claude + Codex + Cursor (proyecto) | `--target all-global` / `all-project` | Vía `scripts/autopilot.mjs sync` |
+| **Todos los agentes a la vez** | Propaga simultáneamente a Claude + Antigravity + Codex (global) o Claude + Codex + Cursor (proyecto) | `--target all-global` / `all-project` | Vía `scripts/seed.mjs sync` |
 | **Cursor IDE** | No auto-descubre `SKILL.md`; requiere `.cursor/rules/*.mdc` | `--target cursor` | Vía archivo de reglas generado |
 | **Windsurf / Cascade** | No auto-descubre `SKILL.md`; requiere `.windsurfrules` | `--target windsurf` | Vía archivo de reglas generado |
 | **Cline / Roo Code (VS Code)** | No auto-descubre `SKILL.md`; requiere `.clinerules` | `--target cline` | Vía archivo de reglas generado |
@@ -35,10 +35,10 @@ No todos los agentes descubren `SKILL.md` de la misma manera. Esta tabla disting
 Claude Code soporta de forma nativa `.claude/skills/<skill>/SKILL.md` (sin carpetas intermedias anidadas).
 
 ### Configuración por Proyecto (Recomendada)
-1. En la raíz de tu proyecto, agrega este repositorio como submódulo en `.developer-autopilot` y ejecuta el instalador oficial:
+1. En la raíz de tu proyecto, agrega este repositorio como submódulo en `.seed-to-plants` y ejecuta el instalador oficial:
    ```bash
-   git submodule add https://github.com/Eduardo-Sebastian-Paipay-Vega/developer-autopilot-skills.git .developer-autopilot
-   node .developer-autopilot/scripts/install.mjs --target claude-project
+   git submodule add https://github.com/Eduardo-Sebastian-Paipay-Vega/developer-seed-skills.git .seed-to-plants
+   node .seed-to-plants/scripts/install.mjs --target claude-project
    ```
 2. Inicia o reinicia tu sesión de Claude Code:
    ```bash
@@ -48,8 +48,8 @@ Claude Code soporta de forma nativa `.claude/skills/<skill>/SKILL.md` (sin carpe
 
 ### Configuración Global (Disponible en todos tus proyectos)
 ```bash
-git clone https://github.com/Eduardo-Sebastian-Paipay-Vega/developer-autopilot-skills.git ~/tools/developer-autopilot-skills
-node ~/tools/developer-autopilot-skills/scripts/install.mjs --target claude-global
+git clone https://github.com/Eduardo-Sebastian-Paipay-Vega/developer-seed-skills.git ~/tools/seed-to-plants
+node ~/tools/seed-to-plants/scripts/install.mjs --target claude-global
 ```
 
 ---

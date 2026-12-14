@@ -1,6 +1,6 @@
 ---
 name: cl-flare
-description: "Estándar de ingeniería, arquitectura, seguridad y orquestación multi-agente para Cloudflare que coordina las 22 skills oficiales de Cloudflare incluidas en el repositorio (`cloudflare`, `wrangler`, `cf-cli`, `workers-best-practices`, `frameworks-on-cloudflare`, `nextjs-on-cloudflare`, `durable-objects`, `turnstile-spin`, `cloudflare-email-service`, `cloudflare-one`, `web-perf`, etc.). Gobierna el ciclo completo mediante subagentes especializados: rama `cloudflare`, auditoría profunda, evaluación y justificación técnica (SELECCIONADA/DESCARTADA), integración, plan maestro, ejecución, verificación y sincronización bajo los comandos `#crear` (`crear plan`), `#subida` (`subida`) y `#actualización` (`actualización`). Incluye `scripts/cl-flare-cli.mjs` (`autopilot cf`)."
+description: "Estándar de ingeniería, arquitectura, seguridad y orquestación multi-agente para Cloudflare que coordina las 22 skills oficiales de Cloudflare incluidas en el repositorio (`cloudflare`, `wrangler`, `cf-cli`, `workers-best-practices`, `frameworks-on-cloudflare`, `nextjs-on-cloudflare`, `durable-objects`, `turnstile-spin`, `cloudflare-email-service`, `cloudflare-one`, `web-perf`, etc.). Gobierna el ciclo completo mediante subagentes especializados: rama `cloudflare`, auditoría profunda, evaluación y justificación técnica (SELECCIONADA/DESCARTADA), integración, plan maestro, ejecución, verificación y sincronización bajo los comandos `#crear` (`crear plan`), `#subida` (`subida`) y `#actualización` (`actualización`). Incluye `scripts/cl-flare-cli.mjs` (`seed cf`)."
 ---
 
 # Orquestador Multi-Agente Cloudflare (`/cl-flare`)
@@ -18,7 +18,7 @@ description: "Estándar de ingeniería, arquitectura, seguridad y orquestación 
 | **`#subida`** / **`subida`** | Ejecución técnica del Plan Maestro mediante subagentes ejecutores + validación obligatoria del Agente Verificador + despliegue. | **Fases 5 a 7** | Infraestructura aprovisionada, migraciones aplicadas, código desplegado, smoke tests en verde y reporte final. |
 | **`#actualización`** / **`actualización`** | Sincronización incremental bidireccional entre `dev`/local y la rama `cloudflare` (migraciones, bindings y despliegue incremental). | **Ciclo Continuo** | Diff auditado, nuevas migraciones D1/Hyperdrive, código reconciliado y despliegue sin interrupción. |
 
-*(CLI auxiliar global: `autopilot cf estado | iniciar | verificar --strict` — ver `scripts/cl-flare-cli.mjs`.)*
+*(CLI auxiliar global: `seed cf estado | iniciar | verificar --strict` — ver `scripts/cl-flare-cli.mjs`.)*
 
 ---
 
@@ -96,7 +96,7 @@ Cada subagente consulta las **skills oficiales de Cloudflare** correspondientes 
 - **Compuerta obligatoria:** `#crear` / `crear plan` se detiene aquí y espera confirmación antes de pasar a `#subida`.
 
 ### Fase 5, 6 y 7: Ejecución, Verificación y Cierre (`#subida`)
-1. Ejecutar primero `autopilot cf verificar --strict` para validar que el Plan Maestro existe y no hay secretos en `vars` ni SSL inseguro.
+1. Ejecutar primero `seed cf verificar --strict` para validar que el Plan Maestro existe y no hay secretos en `vars` ni SSL inseguro.
 2. **Subagentes Ejecutores** (usando las skills oficiales `/wrangler`, `/cf-cli`, `/cloudflare-app-bootstrap`, `/workers-development`, `/frameworks-on-cloudflare`, `/nextjs-on-cloudflare`, `/turnstile-spin`, `/cloudflare-email-service`):
    - Aprovisionan `wrangler.jsonc`, D1, R2, KV, Queues.
    - Aplican migraciones (`wrangler d1 migrations apply`), transforman código y configuran secretos vía `wrangler secret put` (nunca en Git).

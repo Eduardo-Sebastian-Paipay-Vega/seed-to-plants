@@ -27,8 +27,8 @@ El `SRS` alimenta directamente la capa de contratos del toolkit:
 6. **Paso 5 · RTM, Cero `TBD` Críticos y Validación (Secciones 7–8):**
    - Sincroniza `05-RTM.json` y verifica que no queden `[TBD-CRITICO]` abiertos antes de congelar la línea base. Ejecuta:
    ```bash
-   autopilot ciclo validar-doc srs --strict
-   autopilot ciclo auditar --strict
+   seed ciclo validar-doc srs --strict
+   seed ciclo auditar --strict
    ```
 
 ## 4. Artefactos Ejecutables para IA, Script de Creación y Presupuesto de Tokens
@@ -38,7 +38,7 @@ Además de `docs/requisitos/04-SRS.md`, esta skill descompone el SRS en `docs/re
 - **Calidad ISO 25010:2023:** `03-system-software/rnf-iso25010.json` (características `functional_suitability`, `performance_efficiency`, `compatibility`, `interaction_capability`, `reliability`, `security`, `safety`, `maintainability`, `flexibility`) + `security-policies.md` (`~1,500–2,500` tokens, techo `2,800`).
 - **Contratos y Datos:** `03-system-software/contracts/openapi.yaml`, `contracts/schema.sql`, `contracts/domain-events.json` (`~1,000–3,500` tokens/archivo).
 - **Trazabilidad y Pruebas BDD:** `04-verification/rtm.csv` (RFC 4180) + `04-verification/features/RF-XXX.feature` (`~300–750` tokens/feature, techo `900`).
-- **Creación y Ciclo de Vida de 7 Fases:** Usa `scripts/create-srs.mjs` o `autopilot ciclo crear rf --id RF-014 --title "..." --brs OBJ-01 --esc ESC-002`, avanza sus estados con `autopilot ciclo transicionar-rf RF-014 --to <specified|contracted|approved|implemented|verified>`, y arma el paquete por turno (`4,000–9,000` tokens) con `autopilot ciclo tokens --rf RF-014 --strict`.
+- **Creación y Ciclo de Vida de 7 Fases:** Usa `scripts/create-srs.mjs` o `seed ciclo crear rf --id RF-014 --title "..." --brs OBJ-01 --esc ESC-002`, avanza sus estados con `seed ciclo transicionar-rf RF-014 --to <specified|contracted|approved|implemented|verified>`, y arma el paquete por turno (`4,000–9,000` tokens) con `seed ciclo tokens --rf RF-014 --strict`.
 
 ## 5. Guardrails Inquebrantables
 - **Cero `RF` huérfanos:** Todo `RF` debe derivar de `STRS-XX` / `OPS-XX` (o `SYS-XXX`).

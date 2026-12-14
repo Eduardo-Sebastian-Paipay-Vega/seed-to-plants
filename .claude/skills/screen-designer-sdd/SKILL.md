@@ -1,6 +1,6 @@
 ---
 name: screen-designer-sdd
-description: Herramienta #2 del Gestor de Frontend (Frontend-First + SDD, v2.0 Multi-Agente). Orquesta automáticamente subagentes especializados en paralelo por módulo con potestad de decisión autónoma justificada (tipología entre las 16 de UI-STD-001, densidad, layout, selección exacta de componentes de PrimeReact/shadcn/PrimeNG/MUI/Vuetify) a partir de `screens-spec.json`, `routes-map.json`, `plan-maestro.md`, `design-tokens.json` y `db-schema.json`. Genera por cada pantalla `00_relacional.md`, `#frontend` (`01_frontend.md`), `#backend` (`02_backend.md`) e `#integraciones` (`03_integraciones.md`), y cierra con un Agente Verificador Documental obligatorio (`autopilot disenar verificar --strict`).
+description: Herramienta #2 del Gestor de Frontend (Frontend-First + SDD, v2.0 Multi-Agente). Orquesta automáticamente subagentes especializados en paralelo por módulo con potestad de decisión autónoma justificada (tipología entre las 16 de UI-STD-001, densidad, layout, selección exacta de componentes de PrimeReact/shadcn/PrimeNG/MUI/Vuetify) a partir de `screens-spec.json`, `routes-map.json`, `plan-maestro.md`, `design-tokens.json` y `db-schema.json`. Genera por cada pantalla `00_relacional.md`, `#frontend` (`01_frontend.md`), `#backend` (`02_backend.md`) e `#integraciones` (`03_integraciones.md`), y cierra con un Agente Verificador Documental obligatorio (`seed disenar verificar --strict`).
 ---
 
 # `/screen-designer-sdd` — Orquestador Multi-Agente de Diseño de Pantallas y Componentes UI (`#frontend`, `#backend`, `#integraciones`)
@@ -13,7 +13,7 @@ Herramienta #2 del **Gestor de Frontend**: actúa como **Arquitecto Coordinador 
 > 2. **Potestad de Decisión Autónoma Justificada:** cada subagente **decide autónomamente** sin detenerse a preguntar micro-detalles: tipología exacta (entre las 16 de `UI-STD-001`), densidad (`Compacta` / `Estándar` / `Confortable`), patrón de contenedor (`Single-Page Form` vs `Wizard` >15 campos vs `Drawer` vs `Split View` vs `Detalle 360°`) y controles exactos (`Select` vs `Combobox` >15 vs `Virtualizado` >500, `Radio` 2–5 vs `Checkbox` vs `Switch`). Toda decisión queda registrada en la tabla **Decisiones Autónomas de Diseño** de `01_frontend.md`.
 > 3. **Fidelidad Relacional Absoluta:** la autonomía aplica al **cómo diseñar la UI**, **NUNCA** a inventar `RF`, `CU`, roles RBAC o funcionalidades fuera de `00_relacional.md` y `plan-maestro.md`.
 > 4. **Alineación estricta con la librería UI instalada:** usar exclusivamente la librería detectada en `toolkit.config.json → stack.ui_libraries` (`references/ui-library-mapping.md`: `PrimeReact`, `shadcn/ui + Radix`, `PrimeNG`, `MUI`, `Vuetify`).
-> 5. **Verificación Documental Obligatoria:** el **Agente Verificador** ejecuta `autopilot disenar verificar --strict` y audita consistencia transversal antes de aprobar el pase a código.
+> 5. **Verificación Documental Obligatoria:** el **Agente Verificador** ejecuta `seed disenar verificar --strict` y audita consistencia transversal antes de aprobar el pase a código.
 >
 > Referencias (*progressive disclosure*):
 > - `references/ui-std-001-metrics-and-rules.md` — 10 principios, 8 capas, 16 tipologías, retícula Base-8, densidad, reglas estrictas de componentes, 6 estados de input, 5 estados UI, validación `onBlur`, métricas Nielsen/WCAG/UX, checklist 16.1–16.6 y puntuación 0–100.
@@ -27,7 +27,7 @@ Herramienta #2 del **Gestor de Frontend**: actúa como **Arquitecto Coordinador 
 ```mermaid
 flowchart TD
     COORD["Agente Coordinador\n(Lee toolkit.config, screens-spec, routes-map, db-schema, design-tokens)"]
-    COORD --> SCAFFOLD["autopilot disenar generar --level frontend\n(Crea esqueletos por pantalla)"]
+    COORD --> SCAFFOLD["seed disenar generar --level frontend\n(Crea esqueletos por pantalla)"]
     SCAFFOLD --> M1["Subagente Módulo 1\n(Autonomía UI-STD-001)"]
     SCAFFOLD --> M2["Subagente Módulo 2\n(Autonomía UI-STD-001)"]
     SCAFFOLD --> MN["Subagente Módulo N\n(Autonomía UI-STD-001)"]
@@ -36,7 +36,7 @@ flowchart TD
     M2 --> D2["pantallas/<slug>/00_relacional.md + 01_frontend.md"]
     MN --> DN["pantallas/<slug>/00_relacional.md + 01_frontend.md"]
 
-    D1 & D2 & DN --> VERIF{"Agente Verificador Documental\n(autopilot disenar verificar --strict\n+ Coherencia entre módulos)"}
+    D1 & D2 & DN --> VERIF{"Agente Verificador Documental\n(seed disenar verificar --strict\n+ Coherencia entre módulos)"}
     VERIF -- "Faltantes / RF sin CMP / Mezcla de librería" --> COORD
     VERIF -- "100% Aprobado" --> READY["Listo para Programación Frontend-First"]
 ```
@@ -55,9 +55,9 @@ docs/frontend/pantallas/<slug-pantalla>/      # ej. login/, intranet-usuarios/
 
 | Nivel / Tag | Alcance | Comando CLI |
 | :--- | :--- | :--- |
-| **`#frontend`** *(defecto / Frontend-First)* | Genera y diseña `00_relacional.md` + `01_frontend.md` por pantalla con subagentes en paralelo. | `autopilot disenar generar --level frontend` |
-| **`#backend`** | Agrega `02_backend.md` con contratos REST/DTO, validaciones servidor y RBAC. | `autopilot disenar generar --level backend` |
-| **`#integraciones`** | Agrega `03_integraciones.md` con WebSockets, storage, auth/Turnstile y eventos. | `autopilot disenar generar --level integraciones` |
+| **`#frontend`** *(defecto / Frontend-First)* | Genera y diseña `00_relacional.md` + `01_frontend.md` por pantalla con subagentes en paralelo. | `seed disenar generar --level frontend` |
+| **`#backend`** | Agrega `02_backend.md` con contratos REST/DTO, validaciones servidor y RBAC. | `seed disenar generar --level backend` |
+| **`#integraciones`** | Agrega `03_integraciones.md` con WebSockets, storage, auth/Turnstile y eventos. | `seed disenar generar --level integraciones` |
 
 ---
 
@@ -77,14 +77,14 @@ Cada subagente diseñador tiene autoridad explícita para decidir y justificar e
 
 ## 4. Procedimiento Obligatorio del Coordinador (5 pasos)
 
-1. **Preparación:** leer `toolkit.config.json`, `docs/frontend/screens-spec.json`, `docs/arquitectura/routes-map.json`, `docs/planeacion/plan-maestro.md`, `docs/diseno/design-tokens.json` y `docs/bd/db-schema.json`. Ejecutar `autopilot disenar generar --level frontend` para crear la estructura base.
+1. **Preparación:** leer `toolkit.config.json`, `docs/frontend/screens-spec.json`, `docs/arquitectura/routes-map.json`, `docs/planeacion/plan-maestro.md`, `docs/diseno/design-tokens.json` y `docs/bd/db-schema.json`. Ejecutar `seed disenar generar --level frontend` para crear la estructura base.
 2. **Despacho Paralelo de Subagentes por Módulo:** invocar 1 subagente por cada módulo (o lote de 3–5 pantallas) entregándole:
    - Sus rutas/pantallas exactas (`SCR-XXX`), `RF`, `CU`, roles RBAC, tablas BD y endpoints.
    - La librería UI oficial detectada (`references/ui-library-mapping.md`) y las reglas de `references/ui-std-001-metrics-and-rules.md`.
    - Instrucción explícita de ejercer **autonomía justificada** en tipología/densidad/componentes y completar al máximo detalle `00_relacional.md` y `01_frontend.md` de sus pantallas asignadas (sin tocar pantallas de otros módulos).
 3. **Recolección y Revisión Transversal:** al terminar los subagentes, verificar coherencia global (misma librería UI, sin contradicciones de navegación ni duplicación de componentes).
-4. **Agente Verificador Documental:** ejecutar `autopilot disenar verificar --strict` comprobando que:
+4. **Agente Verificador Documental:** ejecutar `seed disenar verificar --strict` comprobando que:
    - Todas las pantallas tienen `00_relacional.md` y `01_frontend.md`.
    - El 100% de los `RF-XX` de `00_relacional.md` están trazados a componentes `CMP-XXX` en `01_frontend.md`.
    - Cada pantalla incluye su tabla de **Decisiones Autónomas de Diseño**, librería UI exacta, estados `Loading`/`Empty`/`Error`, responsive y WCAG 2.2 AA.
-5. **Compuerta antes de Código:** entregar el resumen ejecutivo de pantallas diseñadas, decisiones autónomas tomadas y resultado de `verificar --strict`, esperando aprobación para pasar a la **Herramienta #3 (`/screen-builder-sdd` · `autopilot construir`)** de implementación Frontend-First.
+5. **Compuerta antes de Código:** entregar el resumen ejecutivo de pantallas diseñadas, decisiones autónomas tomadas y resultado de `verificar --strict`, esperando aprobación para pasar a la **Herramienta #3 (`/screen-builder-sdd` · `seed construir`)** de implementación Frontend-First.

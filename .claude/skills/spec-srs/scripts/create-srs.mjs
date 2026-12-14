@@ -7,7 +7,8 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const enginePath = [
   path.resolve(__dirname, '..', '..', '..', '..', 'scripts', 'iso-lifecycle-cli.mjs'),
-  path.join(os.homedir(), 'tools', 'developer-autopilot-skills', 'scripts', 'iso-lifecycle-cli.mjs'),
+  path.join(os.homedir(), 'tools', 'seed-to-plants', 'scripts', 'iso-lifecycle-cli.mjs'),
+  path.join(os.homedir(), 'tools', 'developer-seed-skills', 'scripts', 'iso-lifecycle-cli.mjs'),
 ].find((p) => fs.existsSync(p));
 
 if (!enginePath) {

@@ -42,7 +42,7 @@ Cada subagente debe evaluar **todas las tecnologías obligatorias de su área** 
 
 - [ ] Rama activa es `cloudflare` (no se tocó `main`/`dev` sin validación).
 - [ ] Existen los 7 documentos en `docs/cloudflare/` (`01..05`, `00_arquitectura_integrada.md`, `PLAN_MAESTRO_IMPLEMENTACION.md`).
-- [ ] `autopilot cf verificar --strict` en verde (cero secretos en `vars`, sin SSL `Flexible`/`Off`).
+- [ ] `seed cf verificar --strict` en verde (cero secretos en `vars`, sin SSL `Flexible`/`Off`).
 - [ ] Build y typecheck del proyecto en verde.
 - [ ] Smoke tests ejecutados sobre `/health` y endpoints críticos tras desplegar.
 - [ ] Turnstile validado en servidor (`siteverify`) si aplica.

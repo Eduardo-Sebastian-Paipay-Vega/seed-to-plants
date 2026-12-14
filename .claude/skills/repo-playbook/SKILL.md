@@ -1,6 +1,6 @@
 ---
 name: repo-playbook
-description: Estándar primordial de reconocimiento técnico, documentación arquitectónica y gobernanza para repositorios ajenos, heredados o existentes (Software Repository Engineering Playbook) orientado a aplicar Vibe Coding / SDD de forma 100% segura. Genera y valida la arquitectura documental en 3 niveles (`PROJECT_PLAYBOOK.md` con los 20 bloques y etiquetas CONFIRMADO/INFERIDO/PENDIENTE, `AGENTS.md` con reglas operativas, zonas protegidas y contrato de modificación, y `docs/engineering/` con línea base `baseline.json`, diagramas y ADRs) siguiendo el flujo `F0–F7` en solo lectura antes de cualquier cambio de código. Incluye `scripts/playbook-cli.mjs` (`autopilot playbook`) y se complementa con `/iniciar-toolkit`, `/routes-architect`, `/db-guardian`, `/design-tokens-source` y `/change-governance`. Úsala siempre al ingresar a un proyecto ajeno o antes de hacer modificaciones seguras en un repositorio existente.
+description: Estándar primordial de reconocimiento técnico, documentación arquitectónica y gobernanza para repositorios ajenos, heredados o existentes (Software Repository Engineering Playbook) orientado a aplicar Vibe Coding / SDD de forma 100% segura. Genera y valida la arquitectura documental en 3 niveles (`PROJECT_PLAYBOOK.md` con los 20 bloques y etiquetas CONFIRMADO/INFERIDO/PENDIENTE, `AGENTS.md` con reglas operativas, zonas protegidas y contrato de modificación, y `docs/engineering/` con línea base `baseline.json`, diagramas y ADRs) siguiendo el flujo `F0–F7` en solo lectura antes de cualquier cambio de código. Incluye `scripts/playbook-cli.mjs` (`seed playbook`) y se complementa con `/iniciar-toolkit`, `/routes-architect`, `/db-guardian`, `/design-tokens-source` y `/change-governance`. Úsala siempre al ingresar a un proyecto ajeno o antes de hacer modificaciones seguras en un repositorio existente.
 ---
 
 # `/repo-playbook` — Software Repository Engineering Playbook & Safe Vibe-Coding Onboarding
@@ -37,13 +37,13 @@ Construye la **documentación primordial** de cualquier repositorio existente o 
 
 | Fase | Naturaleza | Qué ejecuta el agente |
 | :---: | :---: | :--- |
-| **F0** | Solo lectura | Ejecuta `autopilot playbook escanear --json`: rama, commit, `git status`, manifiestos reales, scripts y documentación existente. |
+| **F0** | Solo lectura | Ejecuta `seed playbook escanear --json`: rama, commit, `git status`, manifiestos reales, scripts y documentación existente. |
 | **F1** | Solo lectura | Mapea directorios, módulos, archivos críticos, dependencias fijadas y puntos de entrada reales. |
 | **F2** | Solo lectura | Identifica patrón arquitectónico **real** (no solo el del README), capas, dirección de dependencias y límites de módulos. |
 | **F3** | Solo lectura | Examina BD, modelos/migraciones, propiedad de tablas y relaciones (apoyándose en `/db-guardian` o `/support-db`). |
 | **F4** | Solo lectura | Reconstruye flujos reales E2E (UI → servicio → middleware → controlador → lógica → persistencia → respuesta) y flujos críticos (auth, escritura, documentos, integraciones). |
-| **F5** | Generación documental | Ejecuta `autopilot playbook iniciar` (o `--full` en repos grandes) y completa con evidencia real `PROJECT_PLAYBOOK.md`, `AGENTS.md`, `docs/engineering/baseline.json` y ADRs iniciales. |
-| **F6** | Validación documental | Ejecuta `autopilot playbook verificar --strict`: contrasta cada sección contra el código, separa `CONFIRMADO` / `INFERIDO` / `PENDIENTE` y comprueba cero secretos expuestos. |
+| **F5** | Generación documental | Ejecuta `seed playbook iniciar` (o `--full` en repos grandes) y completa con evidencia real `PROJECT_PLAYBOOK.md`, `AGENTS.md`, `docs/engineering/baseline.json` y ADRs iniciales. |
+| **F6** | Validación documental | Ejecuta `seed playbook verificar --strict`: contrasta cada sección contra el código, separa `CONFIRMADO` / `INFERIDO` / `PENDIENTE` y comprueba cero secretos expuestos. |
 | **F7** | Preparación para desarrollo | Registra la **línea base de pruebas/compilación** (errores preexistentes vs nuevos) y entrega el Playbook + `AGENTS.md` listos para Vibe Coding controlado. |
 
 ---
@@ -61,8 +61,8 @@ Construye la **documentación primordial** de cualquier repositorio existente o 
 ## 4. Comandos CLI Rápidos
 
 ```bash
-autopilot playbook escanear --json       # F0–F1 solo lectura: Git, stack, manifiestos, scripts y directorios reales
-autopilot playbook iniciar               # Genera PROJECT_PLAYBOOK.md, AGENTS.md, docs/engineering/baseline.json y ADR-001
-autopilot playbook iniciar --full        # Además genera el árbol modular docs/engineering/01..15 para repos grandes
-autopilot playbook verificar --strict    # Valida los 3 niveles, etiquetas de evidencia, zonas protegidas y cero secretos
+seed playbook escanear --json       # F0–F1 solo lectura: Git, stack, manifiestos, scripts y directorios reales
+seed playbook iniciar               # Genera PROJECT_PLAYBOOK.md, AGENTS.md, docs/engineering/baseline.json y ADR-001
+seed playbook iniciar --full        # Además genera el árbol modular docs/engineering/01..15 para repos grandes
+seed playbook verificar --strict    # Valida los 3 niveles, etiquetas de evidencia, zonas protegidas y cero secretos
 ```

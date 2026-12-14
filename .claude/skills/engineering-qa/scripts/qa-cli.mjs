@@ -136,7 +136,7 @@ function cmdInit(opts) {
 4. **E2E:** Flujos críticos de usuario sin mocks falsos.
 
 ## 2. Regla Verification-Before-Completion
-- Ejecutar \`autopilot qa auditar --strict\` antes de cerrar cualquier tarea.
+- Ejecutar \`seed qa auditar --strict\` antes de cerrar cualquier tarea.
 - Prohibido commitear \`.only\`, tests sin aserciones o aserciones tautológicas (\`expect(true).toBe(true)\`).
 - Adjuntar salida real de pruebas en el PR o ficha \`CHG-XXXX\`.
 `;
@@ -149,9 +149,9 @@ function cmdInit(opts) {
 - **Fecha:** YYYY-MM-DD
 - **Comando ejecutado:** \`<npm test / pytest>\`
 - **Resultado:** \`<X aprobadas, 0 fallidas>\`
-- **Auditoría estática QA:** \`autopilot qa auditar --strict\` -> PASS
-- **Anti-Mock:** \`autopilot escanear --strict\` -> PASS
-- **AppSec:** \`autopilot seguridad auditar --strict\` -> PASS
+- **Auditoría estática QA:** \`seed qa auditar --strict\` -> PASS
+- **Anti-Mock:** \`seed escanear --strict\` -> PASS
+- **AppSec:** \`seed seguridad auditar --strict\` -> PASS
 
 ## Criterios de Aceptación Verificados
 - [ ] Criterio 1 — Evidencia: \`<archivo de test>\`
@@ -183,7 +183,7 @@ function cmdAudit(opts) {
       severity: 'MEDIUM',
       file: 'docs/qa/QA_STRATEGY.md',
       line: 1,
-      message: 'Falta docs/qa/QA_STRATEGY.md (ejecuta `autopilot qa iniciar`).',
+      message: 'Falta docs/qa/QA_STRATEGY.md (ejecuta `seed qa iniciar`).',
     });
   }
 

@@ -99,4 +99,4 @@ node .claude/skills/change-governance/scripts/change-registry.mjs metrics
 - Nunca eliminar código existente sin investigar dependencias y justificarlo en la ficha.
 - Nunca marcar `docSync: true` ni `status: VERIFIED` sin haber comprobado realmente el diff y las pruebas.
 - Nunca hacer `git commit` ni `git push` sin autorización del usuario.
-- **Alineación ISO/IEC/IEEE 29148:2018 (Etapa 7 · Propagación Ascendente vía RTM):** Si un cambio `C2–C4` altera flujos operativos o reglas de negocio, ejecuta primero `autopilot ciclo impacto <RF-XX>` para actualizar en orden ascendente `02-OpsCon.md` / `02-StRS.md` → `04-SRS.md` → `05-RTM.json` (registrando el `CHG-XXXX` en `changeHistory`) y re-congelar con `autopilot ciclo congelar --version <vX.Y>`.
+- **Alineación ISO/IEC/IEEE 29148:2018 (Etapa 7 · Propagación Ascendente vía RTM):** Si un cambio `C2–C4` altera flujos operativos o reglas de negocio, ejecuta primero `seed ciclo impacto <RF-XX>` para actualizar en orden ascendente `02-OpsCon.md` / `02-StRS.md` → `04-SRS.md` → `05-RTM.json` (registrando el `CHG-XXXX` en `changeHistory`) y re-congelar con `seed ciclo congelar --version <vX.Y>`.

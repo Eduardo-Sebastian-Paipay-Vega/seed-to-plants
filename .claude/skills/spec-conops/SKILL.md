@@ -25,14 +25,14 @@ Todo diagrama y descripción en `01-ConOps.md` debe explicitar:
 5. **Paso 4 · Escenarios Operativos Estratégicos (`CON-ESC-XX`, Sección 6):** Redacta escenarios macro trazados a `OBJ-XX`/`BR-XX` sin mencionar endpoints ni tablas.
 6. **Paso 5 · Resumen de Impactos y Validación (Sección 7):** Documenta impactos operativos (SLAs), organizacionales y financieros (ROI), y ejecuta:
    ```bash
-   autopilot ciclo validar-doc conops --strict
+   seed ciclo validar-doc conops --strict
    ```
 
 ## 4. Artefactos Ejecutables para IA, Script de Creación y Presupuesto de Tokens
 Además de `docs/requisitos/01-ConOps.md`, esta skill genera en `docs/requirements/01-business/`:
 - **`conops.md`** (YAML frontmatter + operación macro) + **`context-map.mmd`** (diagrama Mermaid puro C4 Nivel 1 de bajo costo en tokens).
 - **Presupuesto de Tokens:** `~2,000–3,500` tokens conjuntos (techo estricto `3,500`).
-- **Creación ejecutable:** Usa `scripts/create-conops.mjs` o `autopilot ciclo crear conops`.
+- **Creación ejecutable:** Usa `scripts/create-conops.mjs` o `seed ciclo crear conops`.
 
 ## 5. Guardrails Inquebrantables
 - **Cero jerga técnica de implementación:** Prohibido mencionar SQL, REST endpoints, JSON o frameworks internos.

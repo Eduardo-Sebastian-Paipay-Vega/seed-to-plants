@@ -563,7 +563,7 @@ function writeDictionaryAndHistory(root, paths, dbDoc) {
   const hLines = [
     `# Historial de Cambios de Base de Datos — ${dbDoc.project}`,
     '',
-    'Bitácora automática generada por `/db-guardian` (`autopilot bd registrar`). Cada cambio estructural queda registrado con su diff exacto.',
+    'Bitácora automática generada por `/db-guardian` (`seed bd registrar`). Cada cambio estructural queda registrado con su diff exacto.',
     '',
   ];
   for (const entry of [...(dbDoc.history || [])].reverse()) {
@@ -649,7 +649,7 @@ function cmdGenerate(root) {
   const paths = resolveDbPaths(root);
   const dbDoc = readJsonSafe(paths.schemaFile);
   if (!dbDoc) {
-    console.error(`❌ No existe ${path.relative(root, paths.schemaFile)}. Ejecuta "autopilot bd registrar" primero.`);
+    console.error(`❌ No existe ${path.relative(root, paths.schemaFile)}. Ejecuta "seed bd registrar" primero.`);
     process.exit(2);
   }
   writeDictionaryAndHistory(root, paths, dbDoc);
@@ -664,11 +664,11 @@ function cmdAudit(root, flags) {
   const warnings = [];
 
   if (!existing) {
-    errors.push(`Falta ${path.relative(root, paths.schemaFile)}. Ejecuta "autopilot bd registrar" para inicializar el guardián.`);
+    errors.push(`Falta ${path.relative(root, paths.schemaFile)}. Ejecuta "seed bd registrar" para inicializar el guardián.`);
   } else {
     const diff = computeSchemaDiff(existing.schema, current);
     if (diff.hasChanges) {
-      errors.push(`Drift detectado: el esquema actual difiere de ${path.relative(root, paths.schemaFile)} (+${diff.tablesAdded.length} tablas, +${diff.columnsAdded.length} cols, -${diff.tablesRemoved.length} tablas). Ejecuta "autopilot bd registrar".`);
+      errors.push(`Drift detectado: el esquema actual difiere de ${path.relative(root, paths.schemaFile)} (+${diff.tablesAdded.length} tablas, +${diff.columnsAdded.length} cols, -${diff.tablesRemoved.length} tablas). Ejecuta "seed bd registrar".`);
     }
   }
 

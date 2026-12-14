@@ -79,4 +79,4 @@
 6. Cero menciones de tecnologías, BD, APIs o frameworks.
 7. Restricciones legales, financieras y operativas documentadas.
 8. `SUP-XX`, `DEP-XX` y `RSK-XX` con mitigación asignada.
-9. Aprobado con `autopilot ciclo validar-doc brs --strict`.
+9. Aprobado con `seed ciclo validar-doc brs --strict`.

@@ -1,20 +1,20 @@
 #!/usr/bin/env node
 /**
- * Developer Autopilot Skills — CLI Global Contextual (`autopilot` / `das`)
+ * Seed to Plants — CLI Global Contextual (`seed`)
  *
  * Detecta automáticamente dónde vive la fuente única del toolkit (incluso vía `npm link`)
  * y en qué proyecto estás parado (`process.cwd()`), eliminando rutas largas.
  *
  * Subcomandos desde CUALQUIER carpeta:
- *   autopilot where                                        Muestra la ruta del toolkit y el proyecto actual (cwd).
- *   autopilot sync-global [--no-external] [--dry-run]      Actualiza Claude + Antigravity + Codex globalmente.
- *   autopilot sync [--target all-project|...] [--dest .]   Actualiza el proyecto actual (o --dest).
- *   autopilot init [--include-email]                       Ejecuta iniciar-toolkit/setup.py en el proyecto actual.
- *   autopilot scan [--strict] [--json]                     Ejecuta mock-free-audit/scripts/scan-mocks.mjs en el proyecto actual.
- *   autopilot chg <init|add|metrics|validate> [flags]      Ejecuta change-governance/scripts/change-registry.mjs en el proyecto actual.
- *   autopilot external [--check] [--reset]                 Consulta o actualiza skills externas read-only (Cloudflare).
- *   autopilot new-skill <nombre-kebab> "<descripción>"     Crea una skill nueva validada en la fuente única.
- *   autopilot verify                                       Ejecuta la suite automatizada completa del toolkit.
+ *   seed where                                        Muestra la ruta del toolkit y el proyecto actual (cwd).
+ *   seed sync-global [--no-external] [--dry-run]      Actualiza Claude + Antigravity + Codex globalmente.
+ *   seed sync [--target all-project|...] [--dest .]   Actualiza el proyecto actual (o --dest).
+ *   seed init [--include-email]                       Ejecuta iniciar-toolkit/setup.py en el proyecto actual.
+ *   seed scan [--strict] [--json]                     Ejecuta mock-free-audit/scripts/scan-mocks.mjs en el proyecto actual.
+ *   seed chg <init|add|metrics|validate> [flags]      Ejecuta change-governance/scripts/change-registry.mjs en el proyecto actual.
+ *   seed external [--check] [--reset]                 Consulta o actualiza skills externas read-only (Cloudflare).
+ *   seed new-skill <nombre-kebab> "<descripción>"     Crea una skill nueva validada en la fuente única.
+ *   seed verify                                       Ejecuta la suite automatizada completa del toolkit.
  */
 
 import fs from 'node:fs';
@@ -60,7 +60,7 @@ function cmdSync(argv, defaultTarget) {
     else if (a === '--dry-run') dryRun = true;
   }
 
-  console.log('=== 1/4 Actualizando repositorio fuente (developer-autopilot-skills) ===');
+  console.log('=== 1/4 Actualizando repositorio fuente (seed-to-plants) ===');
   if (!skipPull && !dryRun) {
     try {
       const dirty = execFileSync('git', ['status', '--porcelain'], { cwd: REPO_ROOT, encoding: 'utf8' }).trim();
@@ -138,40 +138,40 @@ function cmdNewSkill(argv) {
 
   fs.writeFileSync(path.join(skillDir, 'SKILL.md'), md, 'utf8');
   console.log(`✅ Skill creada: ${path.join(skillDir, 'SKILL.md')}`);
-  console.log('📌 Siguientes pasos: actualiza README/docs → `autopilot verify` → `autopilot sync-global --skip-pull`');
+  console.log('📌 Siguientes pasos: actualiza README/docs → `seed verify` → `seed sync-global --skip-pull`');
 }
 
 function printHelp() {
-  console.log('Developer Autopilot Skills — CLI Global Contextual (`autopilot` / `das`)');
+  console.log('Seed to Plants — CLI Global Contextual (`seed`)');
   console.log('');
   console.log('Uso desde CUALQUIER carpeta (español o inglés — auto-detecta tu proyecto actual):');
-  console.log('  autopilot donde             (where)       Muestra rutas del toolkit y proyecto actual');
-  console.log('  autopilot actualizar        (sync)        Actualiza el proyecto actual (Claude + Codex + Cursor)');
-  console.log('  autopilot actualizar-global (sync-global) Actualiza todos tus agentes globales (Claude + AGY + Codex)');
-  console.log('  autopilot iniciar           (init)        Detecta stack/UI/BD y crea toolkit.config.json en cwd');
-  console.log('  autopilot escanear          (scan)        Ejecuta escaneo anti-mock en cwd [--strict] [--json]');
-  console.log('  autopilot cambio            (chg)         Gestiona fichas CHG-XXXX y métricas SIGCS (iniciar|agregar|metricas|validar)');
-  console.log('  autopilot tokens            (diseno)      Tokens de identidad: iniciar|extraer|sincronizar-landing|generar|auditar');
-  console.log('  autopilot rutas             (routes)      Arquitectura de rutas: iniciar|extraer|generar|auditar (FE, API, WS, errores)');
-  console.log('  autopilot busqueda          (seo)         Estándar SEO & GEO: iniciar|extraer|generar|auditar (sitemap, JSON-LD, 0-100)');
-  console.log('  autopilot optimizar         (lpo)         Optimización Landing: iniciar|auditar-activos|linea-base|comparar|generar-lhci');
-  console.log('  autopilot bd                (db)          Guardián activo BD: extraer|registrar|generar|auditar (ER, diccionario, diff)');
-  console.log('  autopilot cf                (cl-flare)    Orquestador Cloudflare: estado|iniciar|verificar (guardrails #crear/#subida)');
-  console.log('  autopilot pantallas         (screens)     Gestor Frontend SDD: iniciar|sincronizar|generar|auditar (SCR-XXX por módulo)');
-  console.log('  autopilot disenar           (sdd-ui)      Diseñador UI por pantalla: generar|verificar (00_relacional + 01_frontend UI-STD-001)');
-  console.log('  autopilot construir         (build-ui)    Constructor Frontend-First: estado|verificar|marcar (cero hex, librería UI, UI_READY)');
-  console.log('  autopilot playbook          (reconocer)   Playbook de repo ajeno: escanear|iniciar|verificar (PROJECT_PLAYBOOK + AGENTS + baseline)');
-  console.log('  autopilot pt                (prompt)      Orquestador autónomo /pt: contexto|plantillas|verificar|gate|loop (Auto-Revisión + Spec Kit/OpenSpec)');
-  console.log('  autopilot backend           (be)          Arquitectura interna Backend: escanear|iniciar|auditar (capas, SQLi, timeouts, fronteras BE-001..008)');
-  console.log('  autopilot seguridad         (appsec)      AppSec & OWASP Top 10: escanear|iniciar|auditar (secretos, JWT, XSS, CORS, TLS SEC-001..010)');
-  console.log('  autopilot qa                (pruebas)     Engineering QA: escanear|iniciar|auditar (Unit/Integration/E2E, .only/.skip/tautologías QA-001..006)');
-  console.log('  autopilot infra             (as-is-to-be) Infraestructura AS-IS / TO-BE: escanear|iniciar|verificar (6 capas, caché 4 niveles, roadmap)');
-  console.log('  autopilot clonar            (cloner)      Landing Cloner (DevTools + Playwright): iniciar|estado|autorizar|verificar (docs/landing-clone/)');
-  console.log('  autopilot requerimientos    (req-csv)     Requerimientos coloquiales & Stakeholders CSV: escanear|iniciar|verificar (RFC 4180, ISO 29148)');
-  console.log('  autopilot ciclo             (iso)         Ciclo ISO 29148/15288/25010: mapa|iniciar|crear|transicionar-rf|tokens|validar-doc|auditar|congelar|impacto|exportar-docx');
-  console.log('  autopilot externas          (external)    Comprueba/actualiza externas read-only (Cloudflare + Spec Kit + OpenSpec) [--check]');
-  console.log('  autopilot nueva-skill       (new-skill)   Crea nueva skill validada en la fuente única');
-  console.log('  autopilot verificar         (verify)      Ejecuta la suite completa de verificación');
+  console.log('  seed donde             (where)       Muestra rutas del toolkit y proyecto actual');
+  console.log('  seed actualizar        (sync)        Actualiza el proyecto actual (Claude + Codex + Cursor)');
+  console.log('  seed actualizar-global (sync-global) Actualiza todos tus agentes globales (Claude + AGY + Codex)');
+  console.log('  seed iniciar           (init)        Detecta stack/UI/BD y crea toolkit.config.json en cwd');
+  console.log('  seed escanear          (scan)        Ejecuta escaneo anti-mock en cwd [--strict] [--json]');
+  console.log('  seed cambio            (chg)         Gestiona fichas CHG-XXXX y métricas SIGCS (iniciar|agregar|metricas|validar)');
+  console.log('  seed tokens            (diseno)      Tokens de identidad: iniciar|extraer|sincronizar-landing|generar|auditar');
+  console.log('  seed rutas             (routes)      Arquitectura de rutas: iniciar|extraer|generar|auditar (FE, API, WS, errores)');
+  console.log('  seed busqueda          (seo)         Estándar SEO & GEO: iniciar|extraer|generar|auditar (sitemap, JSON-LD, 0-100)');
+  console.log('  seed optimizar         (lpo)         Optimización Landing: iniciar|auditar-activos|linea-base|comparar|generar-lhci');
+  console.log('  seed bd                (db)          Guardián activo BD: extraer|registrar|generar|auditar (ER, diccionario, diff)');
+  console.log('  seed cf                (cl-flare)    Orquestador Cloudflare: estado|iniciar|verificar (guardrails #crear/#subida)');
+  console.log('  seed pantallas         (screens)     Gestor Frontend SDD: iniciar|sincronizar|generar|auditar (SCR-XXX por módulo)');
+  console.log('  seed disenar           (sdd-ui)      Diseñador UI por pantalla: generar|verificar (00_relacional + 01_frontend UI-STD-001)');
+  console.log('  seed construir         (build-ui)    Constructor Frontend-First: estado|verificar|marcar (cero hex, librería UI, UI_READY)');
+  console.log('  seed playbook          (reconocer)   Playbook de repo ajeno: escanear|iniciar|verificar (PROJECT_PLAYBOOK + AGENTS + baseline)');
+  console.log('  seed pt                (prompt)      Orquestador autónomo /pt: contexto|plantillas|verificar|gate|loop (Auto-Revisión + Spec Kit/OpenSpec)');
+  console.log('  seed backend           (be)          Arquitectura interna Backend: escanear|iniciar|auditar (capas, SQLi, timeouts, fronteras BE-001..008)');
+  console.log('  seed seguridad         (appsec)      AppSec & OWASP Top 10: escanear|iniciar|auditar (secretos, JWT, XSS, CORS, TLS SEC-001..010)');
+  console.log('  seed qa                (pruebas)     Engineering QA: escanear|iniciar|auditar (Unit/Integration/E2E, .only/.skip/tautologías QA-001..006)');
+  console.log('  seed infra             (as-is-to-be) Infraestructura AS-IS / TO-BE: escanear|iniciar|verificar (6 capas, caché 4 niveles, roadmap)');
+  console.log('  seed clonar            (cloner)      Landing Cloner (DevTools + Playwright): iniciar|estado|autorizar|verificar (docs/landing-clone/)');
+  console.log('  seed requerimientos    (req-csv)     Requerimientos coloquiales & Stakeholders CSV: escanear|iniciar|verificar (RFC 4180, ISO 29148)');
+  console.log('  seed ciclo             (iso)         Ciclo ISO 29148/15288/25010: mapa|iniciar|crear|transicionar-rf|tokens|validar-doc|auditar|congelar|impacto|exportar-docx');
+  console.log('  seed externas          (external)    Comprueba/actualiza externas read-only (Cloudflare + Spec Kit + OpenSpec) [--check]');
+  console.log('  seed nueva-skill       (new-skill)   Crea nueva skill validada en la fuente única');
+  console.log('  seed verificar         (verify)      Ejecuta la suite completa de verificación');
 }
 
 function main() {

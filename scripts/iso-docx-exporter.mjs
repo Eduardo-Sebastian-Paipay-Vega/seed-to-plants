@@ -488,7 +488,7 @@ export function exportPhase11Deliverables(targetDir, opts = {}) {
     return {
       passed: false,
       gateBlocked: true,
-      errors: ['[PHASE11-GATE] No existe docs/requirements/. Ejecuta primero la Fase 1 (`autopilot ciclo iniciar`).'],
+      errors: ['[PHASE11-GATE] No existe docs/requirements/. Ejecuta primero la Fase 1 (`seed ciclo iniciar`).'],
       generated: [],
     };
   }

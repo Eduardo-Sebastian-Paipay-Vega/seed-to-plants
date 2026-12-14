@@ -326,7 +326,7 @@ function cmdGenerate(root, flags) {
   const specFile = path.join(root, tkConfig?.frontend_specs?.spec_file || path.join('docs', 'frontend', 'screens-spec.json'));
   const specDoc = readJsonSafe(specFile);
   if (!specDoc || !Array.isArray(specDoc.screens)) {
-    console.error(`❌ No existe ${path.relative(root, specFile)}. Ejecuta "autopilot pantallas iniciar" primero.`);
+    console.error(`❌ No existe ${path.relative(root, specFile)}. Ejecuta "seed pantallas iniciar" primero.`);
     process.exit(2);
   }
 
@@ -397,7 +397,7 @@ function cmdVerify(root, strict, asJson) {
   let verifiedScreens = 0;
 
   if (!specDoc || !Array.isArray(specDoc.screens)) {
-    errors.push(`Falta ${path.relative(root, specFile)}. Ejecuta "autopilot pantallas iniciar".`);
+    errors.push(`Falta ${path.relative(root, specFile)}. Ejecuta "seed pantallas iniciar".`);
   } else {
     const cat = detectUiCatalog(tkConfig, specDoc);
     for (const s of specDoc.screens) {

@@ -1,6 +1,6 @@
 ---
 name: screen-spec-architect
-description: Primera herramienta de la suite Gestor de Frontend (Frontend-First + SDD / White-Coding). A partir de las rutas ya definidas (`docs/arquitectura/routes-map.json`), el Plan Maestro (`RF-XX`, `CU-XX`, módulos y roles RBAC) y los tokens de diseño (`docs/diseno/design-tokens.json`), genera y mantiene la propuesta y documentación técnica completa de cada pantalla agrupada por módulo (`docs/frontend/screens-spec.json`, `00_INDICE_PANTALLAS.md` y `docs/frontend/modulos/<modulo>.md`): propósito, casos de uso, layout, componentes del stack real, campos/validaciones, estados UI (`loading`/`empty`/`error`/`responsive`), contrato DTO y criterios de aceptación listos para programar. Incluye `scripts/screens-cli.mjs` (`autopilot pantallas`). Úsala cuando se necesite documentar y proponer pantallas por ruta/módulo antes de programar el frontend.
+description: Primera herramienta de la suite Gestor de Frontend (Frontend-First + SDD / White-Coding). A partir de las rutas ya definidas (`docs/arquitectura/routes-map.json`), el Plan Maestro (`RF-XX`, `CU-XX`, módulos y roles RBAC) y los tokens de diseño (`docs/diseno/design-tokens.json`), genera y mantiene la propuesta y documentación técnica completa de cada pantalla agrupada por módulo (`docs/frontend/screens-spec.json`, `00_INDICE_PANTALLAS.md` y `docs/frontend/modulos/<modulo>.md`): propósito, casos de uso, layout, componentes del stack real, campos/validaciones, estados UI (`loading`/`empty`/`error`/`responsive`), contrato DTO y criterios de aceptación listos para programar. Incluye `scripts/screens-cli.mjs` (`seed pantallas`). Úsala cuando se necesite documentar y proponer pantallas por ruta/módulo antes de programar el frontend.
 ---
 
 # `/screen-spec-architect` — Arquitecto de Propuestas y Especificación de Pantallas (Frontend-First / SDD)
@@ -23,10 +23,10 @@ Primera pieza del **Gestor de Frontend**: convierte las **rutas, Requisitos Func
 
 | Modo | Cuándo usarlo | Comando CLI |
 | :--- | :--- | :--- |
-| **1. Iniciar especificaciones** | Primera vez: crea `docs/frontend/screens-spec.json` absorbiendo todas las rutas de `routes-map.json` y los `RF`/`CU` de `plan-maestro.md`, agrupados por módulo. | `autopilot pantallas iniciar` |
-| **2. Sincronizar nuevas rutas** | Se agregaron rutas nuevas en `routes-map.json`: incorpora los nuevos `SCR-XXX` sin sobrescribir las pantallas ya documentadas. | `autopilot pantallas sincronizar` |
-| **3. Generar documentación SDD** | Genera `docs/frontend/00_INDICE_PANTALLAS.md` y un documento completo por módulo en `docs/frontend/modulos/<modulo>.md`. | `autopilot pantallas generar` |
-| **4. Auditar cobertura y trazabilidad** | Verifica que el 100% de las rutas tengan ficha `SCR-XXX`, `RF`/`CU`, roles RBAC, componentes, estados UI y criterios de aceptación. | `autopilot pantallas auditar --strict` |
+| **1. Iniciar especificaciones** | Primera vez: crea `docs/frontend/screens-spec.json` absorbiendo todas las rutas de `routes-map.json` y los `RF`/`CU` de `plan-maestro.md`, agrupados por módulo. | `seed pantallas iniciar` |
+| **2. Sincronizar nuevas rutas** | Se agregaron rutas nuevas en `routes-map.json`: incorpora los nuevos `SCR-XXX` sin sobrescribir las pantallas ya documentadas. | `seed pantallas sincronizar` |
+| **3. Generar documentación SDD** | Genera `docs/frontend/00_INDICE_PANTALLAS.md` y un documento completo por módulo en `docs/frontend/modulos/<modulo>.md`. | `seed pantallas generar` |
+| **4. Auditar cobertura y trazabilidad** | Verifica que el 100% de las rutas tengan ficha `SCR-XXX`, `RF`/`CU`, roles RBAC, componentes, estados UI y criterios de aceptación. | `seed pantallas auditar --strict` |
 
 ---
 
@@ -39,7 +39,7 @@ Primera pieza del **Gestor de Frontend**: convierte las **rutas, Requisitos Func
 4. Lee `docs/diseno/design-tokens.json` (`/design-tokens-source`) y `docs/bd/db-schema.json` (`/db-guardian`) si existen, para alinear paleta, tipografía y nombres reales de atributos.
 
 ### Paso 2: Inicializar / Sincronizar `docs/frontend/screens-spec.json`
-Ejecuta `autopilot pantallas iniciar` (o `sincronizar` si ya existía) para construir el esqueleto completo de todas las pantallas (`SCR-001`..`SCR-N`) agrupadas por módulo.
+Ejecuta `seed pantallas iniciar` (o `sincronizar` si ya existía) para construir el esqueleto completo de todas las pantallas (`SCR-001`..`SCR-N`) agrupadas por módulo.
 
 ### Paso 3: Completar la Propuesta Técnica de Cada Pantalla (6 Bloques SDD)
 Para cada pantalla (`SCR-XXX`), documenta con rigor técnico (ver `references/screen-sdd-template.md`):
@@ -56,14 +56,14 @@ Para cada pantalla (`SCR-XXX`), documenta con rigor técnico (ver `references/sc
 6. **Contrato Frontend-First y Criterios de Aceptación:** DTO TypeScript esperado, endpoints API futuros (`routes-map.json`), `dataStage` (`FRONTEND_FIRST_STUB` | `REAL_API`) y checklist verificable de aceptación para programar.
 
 ### Paso 4: Generar los Documentos por Módulo (`generar`)
-Ejecuta `autopilot pantallas generar` para emitir:
+Ejecuta `seed pantallas generar` para emitir:
 - `docs/frontend/00_INDICE_PANTALLAS.md` (mapa maestro de módulos, rutas, `RF`, `CU`, roles y avance).
 - `docs/frontend/modulos/<modulo>.md` (especificación completa de cada módulo lista para SDD y programación directa).
 
 ### Paso 5: Auditar Cobertura antes de Programar (`auditar --strict`)
-Ejecuta `autopilot pantallas auditar --strict` para comprobar:
+Ejecuta `seed pantallas auditar --strict` para comprobar:
 - 0 rutas de `routes-map.json` sin documentación de pantalla.
 - 0 pantallas internas sin `RF`/`CU` ni roles RBAC.
 - 0 pantallas sin componentes, estados UI ni criterios de aceptación.
-- **Siguiente paso de la suite (Herramienta #2):** una vez aprobada la estructura por módulos, ejecuta `/screen-designer-sdd` (`autopilot disenar generar --level frontend && autopilot disenar verificar --strict`) para generar el paquete documental detallado por cada pantalla (`00_relacional.md` + `01_frontend.md`) alineado a la librería UI real y al estándar `UI-STD-001`.
+- **Siguiente paso de la suite (Herramienta #2):** una vez aprobada la estructura por módulos, ejecuta `/screen-designer-sdd` (`seed disenar generar --level frontend && seed disenar verificar --strict`) para generar el paquete documental detallado por cada pantalla (`00_relacional.md` + `01_frontend.md`) alineado a la librería UI real y al estándar `UI-STD-001`.
 - **Compuerta:** no comenzar a codificar pantallas masivamente hasta que el usuario apruebe la propuesta documental del módulo objetivo.

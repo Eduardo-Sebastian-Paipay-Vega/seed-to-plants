@@ -101,7 +101,7 @@ function cmdApprove(opts) {
   const outDir = getCloneDir(opts.dir);
   const statePath = path.join(outDir, 'clone-state.json');
   if (!fs.existsSync(statePath)) {
-    console.error(`❌ No existe ${statePath}. Ejecuta primero: autopilot clonar iniciar`);
+    console.error(`❌ No existe ${statePath}. Ejecuta primero: seed clonar iniciar`);
     process.exit(2);
   }
   const state = JSON.parse(fs.readFileSync(statePath, 'utf8'));
@@ -155,10 +155,10 @@ function cmdVerify(opts) {
 
   const statePath = path.join(outDir, 'clone-state.json');
   if (!fs.existsSync(statePath)) {
-    warnings.push('Falta clone-state.json (ejecuta `autopilot clonar iniciar`).');
+    warnings.push('Falta clone-state.json (ejecuta `seed clonar iniciar`).');
   } else {
     const state = JSON.parse(fs.readFileSync(statePath, 'utf8'));
-    if (!state.gate1Approved) warnings.push('Punto de Autorización 1 aún pendiente (`autopilot clonar autorizar`).');
+    if (!state.gate1Approved) warnings.push('Punto de Autorización 1 aún pendiente (`seed clonar autorizar`).');
   }
 
   const secretPatterns = [/AKIA[0-9A-Z]{16}/, /sk-[a-zA-Z0-9]{20,}/, /ghp_[a-zA-Z0-9]{20,}/];

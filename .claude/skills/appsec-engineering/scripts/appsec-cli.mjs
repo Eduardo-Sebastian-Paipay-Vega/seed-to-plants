@@ -113,7 +113,7 @@ function cmdInit(opts) {
 - [ ] Validación estricta de entradas (\`Zod\` / \`Pydantic\` / \`class-validator\`).
 - [ ] CORS restringido a orígenes explícitos + Rate Limiting + Cabeceras HTTP de seguridad.
 - [ ] Gestión de secretos: cero credenciales en código y \`.env*\` excluido en \`.gitignore\`.
-- [ ] Auditoría automática: \`autopilot seguridad auditar --strict\` + \`npm audit\` / \`pip-audit\`.
+- [ ] Auditoría automática: \`seed seguridad auditar --strict\` + \`npm audit\` / \`pip-audit\`.
 `;
     fs.writeFileSync(baselinePath, md, 'utf8');
   }
@@ -140,7 +140,7 @@ function cmdAudit(opts) {
       severity: 'MEDIUM',
       file: 'docs/seguridad/APPSEC_BASELINE.md',
       line: 1,
-      message: 'Falta docs/seguridad/APPSEC_BASELINE.md (ejecuta `autopilot seguridad iniciar`).',
+      message: 'Falta docs/seguridad/APPSEC_BASELINE.md (ejecuta `seed seguridad iniciar`).',
     });
   }
 

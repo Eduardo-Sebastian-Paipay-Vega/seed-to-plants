@@ -41,4 +41,4 @@
 - [ ] **Unitarias (Domain):** invariantes y transiciones de estado.
 - [ ] **Integración (Service + DB real):** transacciones, rollback, idempotencia y concurrencia.
 - [ ] **Contrato (HTTP):** validación contra `routes-map.json`, códigos `401/403/409/412/422`.
-- [ ] **Auditoría:** `autopilot backend auditar --strict` + `autopilot escanear --strict`.
+- [ ] **Auditoría:** `seed backend auditar --strict` + `seed escanear --strict`.

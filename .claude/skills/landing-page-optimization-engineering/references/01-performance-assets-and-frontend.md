@@ -23,5 +23,5 @@
 - **Aislamiento de scripts de terceros:** GTM, píxeles y widgets de chat deben diferirse tras interacción (`onScroll`/`onPointerMove`) o ejecutarse en Web Worker (ej. Partytown), nunca bloqueando `<head>`.
 
 ## Gobernanza Continua: Lighthouse CI + RUM
-- Usar `autopilot optimizar generar-lhci` para crear `lighthouserc.generated.json` alineado al preset (`strict`/`balanced`/`flexible`) y bloquear regresiones en PRs según política configurable.
+- Usar `seed optimizar generar-lhci` para crear `lighthouserc.generated.json` alineado al preset (`strict`/`balanced`/`flexible`) y bloquear regresiones en PRs según política configurable.
 - Complementar laboratorio con **RUM** (CrUX, Cloudflare Web Analytics, Vercel Speed Insights o Sentry) en dispositivos móviles reales.

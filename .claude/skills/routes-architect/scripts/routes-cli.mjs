@@ -684,7 +684,7 @@ function cmdAudit(root, strict, asJson) {
   const warnings = [];
 
   if (!fs.existsSync(paths.mapFile)) {
-    errors.push(`Falta ${path.relative(root, paths.mapFile)} (ejecuta "autopilot rutas iniciar" o "extraer --merge").`);
+    errors.push(`Falta ${path.relative(root, paths.mapFile)} (ejecuta "seed rutas iniciar" o "extraer --merge").`);
   } else {
     const d = JSON.parse(fs.readFileSync(paths.mapFile, 'utf8'));
     const fe = d.frontendRoutes || [];

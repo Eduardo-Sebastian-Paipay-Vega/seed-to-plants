@@ -9,7 +9,7 @@
    - Aplicar únicamente los cambios aprobados respetando el adaptador del framework real (`references/04-qa-monitoring-adapters-antipatterns.md`).
    - Mantener una sola fuente de metadatos sin contradicciones entre frontend y backend.
 3. **Pruebas técnicas, funcionales y de regresión:**
-   - Ejecutar `autopilot busqueda generar` y `autopilot busqueda auditar --strict`.
+   - Ejecutar `seed busqueda generar` y `seed busqueda auditar --strict`.
    - Correr tests unitarios/build/E2E reales del proyecto (incluyendo `tests/seo/` si existen).
    - Comprobar que login, RBAC, APIs privadas y navegación principal siguen intactos.
 4. **¿Todas las pruebas pasan?**

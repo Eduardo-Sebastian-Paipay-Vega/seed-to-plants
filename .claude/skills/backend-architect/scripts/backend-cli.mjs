@@ -161,7 +161,7 @@ function cmdInit(opts) {
 3. **Domain:** Reglas e invariantes puras sin dependencias de HTTP ni BD.
 4. **Repository / Adapters:** Consultas parametrizadas, locking optimista/pesimista y clientes externos con timeout.
 
-## 2. Reglas Activas de Auditoría (\`autopilot backend auditar --strict\`)
+## 2. Reglas Activas de Auditoría (\`seed backend auditar --strict\`)
 - \`BE-001\`: Cero SQL/ORM directo en controllers/routes.
 - \`BE-002\`: Cero interpolación de variables en sentencias SQL (SQLi).
 - \`BE-003\`: Todo cliente HTTP externo debe declarar \`timeout\` o \`AbortSignal\`.
@@ -203,7 +203,7 @@ function cmdAudit(opts) {
       severity: 'MEDIUM',
       file: 'docs/backend/BACKEND_ARCHITECTURE.md',
       line: 1,
-      message: 'Falta docs/backend/BACKEND_ARCHITECTURE.md (ejecuta `autopilot backend iniciar`).',
+      message: 'Falta docs/backend/BACKEND_ARCHITECTURE.md (ejecuta `seed backend iniciar`).',
     });
   }
 

@@ -620,7 +620,7 @@ function cmdAudit(root, strict, asJson) {
   const contrastChecks = [];
 
   if (!fs.existsSync(paths.tokensPath)) {
-    errors.push(`Falta ${path.relative(root, paths.tokensPath)} (ejecuta "autopilot tokens iniciar").`);
+    errors.push(`Falta ${path.relative(root, paths.tokensPath)} (ejecuta "seed tokens iniciar").`);
   } else {
     const t = JSON.parse(fs.readFileSync(paths.tokensPath, 'utf8'));
     const b = t.brand || {};

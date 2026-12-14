@@ -347,7 +347,7 @@ function evaluateSeo(root) {
 
   if (!cfg) {
     pushFinding('CORE', 'Discovery', 'Alta', path.relative(root, paths.configFile), 'Archivo ausente',
-      `Falta ${path.relative(root, paths.configFile)} (ejecuta "autopilot busqueda iniciar").`,
+      `Falta ${path.relative(root, paths.configFile)} (ejecuta "seed busqueda iniciar").`,
       'No existe fuente única de configuración SEO.', 'Crear y poblar seo-config.json.');
   }
 

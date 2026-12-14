@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Developer Autopilot Skills — Motor de Ciclo Normativo ISO/IEC/IEEE 29148:2018 + 15288:2023 + 25010:2023 (0 dependencias)
+ * Seed to Plants — Motor de Ciclo Normativo ISO/IEC/IEEE 29148:2018 + 15288:2023 + 25010:2023 (0 dependencias)
  *
  * Subcomandos (español o inglés):
  *   mapa           | map          [--stage <E0..E7>] [--ciclo <macro|meso|micro|transversal>] [--json]
@@ -486,7 +486,7 @@ function evaluateAudit(targetDir, { checkBaseline = true } = {}) {
     const requiredDocs = ['00-GLOSARIO.md', '01-BRS.md', '01-ConOps.md', '02-StRS.md', '02-OpsCon.md', '04-SRS.md', '05-RTM.json'];
     for (const f of requiredDocs) {
       if (!fs.existsSync(path.join(reqDir, f))) {
-        errors.push(`[ISO-001] Falta archivo obligatorio: docs/requisitos/${f} (ejecuta \`autopilot ciclo iniciar\`)`);
+        errors.push(`[ISO-001] Falta archivo obligatorio: docs/requisitos/${f} (ejecuta \`seed ciclo iniciar\`)`);
       }
     }
   }
@@ -925,13 +925,13 @@ function buildSsotRtmView(targetDir) {
 function cmdImpacto(opts) {
   const targetId = opts.positional[0];
   if (!targetId) {
-    console.error('❌ Indica un ID para analizar impacto: autopilot ciclo impacto <RF-01|STRS-01|OPS-01|OBJ-01>');
+    console.error('❌ Indica un ID para analizar impacto: seed ciclo impacto <RF-01|STRS-01|OPS-01|OBJ-01>');
     process.exit(2);
   }
   const rtmPath = path.join(opts.dir, 'docs', 'requisitos', '05-RTM.json');
   const ssotView = buildSsotRtmView(opts.dir);
   if (!fs.existsSync(rtmPath) && !ssotView) {
-    console.error(`❌ No existe ${rtmPath} ni docs/requirements/. Ejecuta primero: autopilot ciclo iniciar`);
+    console.error(`❌ No existe ${rtmPath} ni docs/requirements/. Ejecuta primero: seed ciclo iniciar`);
     process.exit(2);
   }
   const legacyRtm = fs.existsSync(rtmPath) ? JSON.parse(fs.readFileSync(rtmPath, 'utf8')) : null;
@@ -1026,8 +1026,8 @@ function cmdImpacto(opts) {
     requiredActions: [
       '1. Actualizar primero OpsCon (02-OpsCon.md) y StRS (02-StRS.md) si cambia el comportamiento operativo.',
       '2. Actualizar 04-SRS.md y 05-RTM.json agregando entrada en changeHistory (CHG-XXXX).',
-      '3. Re-ejecutar pruebas QA afectadas, `autopilot ciclo validar-doc todos --strict` y `autopilot ciclo auditar --strict`.',
-      '4. Congelar nueva revisión con `autopilot ciclo congelar --version <vX.Y>`.',
+      '3. Re-ejecutar pruebas QA afectadas, `seed ciclo validar-doc todos --strict` y `seed ciclo auditar --strict`.',
+      '4. Congelar nueva revisión con `seed ciclo congelar --version <vX.Y>`.',
     ],
   };
 
@@ -1089,7 +1089,7 @@ function cmdTokens(opts) {
 function cmdTransicionarRf(opts) {
   const rfId = opts.positional[0] || opts.id;
   if (!rfId || !opts.to) {
-    console.error('❌ Uso: autopilot ciclo transicionar-rf <RF-XXX> --to <specified|contracted|approved|implemented|verified>');
+    console.error('❌ Uso: seed ciclo transicionar-rf <RF-XXX> --to <specified|contracted|approved|implemented|verified>');
     process.exit(2);
   }
   const res = transitionRfStatus(opts.dir, rfId, opts.to, opts);

@@ -6,8 +6,8 @@
    - Leer `toolkit.config.json`, `docs/arquitectura/routes-map.json`, `docs/diseno/design-tokens.json` y `.claude/landing-design/scope.json`.
    - Identificar stack real, estrategia de renderizado, rutas públicas vs privadas, BD, CDN y tests.
 2. **Recopilación de evidencia determinista:**
-   - Ejecutar `autopilot busqueda extraer --json`.
-   - Si el servidor local está encendido y autorizado, ejecutar `autopilot busqueda auditar --url http://localhost:<puerto>` para comprobar respuestas HTTP reales y *soft 404*.
+   - Ejecutar `seed busqueda extraer --json`.
+   - Si el servidor local está encendido y autorizado, ejecutar `seed busqueda auditar --url http://localhost:<puerto>` para comprobar respuestas HTTP reales y *soft 404*.
 3. **Evaluación por módulos aplicables (7 dimensiones):**
    - Auditar únicamente los módulos pertinentes al tipo de proyecto; documentar qué módulos no aplican y por qué.
    - Asignar nivel de madurez **`L0–L3`** a cada capacidad.

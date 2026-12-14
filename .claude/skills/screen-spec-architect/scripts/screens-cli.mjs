@@ -329,7 +329,7 @@ function cmdAudit(root, strict, asJson) {
   const warnings = [];
 
   if (!doc) {
-    errors.push(`Falta ${path.relative(root, paths.specFile)} (ejecuta "autopilot pantallas iniciar").`);
+    errors.push(`Falta ${path.relative(root, paths.specFile)} (ejecuta "seed pantallas iniciar").`);
   }
 
   const screens = doc?.screens || [];
@@ -363,7 +363,7 @@ function cmdAudit(root, strict, asJson) {
     totalRoutes = routesMap.frontendRoutes.length;
     for (const r of routesMap.frontendRoutes) {
       if (seenPaths.has(r.path)) coveredRoutes++;
-      else errors.push(`Ruta definida en routes-map.json sin especificación de pantalla: ${r.path} (ejecuta "autopilot pantallas sincronizar").`);
+      else errors.push(`Ruta definida en routes-map.json sin especificación de pantalla: ${r.path} (ejecuta "seed pantallas sincronizar").`);
     }
   }
 
