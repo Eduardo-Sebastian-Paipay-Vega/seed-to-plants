@@ -115,6 +115,7 @@ function safeRemove(targetPath) {
 
 function syncDirExact(src, dst, dryRun) {
   if (dryRun) return;
+  if (path.resolve(src).toLowerCase() === path.resolve(dst).toLowerCase()) return;
   fs.mkdirSync(path.dirname(dst), { recursive: true });
   safeRemove(dst);
   fs.cpSync(src, dst, { recursive: true, force: true });
@@ -164,11 +165,12 @@ function installSingle(target, skills, opts) {
   else skillsDst = path.join(opts.dest, '.claude', 'skills');
 
   const currentNames = new Set(skills.map((s) => s.name));
-  const prevManifest = readPreviousManifest(skillsDst);
+  const isSourceDir = path.resolve(skillsDst).toLowerCase() === path.resolve(SKILLS_SRC).toLowerCase();
+  const prevManifest = isSourceDir ? null : readPreviousManifest(skillsDst);
   const removed = [];
 
-  // Eliminar SOLO skills administradas previamente que ya no están en la fuente (nunca skills ajenas)
-  if (opts.prune && prevManifest) {
+  // Eliminar SOLO skills administradas previamente que ya no están en la fuente (nunca skills ajenas ni la propia fuente)
+  if (!isSourceDir && opts.prune && prevManifest) {
     for (const prevName of prevManifest.skills) {
       if (!currentNames.has(prevName) && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(prevName)) {
         const obsoleteDir = path.join(skillsDst, prevName);
@@ -244,13 +246,21 @@ function main() {
     process.exit(2);
   }
 
-  opts.syncedSkillsDsts = new Set();
-  const skills = listSkills(opts.includeExternal);
   const targets = opts.target === 'all-global'
     ? ['claude-global', 'antigravity', 'codex-global']
     : opts.target === 'all-project'
       ? ['claude-project', 'codex-project', 'cursor']
       : [opts.target];
+
+  const usesProjectDest = targets.some((t) => !['claude-global', 'antigravity', 'codex-global'].includes(t));
+  if (!opts.dryRun && usesProjectDest && path.resolve(opts.dest).toLowerCase() === path.resolve(REPO_ROOT).toLowerCase()) {
+    console.error(`❌ No puedes ejecutar instalación de proyecto sobre el propio repositorio fuente (${REPO_ROOT}).`);
+    console.error('   Usa "seed sync-global" (o "--target all-global") para actualizar tus agentes globales.');
+    process.exit(2);
+  }
+
+  opts.syncedSkillsDsts = new Set();
+  const skills = listSkills(opts.includeExternal);
 
   for (const t of targets) {
     installSingle(t, skills, opts);

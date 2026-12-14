@@ -9,9 +9,9 @@
       "path": "external/cloudflare-skills",
       "skillsSubdir": "skills",
       "readOnly": true,
-      "lastCommit": "ff191de7d903788eceaf516a514ae7d3b56b924a",
-      "lastCommitDate": "2026-11-24 09:10:12 -0800",
-      "skillCount": 24
+      "lastCommit": "a1a43d22585ad23bc4e51dc45dd70be030315939",
+      "lastCommitDate": "2026-12-08 13:05:54 +0000",
+      "skillCount": 25
     },
     {
       "id": "spec-kit",
@@ -21,8 +21,8 @@
       "path": "external/spec-kit",
       "templatesSubdir": "templates",
       "readOnly": true,
-      "lastCommit": "f2010547121b3351e4923fe467205079e4593a32",
-      "lastCommitDate": "2026-11-25 13:16:57 -0600",
+      "lastCommit": "425e9b14305d3e19547f36b9371c849c96fe6a74",
+      "lastCommitDate": "2026-12-11 14:40:50 -0600",
       "templateCount": 15
     },
     {
@@ -33,8 +33,8 @@
       "path": "external/openspec",
       "templatesSubdir": "schemas/spec-driven",
       "readOnly": true,
-      "lastCommit": "bf31e0b5d18a225809daff8c65d2f081d5178c97",
-      "lastCommitDate": "2026-11-29 07:04:02 +0000",
+      "lastCommit": "57be58912f2583fdfde82b32dd79ab3e7ad840b8",
+      "lastCommitDate": "2026-12-14 04:07:15 +0000",
       "templateCount": 5
     }
   ]

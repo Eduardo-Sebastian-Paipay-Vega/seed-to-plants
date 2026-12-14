@@ -52,12 +52,19 @@ function cmdSync(argv, defaultTarget) {
 
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
-    if (a === '--target' && argv[i + 1]) target = argv[++i];
+    if (a === 'global' && target === 'all-project') {
+      target = 'all-global';
+      dest = null;
+    } else if (a === '--target' && argv[i + 1]) target = argv[++i];
     else if (a === '--dest' && argv[i + 1]) dest = path.resolve(CALLER_CWD, argv[++i]);
     else if (a === '--no-external') includeExternal = false;
     else if (a === '--include-external') includeExternal = true;
     else if (a === '--skip-pull') skipPull = true;
     else if (a === '--dry-run') dryRun = true;
+    else if (!a.startsWith('-')) {
+      console.error(`❌ Argumento desconocido en sync: "${a}". Usa "seed sync-global" o "seed sync --target <target> --dest <ruta>".`);
+      process.exit(2);
+    }
   }
 
   console.log('=== 1/4 Actualizando repositorio fuente (seed-to-plants) ===');
