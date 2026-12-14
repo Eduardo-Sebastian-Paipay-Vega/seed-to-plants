@@ -145,7 +145,7 @@ function loadContext(targetDir, opts = {}) {
   };
 }
 
-function createBuilder(ctx, title, docCode) {
+function createBuilder(ctx, title, docCode, builderOpts = {}) {
   const b = new DocxDocumentBuilder({
     title,
     docCode,
@@ -153,6 +153,7 @@ function createBuilder(ctx, title, docCode) {
     org: ctx.org,
     author: ctx.author,
     date: ctx.date,
+    orientation: builderOpts.orientation || 'portrait',
   });
   b.addCoverAndControl({
     project: ctx.project,
@@ -425,7 +426,7 @@ function buildSrsDocx(ctx) {
 }
 
 function buildRtmDocx(ctx) {
-  const b = createBuilder(ctx, 'Matriz de Trazabilidad Bidireccional y Aceptación (RTM)', 'DOC-RTM');
+  const b = createBuilder(ctx, 'Matriz de Trazabilidad Bidireccional y Aceptación (RTM)', 'DOC-RTM', { orientation: 'landscape' });
   b.addCallout(
     'Cómo leer este documento (ISO/IEC/IEEE 29148 & BDD)',
     'Conecta cada objetivo de negocio con su escenario de usuario, requisito funcional, contrato de software y escenarios de prueba ejecutables para validación formal.',
@@ -440,16 +441,21 @@ function buildRtmDocx(ctx) {
       r.rnf_ids,
       r.api_endpoint,
       r.code_module,
+      r.test_file,
       r.status,
     ]);
-    b.addTable(['ID RF', 'BRS', 'OpsCon', 'RNF', 'Endpoint API', 'Módulo', 'Estado'], rows, [900, 900, 1000, 1400, 2160, 1900, 1100]);
+    b.addTable(
+      ['ID RF', 'BRS', 'OpsCon', 'RNF', 'Endpoint API', 'Módulo', 'Prueba / Feature', 'Estado'],
+      rows,
+      [1000, 950, 1100, 1750, 2400, 2300, 2260, 1200],
+    );
   }
 
   b.addHeading(1, '2. Línea Base Aprobada (Control de Integridad)');
   const artEntries = Object.entries(ctx.baseline.artifacts || {});
   if (artEntries.length > 0) {
     const baseRows = artEntries.slice(0, 30).map(([rel, meta]) => [rel, String(meta.est_tokens ?? '-'), (meta.sha256 || '').slice(0, 16)]);
-    b.addTable(['Artefacto SSOT', 'Tokens Est.', 'SHA-256 (prefijo)'], baseRows, [4860, 1500, 3000]);
+    b.addTable(['Artefacto SSOT', 'Tokens Est.', 'SHA-256 (prefijo)'], baseRows, [7460, 2000, 3500]);
   } else {
     b.addParagraph('Línea base pendiente de congelación formal.');
   }
@@ -468,7 +474,7 @@ function buildRtmDocx(ctx) {
         sc.when.join('; ') || '-',
         sc.then.join('; ') || '-',
       ]);
-      b.addTable(['Escenario', 'Dado (Precondición)', 'Cuando (Acción)', 'Entonces (Resultado Esperado)'], sRows, [2200, 2300, 2300, 2560]);
+      b.addTable(['Escenario', 'Dado (Precondición)', 'Cuando (Acción)', 'Entonces (Resultado Esperado)'], sRows, [2960, 3300, 3300, 3400]);
     }
   }
 

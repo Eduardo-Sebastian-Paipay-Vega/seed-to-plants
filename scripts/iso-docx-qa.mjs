@@ -120,6 +120,7 @@ export function auditDocxFile(docxPath) {
     '_rels/.rels',
     'word/document.xml',
     'word/styles.xml',
+    'word/settings.xml',
     'word/header1.xml',
     'word/footer1.xml',
   ];
@@ -135,6 +136,7 @@ export function auditDocxFile(docxPath) {
 
   const docXml = entries.get('word/document.xml').toString('utf8');
   const stylesXml = entries.has('word/styles.xml') ? entries.get('word/styles.xml').toString('utf8') : '';
+  const settingsXml = entries.has('word/settings.xml') ? entries.get('word/settings.xml').toString('utf8') : '';
   const footerXml = entries.has('word/footer1.xml') ? entries.get('word/footer1.xml').toString('utf8') : '';
   const relsXml = entries.has('word/_rels/document.xml.rels') ? entries.get('word/_rels/document.xml.rels').toString('utf8') : '';
 
@@ -211,6 +213,12 @@ export function auditDocxFile(docxPath) {
   }
   if (!/\bPAGE\b/.test(footerXml) || !/\bNUMPAGES\b/.test(footerXml)) {
     errors.push(`[DOCX-QA-004] ${fileName} debe incluir campos dinámicos PAGE y NUMPAGES en word/footer1.xml.`);
+  }
+  if (!/<w:updateFields\s+w:val="true"\s*\/>/.test(settingsXml)) {
+    errors.push(`[DOCX-QA-004] ${fileName} debe definir <w:updateFields w:val="true"/> en word/settings.xml.`);
+  }
+  if (/07-RTM/i.test(fileName) && !/w:orient="landscape"/.test(docXml)) {
+    errors.push(`[DOCX-QA-004] ${fileName} debe configurarse en orientación horizontal (w:orient="landscape").`);
   }
 
   return {

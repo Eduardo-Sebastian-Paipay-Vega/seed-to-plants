@@ -359,13 +359,17 @@ function parseInlineRuns(text, baseProps = {}) {
 }
 
 export class DocxDocumentBuilder {
-  constructor({ title, docCode, version, org, author, date }) {
+  constructor({ title, docCode, version, org, author, date, orientation = 'portrait' }) {
     this.title = title;
     this.docCode = docCode;
     this.version = version || '1.0.0';
     this.org = org || 'Organización';
     this.author = author || 'Arquitectura de Requisitos';
     this.date = date || new Date().toISOString().slice(0, 10);
+    this.orientation = orientation === 'landscape' ? 'landscape' : 'portrait';
+    this.contentWidth = this.orientation === 'landscape' ? 12960 : 9360;
+    this.trackToc = false;
+    this.tocEntries = [];
     this.blocks = [];
     this.mediaFiles = {};
     this.imageRels = [];
@@ -388,20 +392,23 @@ export class DocxDocumentBuilder {
   addHeading(level, text, opts = {}) {
     const clean = sanitizePlainText(text);
     const style = level === 1 ? 'Heading1' : level === 2 ? 'Heading2' : 'Heading3';
+    if (this.trackToc && clean) {
+      this.tocEntries.push({ level, text: clean });
+    }
     this.addParagraph(clean, { style, keepNext: true, pageBreakBefore: opts.pageBreakBefore });
   }
 
   addCallout(title, bodyText) {
     const rows = [
-      `<w:tr><w:tc><w:tcPr><w:tcW w:w="9360" w:type="dxa"/><w:shd w:val="clear" w:color="auto" w:fill="EFF6FF"/><w:tcBorders><w:left w:val="single" w:sz="24" w:space="0" w:color="2563EB"/><w:top w:val="none"/><w:right w:val="none"/><w:bottom w:val="none"/></w:tcBorders><w:tcMar><w:top w:w="120" w:type="dxa"/><w:bottom w:w="120" w:type="dxa"/><w:left w:w="180" w:type="dxa"/><w:right w:w="160" w:type="dxa"/></w:tcMar></w:tcPr><w:p><w:pPr><w:spacing w:before="0" w:after="40"/></w:pPr>${parseInlineRuns(title, { bold: true, color: '1E3A8A' })}</w:p><w:p><w:pPr><w:spacing w:before="0" w:after="0"/></w:pPr>${parseInlineRuns(bodyText, { color: '1E293B' })}</w:p></w:tc></w:tr>`,
+      `<w:tr><w:tc><w:tcPr><w:tcW w:w="${this.contentWidth}" w:type="dxa"/><w:shd w:val="clear" w:color="auto" w:fill="EFF6FF"/><w:tcBorders><w:left w:val="single" w:sz="24" w:space="0" w:color="2563EB"/><w:top w:val="none"/><w:right w:val="none"/><w:bottom w:val="none"/></w:tcBorders><w:tcMar><w:top w:w="120" w:type="dxa"/><w:bottom w:w="120" w:type="dxa"/><w:left w:w="180" w:type="dxa"/><w:right w:w="160" w:type="dxa"/></w:tcMar></w:tcPr><w:p><w:pPr><w:spacing w:before="0" w:after="40"/></w:pPr>${parseInlineRuns(title, { bold: true, color: '1E3A8A' })}</w:p><w:p><w:pPr><w:spacing w:before="0" w:after="0"/></w:pPr>${parseInlineRuns(bodyText, { color: '1E293B' })}</w:p></w:tc></w:tr>`,
     ];
-    this.blocks.push(`<w:tbl><w:tblPr><w:tblW w:w="9360" w:type="dxa"/></w:tblPr>${rows.join('')}</w:tbl>`);
+    this.blocks.push(`<w:tbl><w:tblPr><w:tblW w:w="${this.contentWidth}" w:type="dxa"/></w:tblPr>${rows.join('')}</w:tbl>`);
     this.addParagraph('', { spacingBefore: 40, spacingAfter: 60 });
   }
 
   addTable(headers, rows, colWidths = null) {
-    const totalW = 9360;
-    const widths = colWidths || headers.map(() => Math.floor(totalW / Math.max(1, headers.length)));
+    const totalW = colWidths ? colWidths.reduce((a, b) => a + b, 0) : this.contentWidth;
+    const widths = colWidths || headers.map(() => Math.floor(this.contentWidth / Math.max(1, headers.length)));
     const grid = `<w:tblGrid>${widths.map((w) => `<w:gridCol w:w="${w}"/>`).join('')}</w:tblGrid>`;
     const borders = '<w:tblBorders><w:top w:val="single" w:sz="4" w:space="0" w:color="CBD5E1"/><w:bottom w:val="single" w:sz="6" w:space="0" w:color="94A3B8"/><w:left w:val="single" w:sz="4" w:space="0" w:color="CBD5E1"/><w:right w:val="single" w:sz="4" w:space="0" w:color="CBD5E1"/><w:insideH w:val="single" w:sz="4" w:space="0" w:color="E2E8F0"/><w:insideV w:val="single" w:sz="4" w:space="0" w:color="E2E8F0"/></w:tblBorders>';
 
@@ -502,6 +509,7 @@ export class DocxDocumentBuilder {
     this.addParagraph(`Código de Entregable: ${this.docCode}  |  Versión: ${this.version}`, { color: '475569', sizeHalfPts: 22, spacingBefore: 0, spacingAfter: 240 });
 
     this.addHeading(2, 'CONTROL DOCUMENTAL');
+    const ctrlWidths = this.orientation === 'landscape' ? [3600, this.contentWidth - 3600] : [3000, this.contentWidth - 3000];
     this.addTable(
       ['Campo', 'Valor'],
       [
@@ -513,25 +521,32 @@ export class DocxDocumentBuilder {
         ['Fecha de Emisión', this.date],
         ['Normas Aplicables', 'ISO/IEC/IEEE 29148:2018 · ISO/IEC/IEEE 15289:2019 · ISO/IEC 25010:2023'],
       ],
-      [3000, 6360],
+      ctrlWidths,
     );
 
     this.addHeading(2, 'Historial de Revisiones');
     const histRows = changelogRows.length > 0
       ? changelogRows
       : [[this.version, this.date, this.author, 'Emisión inicial consolidada desde Fase 1.', 'Product Owner']];
-    this.addTable(['Versión', 'Fecha', 'Autor / Agente', 'Descripción del Cambio', 'Aprobador'], histRows, [1200, 1400, 1800, 3460, 1500]);
+    const histWidths = this.orientation === 'landscape'
+      ? [1300, 1500, 2100, this.contentWidth - 6500, 1600]
+      : [1200, 1400, 1800, 3460, 1500];
+    this.addTable(['Versión', 'Fecha', 'Autor / Agente', 'Descripción del Cambio', 'Aprobador'], histRows, histWidths);
 
     this.addHeading(2, 'Tabla de Contenido', { pageBreakBefore: true });
-    this.blocks.push('<w:p><w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:instrText xml:space="preserve"> TOC \\o "1-3" \\h \\z \\u </w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:t xml:space="preserve">Actualiza campos en Word para regenerar la tabla de contenido.</w:t></w:r><w:r><w:fldChar w:fldCharType="end"/></w:r></w:p>');
+    this.blocks.push('__DOCX_TOC_PLACEHOLDER__');
     this.addParagraph('', { pageBreakBefore: true });
+    this.trackToc = true;
   }
 
   addSignOffSection(reviewers) {
     this.addHeading(1, 'Acta de Revisión y Aprobación Formal', { pageBreakBefore: true });
     this.addParagraph('Los abajo firmantes declaran haber revisado este entregable consolidado, confirmando su alineamiento con los objetivos de negocio y criterios de aceptación vigentes.');
     const rows = reviewers.map((r) => [r.role, '_______________________', 'Pendiente / Aprobado', '____/____/202_', '___________________']);
-    this.addTable(['Cargo / Rol', 'Nombre Completo', 'Estado', 'Fecha', 'Firma'], rows, [2100, 2100, 1800, 1460, 1900]);
+    const signWidths = this.orientation === 'landscape'
+      ? [2900, 3000, 2400, 2060, 2600]
+      : [2100, 2100, 1800, 1460, 1900];
+    this.addTable(['Cargo / Rol', 'Nombre Completo', 'Estado', 'Fecha', 'Firma'], rows, signWidths);
   }
 
   buildDocxBuffer() {
@@ -587,12 +602,28 @@ export class DocxDocumentBuilder {
     const coreXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>${escapeXml(this.title)}</dc:title><dc:creator>${escapeXml(this.author)}</dc:creator></cp:coreProperties>`;
     const appXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties"><Application>Developer Autopilot Skills ISO Exporter</Application><Company>${escapeXml(this.org)}</Company></Properties>`;
 
+    const tocEntriesList = this.tocEntries.length > 0
+      ? this.tocEntries.map((e, idx) => {
+          const indent = Math.max(0, e.level - 1) * 360;
+          const boldXml = e.level === 1 ? '<w:b/>' : '';
+          const colorXml = e.level === 1 ? '<w:color w:val="0F172A"/>' : '<w:color w:val="334155"/>';
+          const sepBegin = idx === 0 ? '<w:r><w:fldChar w:fldCharType="begin" w:dirty="true"/></w:r><w:r><w:instrText xml:space="preserve"> TOC \\o "1-3" \\h \\z \\u </w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r>' : '';
+          const sepEnd = idx === this.tocEntries.length - 1 ? '<w:r><w:fldChar w:fldCharType="end"/></w:r>' : '';
+          return `<w:p><w:pPr><w:ind w:left="${indent}"/><w:spacing w:before="30" w:after="50"/></w:pPr>${sepBegin}<w:r><w:rPr>${boldXml}${colorXml}<w:sz w:val="20"/><w:szCs w:val="20"/></w:rPr><w:t xml:space="preserve">${escapeXml(e.text)}</w:t></w:r>${sepEnd}</w:p>`;
+        }).join('')
+      : '<w:p><w:r><w:fldChar w:fldCharType="begin" w:dirty="true"/></w:r><w:r><w:instrText xml:space="preserve"> TOC \\o "1-3" \\h \\z \\u </w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:t xml:space="preserve">Actualiza campos en Word para regenerar la tabla de contenido.</w:t></w:r><w:r><w:fldChar w:fldCharType="end"/></w:r></w:p>';
+
+    const renderedBlocks = this.blocks.map((blk) => (blk === '__DOCX_TOC_PLACEHOLDER__' ? tocEntriesList : blk));
+    const pgSzXml = this.orientation === 'landscape'
+      ? '<w:pgSz w:w="15840" w:h="12240" w:orient="landscape"/>'
+      : '<w:pgSz w:w="12240" w:h="15840"/>';
+
     const documentXml = [
       '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',
       '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing">',
       '<w:body>',
-      ...this.blocks,
-      '<w:sectPr><w:headerReference w:type="default" r:id="rIdHeader"/><w:footerReference w:type="default" r:id="rIdFooter"/><w:titlePg/><w:pgSz w:w="12240" w:h="15840"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440"/></w:sectPr>',
+      ...renderedBlocks,
+      `<w:sectPr><w:headerReference w:type="default" r:id="rIdHeader"/><w:footerReference w:type="default" r:id="rIdFooter"/><w:titlePg/>${pgSzXml}<w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440"/></w:sectPr>`,
       '</w:body></w:document>',
     ].join('');
 

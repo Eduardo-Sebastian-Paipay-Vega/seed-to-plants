@@ -69,6 +69,7 @@ function parseArgs(argv) {
     version: '',
     id: '',
     title: '',
+    project: '',
     slug: '',
     brs: '',
     esc: '',
@@ -97,7 +98,8 @@ function parseArgs(argv) {
     else if ((a === '--incremento' || a === '--increment') && raw[i + 1]) opts.incremento = raw[++i];
     else if (a === '--version' && raw[i + 1]) opts.version = raw[++i];
     else if (a === '--id' && raw[i + 1]) opts.id = raw[++i];
-    else if (a === '--title' && raw[i + 1]) opts.title = raw[++i];
+    else if ((a === '--title' || a === '--titulo') && raw[i + 1]) opts.title = raw[++i];
+    else if ((a === '--proyecto' || a === '--project') && raw[i + 1]) opts.project = raw[++i];
     else if (a === '--slug' && raw[i + 1]) opts.slug = raw[++i];
     else if (a === '--brs' && raw[i + 1]) opts.brs = raw[++i];
     else if (a === '--esc' && raw[i + 1]) opts.esc = raw[++i];
@@ -1128,7 +1130,11 @@ function cmdExportarDocx(opts) {
 }
 
 function cmdAuditarDocx(opts) {
-  const outDir = path.join(opts.dir, 'docs', 'deliverables', 'phase-1.1');
+  let outDir = path.join(opts.dir, 'docs', 'deliverables', 'phase-1.1');
+  const dirHasDocx = fs.existsSync(opts.dir) && fs.readdirSync(opts.dir).some((n) => n.toLowerCase().endsWith('.docx'));
+  if (dirHasDocx || path.basename(opts.dir).toLowerCase() === 'phase-1.1') {
+    outDir = opts.dir;
+  }
   const res = auditDeliverablesDir(outDir);
   if (opts.json) {
     console.log(JSON.stringify(res, null, 2));
@@ -1174,7 +1180,10 @@ if (isDirectEntry) {
   if (opts.cmd === 'mapa' || opts.cmd === 'map') cmdMapa(opts);
   else if (opts.cmd === 'iniciar' || opts.cmd === 'init') cmdIniciar(opts);
   else if (opts.cmd === 'crear' || opts.cmd === 'create') cmdCrear(opts);
-  else if (opts.cmd === 'transicionar-rf' || opts.cmd === 'transition-rf') cmdTransicionarRf(opts);
+  else if (['brs', 'conops', 'opscon', 'strs', 'syrs', 'srs', 'rf', 'esc'].includes(opts.cmd)) {
+    opts.positional.unshift(opts.cmd);
+    cmdCrear(opts);
+  } else if (opts.cmd === 'transicionar-rf' || opts.cmd === 'transition-rf') cmdTransicionarRf(opts);
   else if (opts.cmd === 'tokens' || opts.cmd === 'presupuesto' || opts.cmd === 'paquete' || opts.cmd === 'pack') cmdTokens(opts);
   else if (opts.cmd === 'validar-doc' || opts.cmd === 'validate-doc') cmdValidarDoc(opts);
   else if (opts.cmd === 'auditar' || opts.cmd === 'audit') cmdAuditar(opts);

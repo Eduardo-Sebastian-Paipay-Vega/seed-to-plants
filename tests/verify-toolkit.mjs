@@ -1371,7 +1371,9 @@ try {
   const { buildZipBuffer } = await import(pathToFileURL(path.join(REPO_ROOT, 'scripts', 'iso-ooxml-builder.mjs')).href);
 
   const conopsZip = readZipArchive(fs.readFileSync(path.join(outPhase11, '02-ConOps-Concepto-Operaciones.docx')));
-  const srsXml = readZipArchive(fs.readFileSync(path.join(outPhase11, '06-SRS-Especificacion-Requisitos-Software.docx'))).get('word/document.xml').toString('utf8');
+  const srsZip = readZipArchive(fs.readFileSync(path.join(outPhase11, '06-SRS-Especificacion-Requisitos-Software.docx')));
+  const srsXml = srsZip.get('word/document.xml').toString('utf8');
+  const srsSettingsXml = srsZip.get('word/settings.xml').toString('utf8');
   const rtmXml = readZipArchive(fs.readFileSync(path.join(outPhase11, '07-RTM-Matriz-Trazabilidad-y-Aceptacion.docx'))).get('word/document.xml').toString('utf8');
 
   // Prueba negativa QA OOXML: inyectar **negrita cruda** en un .docx y verificar [DOCX-QA-002]
@@ -1381,20 +1383,40 @@ try {
   fs.writeFileSync(dirtyDocxPath, buildZipBuffer(dirtyZipMap));
   const dirtyQaRes = auditDocxFile(dirtyDocxPath);
 
+  // Prueba ergonómica CLI con subcomandos directos y --proyecto/--titulo + auditar-docx directo a phase-1.1
+  const smokeDir = path.join(tmpRoot, 'iso-smoke-direct');
+  fs.mkdirSync(smokeDir, { recursive: true });
+  execFileSync(process.execPath, [isoScript, 'brs', '--dir', smokeDir, '--proyecto', 'Sistema Gestion Laboratorios'], { stdio: 'pipe' });
+  execFileSync(process.execPath, [isoScript, 'conops', '--dir', smokeDir, '--proyecto', 'Sistema Gestion Laboratorios'], { stdio: 'pipe' });
+  execFileSync(process.execPath, [isoScript, 'opscon', '--dir', smokeDir, '--id', 'ESC-001', '--titulo', 'Reserva de laboratorio'], { stdio: 'pipe' });
+  execFileSync(process.execPath, [isoScript, 'srs', '--dir', smokeDir, '--id', 'RF-001', '--titulo', 'Registrar solicitud de reserva', '--brs', 'OBJ-01', '--esc', 'ESC-001'], { stdio: 'pipe' });
+  execFileSync(process.execPath, [isoScript, 'auditar', '--dir', smokeDir, '--strict'], { stdio: 'pipe' });
+  const smokeExport = JSON.parse(execFileSync(process.execPath, [isoScript, 'exportar-docx', '--dir', smokeDir, '--doc', 'todos', '--org', 'UNSCH', '--author', 'QA', '--json'], { encoding: 'utf8' }));
+  const smokeAuditDocx = JSON.parse(execFileSync(process.execPath, [isoScript, 'auditar-docx', '--dir', path.join(smokeDir, 'docs', 'deliverables', 'phase-1.1'), '--strict', '--json'], { encoding: 'utf8' }));
+
   check('Fase 1.1 exportar-docx: bloquea si Fase 1 tiene errores y compila los 7 .docx limpios + manifest.json cuando pasa',
     docxBlockedGate === true
     && !fs.existsSync(path.join(docxBadDir, 'docs', 'deliverables', 'phase-1.1', '01-BRS-Especificacion-Requisitos-Negocio.docx'))
     && exportRes.passed === true
     && exportRes.generated.length === 7
     && fs.existsSync(path.join(outPhase11, 'manifest.json')));
-  check('Fase 1.1 QA OOXML: ConOps incrusta PNG válido, SRS incluye Rationale + ISO 25010, RTM traduce Gherkin y QA detecta residuos crudos',
+  check('Fase 1.1 QA OOXML: ConOps incrusta PNG válido, SRS incluye Rationale + ISO 25010 + TOC + updateFields, RTM es landscape con 8 cols y QA detecta residuos crudos',
     auditDocxRes.passed === true
     && conopsZip.has('word/media/figure1.png')
     && /Justificaci[oó]n \(Rationale\)/i.test(srsXml)
     && /2\. Eficiencia de Desempe/i.test(srsXml)
+    && /<w:updateFields w:val="true"\/>/.test(srsSettingsXml)
+    && /Ap[eé]ndice A: Glosario Controlado del Dominio/.test(srsXml)
+    && /w:orient="landscape"/.test(rtmXml)
+    && /Prueba \/ Feature/.test(rtmXml)
     && /Dado \(Precondici/i.test(rtmXml)
     && dirtyQaRes.passed === false
     && dirtyQaRes.errors.some((e) => e.includes('DOCX-QA-002')));
+  check('Fase 1 -> Fase 1.1 CLI ergonómico: subcomandos directos (--proyecto/--titulo), auditar --strict y auditar-docx directo a phase-1.1 pasan E2E',
+    smokeExport.passed === true
+    && smokeExport.generated.length === 6
+    && smokeAuditDocx.passed === true
+    && smokeAuditDocx.files.length === 6);
 } finally {
   fs.rmSync(tmpRoot, { recursive: true, force: true });
 }

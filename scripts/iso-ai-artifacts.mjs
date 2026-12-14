@@ -238,7 +238,7 @@ export function createComponentArtifacts(targetDir, component, opts = {}) {
 
     const scopeJson = {
       version: '1.0.0',
-      project: path.basename(targetDir),
+      project: opts.project || path.basename(targetDir),
       objectives: [{ id: 'OBJ-01', smart_goal: 'Reducir en 30% el tiempo de atención operativa en 90 días.' }],
       kpis: [{ id: 'KPI-01', baseline: '48h', target: '33h', deadline_days: 90 }],
       in_scope: ['Registro digital de solicitudes', 'Seguimiento trazable por código único'],
@@ -282,7 +282,21 @@ export function createComponentArtifacts(targetDir, component, opts = {}) {
     if (writeIfNeeded(mmdPath, mmd, force)) created.push(mmdPath);
   }
 
-  if (runAll || comp === 'strs') {
+  if (opts.project) {
+    const scopePath = path.join(bizDir, 'scope-constraints.json');
+    if (fs.existsSync(scopePath)) {
+      try {
+        const sc = JSON.parse(fs.readFileSync(scopePath, 'utf8'));
+        if (sc.project !== opts.project) {
+          sc.project = opts.project;
+          fs.writeFileSync(scopePath, JSON.stringify(sc, null, 2) + '\n', 'utf8');
+        }
+      } catch { /* ignorar JSON inválido */ }
+    }
+  }
+
+  if (runAll || comp === 'strs' || ((comp === 'srs' || comp === 'rf') && !fs.existsSync(path.join(opDir, 'stakeholders.csv')))) {
+    const seedForce = runAll || comp === 'strs' ? force : false;
     const csv = [
       serializeCsvRow(CANONICAL_STAKEHOLDER_HEADERS),
       serializeCsvRow(['STK-01', 'SOLICITANTE', 'Usuario Solicitante', 'Operativo', 'Alto', 'Medio', '>= 95% de envíos en <= 3 min sin soporte']),
@@ -290,7 +304,7 @@ export function createComponentArtifacts(targetDir, component, opts = {}) {
       '',
     ].join('\n');
     const csvPath = path.join(opDir, 'stakeholders.csv');
-    if (writeIfNeeded(csvPath, csv, force)) created.push(csvPath);
+    if (writeIfNeeded(csvPath, csv, seedForce)) created.push(csvPath);
 
     const rulesMd = [
       '---',
@@ -305,7 +319,7 @@ export function createComponentArtifacts(targetDir, component, opts = {}) {
       '',
     ].join('\n');
     const rulesPath = path.join(opDir, 'strs-rules.md');
-    if (writeIfNeeded(rulesPath, rulesMd, force)) created.push(rulesPath);
+    if (writeIfNeeded(rulesPath, rulesMd, seedForce)) created.push(rulesPath);
   }
 
   if (runAll || comp === 'opscon' || comp === 'esc') {
