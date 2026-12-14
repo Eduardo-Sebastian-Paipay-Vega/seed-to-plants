@@ -246,7 +246,7 @@ function cmdIniciar(opts) {
       `# 02. Especificación de Requisitos de Stakeholders (StRS — Ciclo Meso)`,
       '',
       `- **Incremento:** ${inc}`,
-      '- **Enlace CSV:** docs/requerimientos/stakeholders.csv y docs/requerimientos/requerimientos_sistema.csv',
+      '- **Enlace CSV:** docs/requerimientos/01_informacion_adicional.csv, 02_catalogo_requerimientos.csv y 03_criterios_aceptacion.csv',
       '',
       '## Catálogo de Stakeholders',
       '- **STK-01:** Usuario Solicitante (Directo).',

@@ -160,7 +160,7 @@ flowchart LR
     PT -->|"Greenfield"| IT["🚀 /iniciar-toolkit<br/>toolkit.config.json"]
     RP --> IT
     IT --> PM["📜 /crear-plan-maestro<br/>RF · CU · RBAC · Out-of-Scope"]
-    PM --> CSV["📊 /generador-requerimientos-csv<br/>stakeholders.csv + requerimientos_sistema.csv"]
+    PM --> CSV["📊 /generador-requerimientos-csv<br/>3 Hojas CSV (Catálogo + BDD)"]
     CSV -->|"✅ Gate C0: Contexto + Reglas + CSVs listos"| NEXT(["➡️ Dispara CAPA 1"])
 ```
 
@@ -596,7 +596,7 @@ Para evitar la sensación de "demasiadas skills sin orden", cada una de las **46
 
 | Skill | Nivel | CLI Global | Interconexiones | Diagnóstico de Auditoría |
 | :--- | :---: | :--- | :--- | :--- |
-| **`generador-requerimientos-csv`** | 🟢 Core | `seed requerimientos` | Consume `plan-maestro.md`, `RF`/`CU` y diagramas bajo Frontera del Sitio (`IREB CPRE`), traduce a lenguaje coloquial (`ISO 29148` / `BABOK v3`) y valida `stakeholders.csv` + `requerimientos_sistema.csv` (`RFC 4180`) | **Esencial.** Puente entre negocio/stakeholders y especificaciones técnicas. |
+| **`generador-requerimientos-csv`** | 🟢 Core | `seed requerimientos` | Genera y valida el Catálogo Institucional de 3 Hojas CSV (`01_informacion_adicional.csv` [27 cols], `02_catalogo_requerimientos.csv` [18 cols], `03_criterios_aceptacion.csv` [8 cols BDD]) y `catalogo_completo_requerimientos.csv` (`RFC 4180`) | **Esencial.** Estandariza RF/RNF, responsables y criterios Dado/Cuando/Entonces en formato institucional. |
 | **`change-governance`** | 🟢 Core | `seed cambio` | Cierra el ciclo de `mock-free-audit` y dispara `actualizar-contexto` | **Esencial.** Registro trazable `CHG-XXXX` (SIGCS) para cambios C2–C4. |
 | **`actualizar-contexto`** | 🟢 Core | — | Disparada al cerrar cambios; enlaza con `db-guardian` | **Esencial.** Mantiene `docs/arquitectura` viva desde `git diff`. |
 | **`crear-guia-tecnica`** | 🔵 Especialista | — | Enlaza con `crear-manual-usuario` | **Conservar.** Documentación técnica de módulo con Mermaid. |

@@ -167,7 +167,7 @@ function printHelp() {
   console.log('  seed qa                (pruebas)     Engineering QA: escanear|iniciar|auditar (Unit/Integration/E2E, .only/.skip/tautologías QA-001..006)');
   console.log('  seed infra             (as-is-to-be) Infraestructura AS-IS / TO-BE: escanear|iniciar|verificar (6 capas, caché 4 niveles, roadmap)');
   console.log('  seed clonar            (cloner)      Landing Cloner (DevTools + Playwright): iniciar|estado|autorizar|verificar (docs/landing-clone/)');
-  console.log('  seed requerimientos    (req-csv)     Requerimientos coloquiales & Stakeholders CSV: escanear|iniciar|verificar (RFC 4180, ISO 29148)');
+  console.log('  seed requerimientos    (req-csv)     Catálogo institucional 3 hojas CSV: escanear|iniciar|verificar|consolidar|dividir (RFC 4180)');
   console.log('  seed ciclo             (iso)         Ciclo ISO 29148/15288/25010: mapa|iniciar|crear|transicionar-rf|tokens|validar-doc|auditar|congelar|impacto|exportar-docx');
   console.log('  seed externas          (external)    Comprueba/actualiza externas read-only (Cloudflare + Spec Kit + OpenSpec) [--check]');
   console.log('  seed nueva-skill       (new-skill)   Crea nueva skill validada en la fuente única');

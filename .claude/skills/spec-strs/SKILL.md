@@ -7,7 +7,7 @@ description: Especificación de Requisitos de los Interesados (StRS) bajo ISO/IE
 
 ## 1. Propósito y Puente Normativo
 Genera y valida `docs/requisitos/02-StRS.md` bajo **ISO/IEC/IEEE 29148:2018 Cláusula 9.3**, **ISO/IEC/IEEE 15288:2023**, **INCOSE (`MoE`)** y **BABOK v3**.
-Actúa como puente en **lenguaje de dominio** (libre de soluciones técnicas prematuras) entre el `BRS` (`BR-XX` / `OBJ-XX`) y la ingeniería del sistema (`SyRS` / `SRS`), integrándose directamente con `/generador-requerimientos-csv` (`stakeholders.csv`).
+Actúa como puente en **lenguaje de dominio** (libre de soluciones técnicas prematuras) entre el `BRS` (`BR-XX` / `OBJ-XX`) y la ingeniería del sistema (`SyRS` / `SRS`), integrándose directamente con `/generador-requerimientos-csv` (`01_informacion_adicional.csv`, `02_catalogo_requerimientos.csv`, `03_criterios_aceptacion.csv`).
 
 ## 2. Matriz RACI
 - **R:** Business Analyst / Requirements Engineer (`/spec-strs`).
@@ -16,7 +16,7 @@ Actúa como puente en **lenguaje de dominio** (libre de soluciones técnicas pre
 - **I:** Arquitectura, Desarrollo y QA (`UAT`).
 
 ## 3. Procedimiento en 5 Pasos
-1. **Paso 0 · Contexto:** Lee `01-BRS.md`, `01-ConOps.md` y, si existe, `docs/requerimientos/stakeholders.csv`.
+1. **Paso 0 · Contexto:** Lee `01-BRS.md`, `01-ConOps.md` y, si existe, `docs/requerimientos/01_informacion_adicional.csv`.
 2. **Paso 1 · Catálogo de Stakeholders (`STK-XX`, incluyendo invisibles):** Registra cada rol/entidad con su categoría, nivel de participación y objetivo general.
 3. **Paso 2 · Entorno Operacional, Regulatorio y Supuestos:** Documenta restricciones `REST-01..`, normas legales y condiciones de uso real.
 4. **Paso 3 · Redacción de Necesidades (`STRS-XX`) en 7 Categorías + `MoE` Obligatorio:**

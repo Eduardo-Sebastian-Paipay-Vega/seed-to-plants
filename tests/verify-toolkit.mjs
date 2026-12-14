@@ -1056,22 +1056,41 @@ try {
     && clVerify.passed === true
     && clVerify.errors.length === 0);
 
-  // 7.23 Prueba real de generador-requerimientos-csv/scripts/req-csv-cli.mjs (scan + init + verify --strict RFC 4180 + FK + coloquial)
+  // 7.23 Prueba real de generador-requerimientos-csv/scripts/req-csv-cli.mjs (3 hojas CSV RFC 4180 + consolidador + divisor + REQ-001..010)
   const reqDir = path.join(tmpRoot, 'req-csv-test-app');
   fs.mkdirSync(path.join(reqDir, 'docs', 'planeacion'), { recursive: true });
-  fs.writeFileSync(path.join(reqDir, 'docs', 'planeacion', 'plan-maestro.md'), '# Plan\n| RF-01 | Login |\n| RF-02 | Registro |\n', 'utf8');
+  fs.writeFileSync(path.join(reqDir, 'docs', 'planeacion', 'plan-maestro.md'), '# Plan\n| RF-01 | Login |\n| RF-02 | Registro |\n| RNF-01 | Desempeño |\n', 'utf8');
 
   const reqScript = path.join(SKILLS_DIR, 'generador-requerimientos-csv', 'scripts', 'req-csv-cli.mjs');
   const reqScan = JSON.parse(execFileSync(process.execPath, [reqScript, 'scan', '--dir', reqDir, '--json'], { encoding: 'utf8' }));
-  execFileSync(process.execPath, [reqScript, 'init', '--dir', reqDir], { stdio: 'pipe' });
+  execFileSync(process.execPath, [reqScript, 'init', '--dir', reqDir, '--cod-proy', 'PRJ-TEST-2026', '--proyecto', 'Sistema Demo', '--canal', 'ESPV', '--analista', 'BFMG'], { stdio: 'pipe' });
   const reqVerifyInit = JSON.parse(execFileSync(process.execPath, [reqScript, 'verify', '--dir', reqDir, '--strict', '--json'], { encoding: 'utf8' }));
+  const reqVerifyMerged = JSON.parse(execFileSync(process.execPath, [reqScript, 'verify', '--dir', reqDir, '--file', path.join('docs', 'requerimientos', 'catalogo_completo_requerimientos.csv'), '--strict', '--json'], { encoding: 'utf8' }));
 
-  // Probar fallo --strict ante FK rota (REQ-004) y jerga técnica (REQ-005)
-  const reqCsvPath = path.join(reqDir, 'docs', 'requerimientos', 'requerimientos_sistema.csv');
-  fs.writeFileSync(reqCsvPath, [
-    'Modulo,Codigo_Modulo,Nombre_Corto,Descripcion,Stakeholder_Vinculado,Trazabilidad_RF',
-    'Auth,MOD-01,Login,"Crear endpoint API REST con JWT y JSON",STK-999,RF-01',
-  ].join('\n') + '\n', 'utf8');
+  // Probar split desde el consolidado en carpeta limpia
+  const splitOut = path.join('docs', 'requerimientos-split');
+  execFileSync(process.execPath, [reqScript, 'dividir', '--dir', reqDir, '--file', path.join('docs', 'requerimientos', 'catalogo_completo_requerimientos.csv'), '--out', splitOut], { stdio: 'pipe' });
+  const reqVerifySplit = JSON.parse(execFileSync(process.execPath, [reqScript, 'verify', '--dir', reqDir, '--out', splitOut, '--strict', '--json'], { encoding: 'utf8' }));
+
+  // Probar fallos --strict: REQ-004 (Cant.Reqs), REQ-006 (FK rota), REQ-007 (formato RF/OEP), REQ-009 (BDD), REQ-010 (paridad Estado/Verifica)
+  const catPath = path.join(reqDir, 'docs', 'requerimientos', '02_catalogo_requerimientos.csv');
+  const accPath = path.join(reqDir, 'docs', 'requerimientos', '03_criterios_aceptacion.csv');
+  const catOrig = fs.readFileSync(catPath, 'utf8');
+  const accOrig = fs.readFileSync(accPath, 'utf8');
+
+  const catDirty = catOrig
+    .replace(',3,Desarrollo Estándar,', ',99,Desarrollo Estándar,')
+    .replace(',ESPV,2026-', ',FAKE_CA,2026-')
+    .replace(',BFMG,Alta,', ',FAKE_AN,Alta,')
+    .replace('RF-01 · Operación Trazable del Módulo Acceso y Seguridad (1). El sistema deberá', 'RF-01 texto sin formato normativo')
+    .replace('OEP: avance Pendiente', 'Sin prefijo normativo')
+    .replace(',Seguridad:Transversal,Funcional', ',TipoInventado,Funcional');
+  const accDirty = accOrig
+    .replace('Dado un usuario autenticado con permisos vigentes y datos válidos, cuando ejecuta la operación en la plataforma, entonces el sistema persiste el registro y muestra confirmación trazable.', 'Criterio sin estructura bdd')
+    .replace(',BFMG,Aprobado', ',BFMG,Postergado');
+
+  fs.writeFileSync(catPath, catDirty, 'utf8');
+  fs.writeFileSync(accPath, accDirty, 'utf8');
 
   let reqBlockedDirty = false;
   try {
@@ -1081,24 +1100,22 @@ try {
   }
   const reqDirtyJson = JSON.parse(execFileSync(process.execPath, [reqScript, 'verify', '--dir', reqDir, '--json'], { encoding: 'utf8' }));
 
-  // Probar CSV coloquial válido con comas escapadas RFC 4180
-  fs.writeFileSync(reqCsvPath, [
-    'Modulo,Codigo_Modulo,Nombre_Corto,Descripcion,Stakeholder_Vinculado,Trazabilidad_RF',
-    'Registro,MOD-02,Alta de usuario,"La persona interesada necesita llenar su nombre, correo y telefono para crear su cuenta",STK-01,RF-02',
-  ].join('\n') + '\n', 'utf8');
-  const reqVerifyClean = JSON.parse(execFileSync(process.execPath, [reqScript, 'verify', '--dir', reqDir, '--strict', '--json'], { encoding: 'utf8' }));
-
-  check('Integración req-csv-cli.mjs: scan detecta RF-01/RF-02, init pasa verify --strict y bloquea FK rota (REQ-004) + jerga técnica (REQ-005)',
+  check('Integración req-csv-cli.mjs: scan + init generan 3 hojas (27/18/8 cols) + consolidado y verify/split --strict aprueban',
     reqScan.rfCodes.includes('RF-01')
     && reqScan.rfCodes.includes('RF-02')
     && reqVerifyInit.passed === true
-    && reqBlockedDirty === true
+    && reqVerifyInit.rfCount === 2
+    && reqVerifyInit.rnfCount === 1
+    && reqVerifyInit.totalReqs === 3
+    && reqVerifyMerged.passed === true
+    && reqVerifySplit.passed === true);
+  check('Integración req-csv-cli.mjs: verify --strict bloquea REQ-004 (Cant.Reqs), REQ-006 (FK), REQ-007 (RF/OEP), REQ-009 (BDD) y REQ-010 (paridad)',
+    reqBlockedDirty === true
     && reqDirtyJson.errors.some((e) => e.includes('REQ-004'))
-    && reqDirtyJson.errors.some((e) => e.includes('REQ-005')));
-  check('Integración req-csv-cli.mjs: verify --strict aprueba CSV coloquial válido con comas RFC 4180',
-    reqVerifyClean.passed === true
-    && reqVerifyClean.requirementsCount === 1
-    && reqVerifyClean.errors.length === 0);
+    && reqDirtyJson.errors.some((e) => e.includes('REQ-006'))
+    && reqDirtyJson.errors.some((e) => e.includes('REQ-007'))
+    && reqDirtyJson.errors.some((e) => e.includes('REQ-009'))
+    && reqDirtyJson.errors.some((e) => e.includes('REQ-010')));
 
   // 7.24 Prueba real de skills-hierarchy.json (paridad 1:1 con 46 skills) e iso-lifecycle-cli.mjs (mapa + iniciar + auditar + congelar + impacto)
   const hierarchyPath = path.join(REPO_ROOT, 'skills-hierarchy.json');

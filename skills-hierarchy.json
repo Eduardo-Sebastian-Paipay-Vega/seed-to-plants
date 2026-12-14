@@ -61,7 +61,7 @@
       "id": "E2",
       "name": "Necesidades y Escenarios de Uso (StRS + OpsCon)",
       "cycle": "MESO",
-      "deliverables": ["docs/requirements/02-operational/stakeholders.csv", "docs/requirements/02-operational/strs-rules.md", "docs/requirements/02-operational/opscon/ESC-XXX.md", "docs/requerimientos/requerimientos_sistema.csv", "SCR-XXX"]
+      "deliverables": ["docs/requirements/02-operational/stakeholders.csv", "docs/requirements/02-operational/strs-rules.md", "docs/requirements/02-operational/opscon/ESC-XXX.md", "docs/requerimientos/01_informacion_adicional.csv", "docs/requerimientos/02_catalogo_requerimientos.csv", "docs/requerimientos/03_criterios_aceptacion.csv", "SCR-XXX"]
     },
     {
       "id": "E3",
