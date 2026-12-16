@@ -11,6 +11,7 @@
  *   validar-doc    | validate-doc <brs|conops|opscon|strs|syrs|srs|todos> [--dir <ruta>] [--strict] [--json]
  *   auditar        | audit        [--dir <ruta>] [--strict] [--json]
  *   congelar       | baseline     --version <v1.0|INC-01> [--dir <ruta>] [--json]
+ *   actualizar     | update       [--dir <ruta>] [--check] [--nota "..."] [--version <v>]
  *   impacto        | impact       <ID> [--dir <ruta>] [--json]
  *   exportar-docx  | export-docx  [--doc todos|brs|conops|strs|opscon|syrs|srs|rtm] [--org "..."] [--author "..."]
  *   auditar-docx   | audit-docx   [--dir <ruta>] [--strict] [--json]
@@ -19,6 +20,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import {
   createComponentArtifacts,
@@ -84,6 +86,8 @@ function parseArgs(argv) {
     org: '',
     author: '',
     conSyrs: false,
+    check: false,
+    nota: '',
     force: false,
     strict: false,
     json: false,
@@ -114,6 +118,8 @@ function parseArgs(argv) {
     else if (a === '--org' && raw[i + 1]) opts.org = raw[++i];
     else if (a === '--author' && raw[i + 1]) opts.author = raw[++i];
     else if (a === '--con-syrs') opts.conSyrs = true;
+    else if (a === '--check') opts.check = true;
+    else if ((a === '--nota' || a === '--note') && raw[i + 1]) opts.nota = raw[++i];
     else if (a === '--force') opts.force = true;
     else if (a === '--strict') opts.strict = true;
     else if (a === '--json') opts.json = true;
@@ -124,8 +130,9 @@ function parseArgs(argv) {
 }
 
 function sha256File(absPath) {
-  const buf = fs.readFileSync(absPath);
-  return crypto.createHash('sha256').update(buf).digest('hex');
+  // CRLF -> LF: el mismo contrato debe dar el mismo hash en Windows y en CI
+  const text = fs.readFileSync(absPath).toString('latin1').replace(/\r\n/g, '\n');
+  return crypto.createHash('sha256').update(text, 'latin1').digest('hex');
 }
 
 function loadHierarchy() {
@@ -455,7 +462,9 @@ function evaluateAudit(targetDir, { checkBaseline = true } = {}) {
           const keysToCheck = Object.keys(artifacts).filter((rel) =>
             /^03-system-software\/rf\/RF-.*\.md$/i.test(rel)
             || /^02-operational\/opscon\/ESC-.*\.md$/i.test(rel)
-            || rel === '03-system-software/rnf-iso25010.json',
+            || rel === '03-system-software/rnf-iso25010.json'
+            || /^03-system-software\/contracts\//i.test(rel)
+            || /^04-verification\/features\/.*\.feature$/i.test(rel),
           );
           if (base.frozenAt && keysToCheck.length > 0) {
             const changedFiles = [];
@@ -862,6 +871,86 @@ function cmdCongelar(opts) {
   else console.log(`🧊 Línea base congelada (${ver}) en ${verPath}`);
 }
 
+// Archivos de docs/requirements que cambiaron respecto al último sello
+function diffSealedBaseline(reqAiDir, base) {
+  const skip = new Set(['00-governance/baseline.json', '00-governance/CHANGELOG-REQ.md']);
+  const current = new Map();
+  const walk = (dir) => {
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, e.name);
+      if (e.isDirectory()) walk(full);
+      else {
+        const rel = path.relative(reqAiDir, full).replace(/\\/g, '/');
+        if (!skip.has(rel)) current.set(rel, sha256File(full));
+      }
+    }
+  };
+  walk(reqAiDir);
+  const sealed = base.artifacts || {};
+  const changed = [...current].filter(([rel, hash]) => sealed[rel]?.sha256 !== hash).map(([rel]) => rel);
+  const removed = Object.keys(sealed).filter((rel) => !skip.has(rel) && !current.has(rel));
+  return [...changed, ...removed].sort();
+}
+
+function bumpPatch(version) {
+  const m = String(version || '').match(/^(.*?)(\d+)$/);
+  return m ? `${m[1]}${Number(m[2]) + 1}` : `${version || '0.1.0'}.1`;
+}
+
+// Resella baseline.json y regenera (o comprueba con --check) el código derivado de los contratos
+function cmdActualizar(opts) {
+  const reqAiDir = path.join(opts.dir, 'docs', 'requirements');
+  const fail = (msg) => { console.error(`❌ ${msg}`); process.exit(1); };
+  if (!fs.existsSync(reqAiDir)) fail(`No existe ${reqAiDir}. Ejecuta esto en el repo de documentación o usa --dir.`);
+
+  const readJson = (file) => {
+    try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch (e) { return fail(`${file}: ${e.message}`); }
+  };
+  const configPath = path.join(opts.dir, 'toolkit.config.json');
+  const targets = fs.existsSync(configPath) ? readJson(configPath).contracts?.targets || [] : [];
+  for (const t of targets) {
+    if (!t.name || !t.path || !t.generate || !t.check) fail('Cada entrada de contracts.targets necesita name, path, generate y check.');
+    if (!fs.existsSync(path.resolve(opts.dir, t.path))) fail(`No existe el repo destino "${t.name}": ${path.resolve(opts.dir, t.path)}`);
+  }
+
+  const audit = evaluateAudit(opts.dir, { checkBaseline: false });
+  if (!audit.passed) fail(`La auditoría tiene errores; no se sella ni se genera:\n  - ${audit.errors.join('\n  - ')}`);
+
+  const basePath = path.join(reqAiDir, '00-governance', 'baseline.json');
+  const base = fs.existsSync(basePath) ? readJson(basePath) : {};
+  const changed = diffSealedBaseline(reqAiDir, base);
+  const sealedBefore = Boolean(base.frozenAt);
+
+  console.log(`🔁 Contratos — ${opts.dir}`);
+  if (opts.check) {
+    if (!sealedBefore || changed.length > 0) fail(`Contrato sin sellar (${changed.length} archivo(s)): ${changed.slice(0, 8).join(', ')}. Ejecuta \`seed ciclo actualizar\`.`);
+    console.log(`  ✅ baseline.json ${base.version} coincide con los contratos`);
+  } else if (!sealedBefore || changed.length > 0) {
+    const version = opts.version || (sealedBefore ? bumpPatch(base.version) : base.version || '0.1.0');
+    const list = sealedBefore ? ` Cambió: ${changed.slice(0, 8).join(', ')}${changed.length > 8 ? ` y ${changed.length - 8} más` : ''}.` : '';
+    syncGovernanceBaseline(opts.dir, version, { note: `${opts.nota || 'Línea base resellada.'}${list}` });
+    console.log(`  🔏 baseline.json sellado (${version}, ${changed.length} archivo(s))`);
+  } else {
+    console.log(`  🔏 baseline.json ${base.version} sin cambios: no se resella`);
+  }
+
+  const failed = [];
+  for (const t of targets) {
+    const command = opts.check ? t.check : t.generate;
+    console.log(`  ▶ ${t.name}: ${command}`);
+    const res = spawnSync(command, {
+      cwd: path.resolve(opts.dir, t.path),
+      shell: true,
+      stdio: 'inherit',
+      env: { ...process.env, SEED_DOCS_DIR: path.resolve(opts.dir) },
+    });
+    if (res.status !== 0) failed.push(t.name);
+  }
+  if (targets.length === 0) console.log('  ⚠️  toolkit.config.json no define contracts.targets: no hay nada que generar.');
+  if (failed.length > 0) fail(`Falló ${opts.check ? 'el chequeo' : 'la generación'} en: ${failed.join(', ')}`);
+  console.log(opts.check ? '  ✅ Lo generado coincide con el contrato' : '  ✅ Actualizado');
+}
+
 function buildSsotRtmView(targetDir) {
   const reqAiDir = path.join(targetDir, 'docs', 'requirements');
   if (!fs.existsSync(reqAiDir)) return null;
@@ -1152,7 +1241,7 @@ function cmdAuditarDocx(opts) {
 }
 
 function printHelp() {
-  console.log('Uso: node iso-lifecycle-cli.mjs <mapa|iniciar|crear|transicionar-rf|tokens|validar-doc|auditar|congelar|impacto|exportar-docx|auditar-docx> [opciones]');
+  console.log('Uso: node iso-lifecycle-cli.mjs <mapa|iniciar|crear|transicionar-rf|tokens|validar-doc|auditar|congelar|actualizar|impacto|exportar-docx|auditar-docx> [opciones]');
   console.log('  mapa            [--stage <E0..E7>] [--ciclo <macro|meso|micro>] [--json]  Muestra jerarquía de las 53 skills');
   console.log('  iniciar         [--dir <ruta>] [--incremento <INC-01>] [--con-syrs]        Crea docs/requisitos/ y docs/requirements/ (SSOT)');
   console.log('  crear           <brs|conops|opscon|strs|syrs|srs|rf|esc|todos> [--id ...] Crea artefactos híbridos (.md+.json/.yaml/.csv/.mmd/.feature)');
@@ -1161,6 +1250,7 @@ function printHelp() {
   console.log('  validar-doc     <brs|conops|opscon|strs|syrs|srs|todos> [--strict] [--json] Valida estructura y calidad normativa por documento');
   console.log('  auditar         [--dir <ruta>] [--strict] [--json]                       Valida integridad SSOT, anti-drift e ISO 29148');
   console.log('  congelar        --version <v1.0> [--dir <ruta>] [--json]                 Congela línea base con hashes SHA-256');
+  console.log('  actualizar      [--dir <ruta>] [--check] [--nota "..."] [--version <v>]     Resella baseline.json y regenera código desde los contratos');
   console.log('  impacto         <ID> [--dir <ruta>] [--json]                             Calcula propagación ascendente e impacto QA');
   console.log('  exportar-docx   [--doc todos|brs|...] [--org "..."] [--author "..."]       Compila Fase 1.1 (.docx) tras pasar compuerta Fase 1');
   console.log('  auditar-docx    [--dir <ruta>] [--strict] [--json]                       Audita paquetes OOXML y 0 residuos Markdown crudos');
@@ -1188,6 +1278,7 @@ if (isDirectEntry) {
   else if (opts.cmd === 'validar-doc' || opts.cmd === 'validate-doc') cmdValidarDoc(opts);
   else if (opts.cmd === 'auditar' || opts.cmd === 'audit') cmdAuditar(opts);
   else if (opts.cmd === 'congelar' || opts.cmd === 'baseline') cmdCongelar(opts);
+  else if (opts.cmd === 'actualizar' || opts.cmd === 'update') cmdActualizar(opts);
   else if (opts.cmd === 'impacto' || opts.cmd === 'impact') cmdImpacto(opts);
   else if (opts.cmd === 'exportar-docx' || opts.cmd === 'export-docx') cmdExportarDocx(opts);
   else if (opts.cmd === 'auditar-docx' || opts.cmd === 'audit-docx') cmdAuditarDocx(opts);

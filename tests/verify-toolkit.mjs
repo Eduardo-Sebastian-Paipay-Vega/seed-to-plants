@@ -15,7 +15,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -1116,6 +1116,27 @@ try {
     && reqDirtyJson.errors.some((e) => e.includes('REQ-007'))
     && reqDirtyJson.errors.some((e) => e.includes('REQ-009'))
     && reqDirtyJson.errors.some((e) => e.includes('REQ-010')));
+
+  // 7.23b seed ciclo actualizar: sella, genera, y --check falla ante contrato sin sellar
+  const updCli = path.join(REPO_ROOT, 'scripts', 'iso-lifecycle-cli.mjs');
+  const updDir = path.join(tmpRoot, 'iso-update-docs');
+  fs.mkdirSync(path.join(tmpRoot, 'iso-update-app'), { recursive: true });
+  execFileSync(process.execPath, [updCli, 'iniciar', '--dir', updDir, '--incremento', 'INC-01'], { stdio: 'pipe' });
+  const gen = 'node -e "require(\'fs\').writeFileSync(\'gen.txt\', process.env.SEED_DOCS_DIR)"';
+  const chk = 'node -e "process.exit(require(\'fs\').existsSync(\'gen.txt\') ? 0 : 1)"';
+  fs.writeFileSync(path.join(updDir, 'toolkit.config.json'), JSON.stringify({ contracts: { targets: [{ name: 'app', path: '../iso-update-app', generate: gen, check: chk }] } }));
+  const runUpd = (...args) => spawnSync(process.execPath, [updCli, 'actualizar', '--dir', updDir, ...args], { encoding: 'utf8' });
+  const updFirst = runUpd();
+  const updClean = runUpd('--check');
+  const sql = path.join(updDir, 'docs', 'requirements', '03-system-software', 'contracts', 'schema.sql');
+  fs.appendFileSync(sql, '\n-- cambio\n');
+  const updDirty = runUpd('--check');
+  const updReseal = runUpd('--nota', 'cambio de esquema');
+  fs.writeFileSync(sql, fs.readFileSync(sql, 'utf8').replace(/\r?\n/g, '\r\n'));
+  const updCrlf = runUpd('--check');
+  check('Integración iso-lifecycle-cli.mjs actualizar: sella y genera; --check bloquea contrato sin sellar e ignora CRLF',
+    updFirst.status === 0 && updClean.status === 0 && updDirty.status === 1 && updReseal.status === 0 && updCrlf.status === 0
+    && fs.existsSync(path.join(tmpRoot, 'iso-update-app', 'gen.txt')));
 
   // 7.24 Prueba real de skills-hierarchy.json (paridad 1:1 con 46 skills) e iso-lifecycle-cli.mjs (mapa + iniciar + auditar + congelar + impacto)
   const hierarchyPath = path.join(REPO_ROOT, 'skills-hierarchy.json');

@@ -39,7 +39,9 @@ export function estimateTokens(textOrPath) {
 }
 
 function sha256File(absPath) {
-  return crypto.createHash('sha256').update(fs.readFileSync(absPath)).digest('hex');
+  // CRLF -> LF: el mismo contrato debe dar el mismo hash en Windows y en CI
+  const text = fs.readFileSync(absPath).toString('latin1').replace(/\r\n/g, '\n');
+  return crypto.createHash('sha256').update(text, 'latin1').digest('hex');
 }
 
 function writeIfNeeded(absPath, content, force = false) {
@@ -835,14 +837,14 @@ export function transitionRfStatus(targetDir, rfIdRaw, targetStatusRaw, opts = {
   return { passed: true, rfId, from: currentStatus, to: targetStatus, baselineFile, errors: [] };
 }
 
-export function syncGovernanceBaseline(targetDir, version = '1.0.0') {
+export function syncGovernanceBaseline(targetDir, version = '1.0.0', { note = 'Línea base congelada.' } = {}) {
   const reqAiDir = path.join(targetDir, 'docs', 'requirements');
   if (!fs.existsSync(reqAiDir)) return null;
   const govDir = path.join(reqAiDir, '00-governance');
   fs.mkdirSync(govDir, { recursive: true });
 
   const chgPath = path.join(govDir, 'CHANGELOG-REQ.md');
-  const entry = `- **${new Date().toISOString().slice(0, 10)} · ${version}:** Línea base congelada.\n`;
+  const entry = `- **${new Date().toISOString().slice(0, 10)} · ${version}:** ${note}\n`;
   if (fs.existsSync(chgPath)) {
     const prev = fs.readFileSync(chgPath, 'utf8');
     if (!prev.includes(`· ${version}:`)) fs.writeFileSync(chgPath, prev + entry, 'utf8');
@@ -903,7 +905,10 @@ export function auditTokenBudgets(targetDir) {
     checkBudget('Glossary', ['00-governance/glossary.json'], measure('00-governance/glossary.json'), TOKEN_CEILINGS.glossary);
   }
   if (fs.existsSync(path.join(reqAiDir, '00-governance', 'baseline.json'))) {
-    const t = measure('00-governance/baseline.json') + measure('00-governance/CHANGELOG-REQ.md');
+    // Los hashes son datos para las máquinas: el agente solo necesita la cabecera del sello
+    let header = fs.readFileSync(path.join(reqAiDir, '00-governance', 'baseline.json'), 'utf8');
+    try { header = JSON.stringify({ ...JSON.parse(header), artifacts: undefined }, null, 2); } catch { /* JSON inválido: se mide entero */ }
+    const t = estimateTokens(header) + measure('00-governance/CHANGELOG-REQ.md');
     checkBudget('Governance Bundle', ['00-governance/baseline.json', '00-governance/CHANGELOG-REQ.md'], t, TOKEN_CEILINGS.governance);
   }
   if (fs.existsSync(path.join(reqAiDir, '01-business', 'brs.md'))) {
