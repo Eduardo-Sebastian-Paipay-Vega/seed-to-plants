@@ -148,6 +148,22 @@ function cmdNewSkill(argv) {
   console.log('📌 Siguientes pasos: actualiza README/docs → `seed verify` → `seed sync-global --skip-pull`');
 }
 
+/* Capa de Diseño (D0–D6) — ver docs/arquitectura/CAPA_DE_DISENO.md */
+const DESIGN_LAYER_CMDS = {
+  'rediseno': '.claude/skills/design-orchestrator/scripts/orchestrator-cli.mjs',
+  'redesign': '.claude/skills/design-orchestrator/scripts/orchestrator-cli.mjs',
+  'descubrir-diseno': '.claude/skills/design-discovery/scripts/discovery-cli.mjs',
+  'design-discovery': '.claude/skills/design-discovery/scripts/discovery-cli.mjs',
+  'tema-oscuro': '.claude/skills/dark-theme-architect/scripts/dark-theme-cli.mjs',
+  'dark-theme': '.claude/skills/dark-theme-architect/scripts/dark-theme-cli.mjs',
+  'parametrizar': '.claude/skills/component-token-mapper/scripts/mapper-cli.mjs',
+  'component-tokens': '.claude/skills/component-token-mapper/scripts/mapper-cli.mjs',
+  'docs-diseno': '.claude/skills/design-system-docs/scripts/docs-cli.mjs',
+  'design-docs': '.claude/skills/design-system-docs/scripts/docs-cli.mjs',
+  'migrar-tokens': '.claude/skills/token-codemod/scripts/codemod-cli.mjs',
+  'token-codemod': '.claude/skills/token-codemod/scripts/codemod-cli.mjs',
+};
+
 function printHelp() {
   console.log('Seed to Plants — CLI Global Contextual (`seed`)');
   console.log('');
@@ -158,7 +174,13 @@ function printHelp() {
   console.log('  seed iniciar           (init)        Detecta stack/UI/BD y crea toolkit.config.json en cwd');
   console.log('  seed escanear          (scan)        Ejecuta escaneo anti-mock en cwd [--strict] [--json]');
   console.log('  seed cambio            (chg)         Gestiona fichas CHG-XXXX y métricas SIGCS (iniciar|agregar|metricas|validar)');
-  console.log('  seed tokens            (diseno)      Tokens de identidad: iniciar|extraer|sincronizar-landing|generar|auditar');
+  console.log('  seed rediseno          (redesign)    D0 Orquestador de rediseño: init|status|next|approve|verify|report (puertas D3/D4/D6)');
+  console.log('  seed descubrir-diseno  (design-discovery) D1 Pre-extracción: scan|report (stack, mecanismo de tema, deuda visual)');
+  console.log('  seed tokens            (diseno)      D2 Tokens de identidad claro/oscuro: iniciar|extraer|sincronizar-landing|generar|auditar [--scheme]');
+  console.log('  seed tema-oscuro       (dark-theme)  D3 Tema oscuro: diagnose|propose|apply --approved');
+  console.log('  seed parametrizar      (component-tokens) D4 Parametrización 3 niveles: map|adapt|validate (PrimeNG/Tailwind/shadcn/Material/MUI)');
+  console.log('  seed docs-diseno       (design-docs) D5 Documentación humanos + IA: generate|verify (DESIGN_RULES_AI, theme-preview)');
+  console.log('  seed migrar-tokens     (token-codemod) D6 Migración a tokens: scan|plan|apply --approved');
   console.log('  seed rutas             (routes)      Arquitectura de rutas: iniciar|extraer|generar|auditar (FE, API, WS, errores)');
   console.log('  seed busqueda          (seo)         Estándar SEO & GEO: iniciar|extraer|generar|auditar (sitemap, JSON-LD, 0-100)');
   console.log('  seed optimizar         (lpo)         Optimización Landing: iniciar|auditar-activos|linea-base|comparar|generar-lhci');
@@ -209,6 +231,10 @@ function main() {
     const hasDir = rest.includes('--dir');
     const tokArgs = hasDir ? rest : [...rest, '--dir', CALLER_CWD];
     runNode('.claude/skills/design-tokens-source/scripts/tokens-cli.mjs', tokArgs, CALLER_CWD);
+  } else if (DESIGN_LAYER_CMDS[cmd]) {
+    const hasDir = rest.includes('--dir');
+    const dlArgs = hasDir ? rest : [...rest, '--dir', CALLER_CWD];
+    runNode(DESIGN_LAYER_CMDS[cmd], dlArgs, CALLER_CWD);
   } else if (cmd === 'rutas' || cmd === 'routes' || cmd === 'mapa') {
     const hasDir = rest.includes('--dir');
     const rtArgs = hasDir ? rest : [...rest, '--dir', CALLER_CWD];

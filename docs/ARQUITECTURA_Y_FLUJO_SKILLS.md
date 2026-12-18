@@ -1,6 +1,6 @@
 # 🗺️ Arquitectura, Flujo Natural y Auditoría Completa de Skills
 
-> **Inventario auditado:** **53 skills propias** (`.claude/skills/`) + **24 skills externas oficiales de Cloudflare** (`external/cloudflare-skills/`, read-only) = **77 skills instalables** + **2 librerías SDD de plantillas read-only** (`external/spec-kit` y `external/openspec`, consumidas por `/pt`).  
+> **Inventario auditado:** **59 skills propias** (`.claude/skills/`) + **24 skills externas oficiales de Cloudflare** (`external/cloudflare-skills/`, read-only) = **83 skills instalables** + **2 librerías SDD de plantillas read-only** (`external/spec-kit` y `external/openspec`, consumidas por `/pt`).  
 > **Objetivo:** Ordenar el ecosistema por **necesidad real**, transparentar qué skills alimentan a qué otras skills (grafo de artefactos), y separar con honestidad qué es **Core**, qué es **Especialista**, qué es **Micro-patrón UI** y qué son **Atajos/Wrappers candidatos a consolidar**.
 
 ---
@@ -17,9 +17,9 @@ flowchart TD
     E1["1️⃣ E1 · Estrategia y Operación Global [MACRO]<br/>BRS + ConOps + Glosario<br/>(/spec-brs · /spec-conops · /repo-playbook · /crear-plan-maestro)"]
     E2["2️⃣ E2 · Necesidades y Escenarios [MESO]<br/>StRS + OpsCon<br/>(/spec-opscon · /spec-strs · /generador-requerimientos-csv · /screen-spec-architect)"]
     E3["3️⃣ E3 · Sistema Integrado [MACRO · opcional en SW puro]<br/>SyRS<br/>(/spec-syrs · /infra-as-is-to-be · /cl-flare)"]
-    E4["4️⃣ E4 · Requisitos SW y Calidad [MESO]<br/>SRS + ISO/IEC 25010:2023 + Contratos<br/>(/spec-srs · /routes-architect · /db-guardian · /design-tokens-source · /screen-designer-sdd)"]
+    E4["4️⃣ E4 · Requisitos SW y Calidad [MESO]<br/>SRS + ISO/IEC 25010:2023 + Contratos<br/>(/spec-srs · /routes-architect · /db-guardian · /design-discovery · /design-tokens-source · /dark-theme-architect · /component-token-mapper · /design-system-docs · /design-orchestrator · /screen-designer-sdd)"]
     E5["5️⃣ E5 · Trazabilidad e Inspección [MESO]<br/>RTM (05-RTM.json) + Auditoría ISO 29148<br/>(seed ciclo auditar --strict · /appsec-engineering · /engineering-qa · /mock-free-audit)"]
-    E6["6️⃣ E6 · Línea Base y Construcción [MESO/MICRO]<br/>Requirements Baseline (SHA-256) + Código Real<br/>(seed ciclo congelar · /backend-architect · /screen-builder-sdd · Landing)"]
+    E6["6️⃣ E6 · Línea Base y Construcción [MESO/MICRO]<br/>Requirements Baseline (SHA-256) + Código Real<br/>(seed ciclo congelar · /backend-architect · /screen-builder-sdd · /token-codemod · Landing)"]
     E7["7️⃣ E7 · Bucle Cíclico y Evolución [MICRO/MESO]<br/>Change Governance + Contexto + Deploy<br/>(/change-governance · /actualizar-contexto · Guías/Manuales · Staging)"]
 
     E0 --> E1 --> E2 --> E3 --> E4 --> E5 --> E6 --> E7
@@ -42,7 +42,7 @@ flowchart TD
 2. **Actualización ascendente ante cambios (`ISO-005` + `seed ciclo impacto`):** Si un ajuste técnico altera reglas o flujos, se actualiza primero `OpsCon`/`StRS`, luego `SRS` y finalmente la `RTM` (`changeHistory` + nueva línea base).
 3. **Detalle progresivo *"justo a tiempo"* (`ISO-003`):** `BRS + ConOps` cubren el 100% macro; `OpsCon + SRS + RTM` se detallan con precisión granular (`Gherkin`, `module`, `qaVerification`) solo para el incremento `ACTIVO` (el resto queda `DIFERIDO`).
 
-### Jerarquía de las 53 Skills por Etapa Normativa (`E0..E7`)
+### Jerarquía de las 59 Skills por Etapa Normativa (`E0..E7`)
 
 <details>
 <summary><b>⚡ E0 · Orquestación y Contexto Transversal (2 skills)</b></summary>
@@ -62,7 +62,7 @@ flowchart TD
 </details>
 <details>
 <summary><b>4️⃣ E4 · Requisitos SW, Calidad ISO 25010 y Contratos (7 skills · Ciclo Meso)</b></summary>
-`/spec-srs` *(Core)* · `/routes-architect` *(Core)* · `/db-guardian` *(Core)* · `/support-db` *(Especialista)* · `/diccionario-datos` *(Especialista)* · `/design-tokens-source` *(Core)* · `/screen-designer-sdd` *(Core)*
+`/spec-srs` *(Core)* · `/routes-architect` *(Core)* · `/db-guardian` *(Core)* · `/support-db` *(Especialista)* · `/diccionario-datos` *(Especialista)* · `/design-discovery` *(Especialista)* · `/design-tokens-source` *(Core)* · `/dark-theme-architect` *(Especialista)* · `/component-token-mapper` *(Core)* · `/design-system-docs` *(Especialista)* · `/design-orchestrator` *(Core)* · `/screen-designer-sdd` *(Core)*
 </details>
 <details>
 <summary><b>5️⃣ E5 · Trazabilidad Bidireccional e Inspección — RTM + Calidad (3 skills · Ciclo Meso/Micro)</b></summary>
@@ -70,7 +70,7 @@ flowchart TD
 </details>
 <details>
 <summary><b>6️⃣ E6 · Línea Base y Construcción Controlada (21 skills · Ciclo Meso/Micro)</b></summary>
-`/backend-architect` *(Core)* · `/screen-builder-sdd` *(Core)* · `/system-state-screens` *(Core)* · `/enterprise-sidebar` *(Especialista)* · `/motion-design-engineer` *(Especialista)* · `/frontend-standards` *(Especialista)* · `/frontend-review` *(Especialista)* · 4 Micro-patrones (`responsividad`, `mejorar-vista-fija`, `tabla-orden-dinamico`, `resaltar-fila-abierta`) · `/website-landing-cloner` *(Core)* · `/landing-design-guardian` *(Core)* · `/busqueda` *(Core)* · `/landing-page-optimization-engineering` *(Core)* · 6 Atajos `landing-*`
+`/backend-architect` *(Core)* · `/screen-builder-sdd` *(Core)* · `/token-codemod` *(Core)* · `/system-state-screens` *(Core)* · `/enterprise-sidebar` *(Especialista)* · `/motion-design-engineer` *(Especialista)* · `/frontend-standards` *(Especialista)* · `/frontend-review` *(Especialista)* · 4 Micro-patrones (`responsividad`, `mejorar-vista-fija`, `tabla-orden-dinamico`, `resaltar-fila-abierta`) · `/website-landing-cloner` *(Core)* · `/landing-design-guardian` *(Core)* · `/busqueda` *(Core)* · `/landing-page-optimization-engineering` *(Core)* · 6 Atajos `landing-*`
 </details>
 <details>
 <summary><b>7️⃣ E7 · Bucle Cíclico, Evolución y Despliegue (8 skills · Ciclo Micro/Meso)</b></summary>
@@ -563,7 +563,13 @@ Para evitar la sensación de "demasiadas skills sin orden", cada una de las **46
 
 | Skill | Nivel | CLI Global | Interconexiones | Diagnóstico de Auditoría |
 | :--- | :---: | :--- | :--- | :--- |
-| **`design-tokens-source`** | 🟢 Core | `seed tokens` | Alimenta a `screen-spec-architect`, `screen-builder-sdd`, `enterprise-sidebar`, `motion-design-engineer`, `landing-design-guardian`, `busqueda` | **Esencial.** Fuente única de verdad visual (`design-tokens.json` + WCAG). |
+| **`design-tokens-source`** | 🟢 Core | `seed tokens` | Alimenta a `screen-spec-architect`, `screen-builder-sdd`, `enterprise-sidebar`, `motion-design-engineer`, `landing-design-guardian`, `busqueda` | **Esencial.** Fuente única de verdad visual (`design-tokens.json` v2 claro + oscuro + WCAG por esquema). |
+| **`dark-theme-architect`** | 🔵 Especialista | `seed tema-oscuro` | Lee y escribe `schemes.dark` de `design-tokens-source`; orquestada por `design-orchestrator` | **Capa de Diseño D3.** Tema oscuro como tokens con reglas DT-001…DT-012 y puerta de aprobación. |
+| **`design-discovery`** | 🔵 Especialista | `seed descubrir-diseno` | Alimenta a `design-tokens-source` (D2) y a `design-orchestrator` | **Capa de Diseño D1.** Inventario de stack, mecanismo de tema y deuda visual; solo lectura. |
+| **`component-token-mapper`** | 🟢 Core | `seed parametrizar` | Lee `design-tokens.json`; sus adaptadores los consumen PrimeNG, Tailwind/shadcn, Angular Material y MUI | **Capa de Diseño D4.** Tokens por componente validados en claro y oscuro; puerta de aprobación. |
+| **`design-system-docs`** | 🔵 Especialista | `seed docs-diseno` | Lee tokens y component tokens; sus reglas las leen los agentes (`CLAUDE.md`/`AGENTS.md`) | **Capa de Diseño D5.** `DESIGN_SYSTEM.md`, `DESIGN_RULES_AI.md` y vista previa con control de frescura. |
+| **`token-codemod`** | 🟢 Core | `seed migrar-tokens` | Usa los tokens de `design-tokens-source`; los manuales se resuelven con `screen-builder-sdd` | **Capa de Diseño D6.** Plan, parches y `aplicar --approved` para sustituir valores fijos por tokens. |
+| **`design-orchestrator`** | 🟢 Core | `seed rediseno` | Conduce `design-tokens-source` → `dark-theme-architect` → `screen-builder-sdd` → `frontend-review` | **Capa de Diseño D0.** Rediseño con estado persistente, puertas D3/D4/D6 y verificación D7. Ver `docs/arquitectura/CAPA_DE_DISENO.md`. |
 | **`screen-spec-architect`** | 🟢 Core | `seed pantallas` | SDD #1: consume `routes-map.json` + `design-tokens.json` + `DICCIONARIO_BD.md` → genera `SCR-XXX` | **Esencial.** Especificación modular Frontend-First. |
 | **`screen-designer-sdd`** | 🟢 Core | `seed disenar` | SDD #2: consume `SCR-XXX` → genera `00_relacional.md` + `01_frontend.md` (UI-STD-001) | **Esencial.** Diseño multi-agente por pantalla. |
 | **`screen-builder-sdd`** | 🟢 Core | `seed construir` | SDD #3: consume `00_relacional` + `01_frontend` + `design-tokens.json` → programa pantallas reales | **Esencial.** Constructor multi-agente Frontend-First. |

@@ -4,7 +4,7 @@
 
 <h1 align="center">🌱 Seed to Plants — Enterprise & Fullstack AI Toolkit</h1>
 
-> **Kit integral de 53 skills de ingeniería de software, diseño visual, motion engineering, gobierno de cambios y DevOps para agentes de IA (Claude Code, Cursor, Antigravity, Gemini CLI, Windsurf).**  
+> **Kit integral de 59 skills de ingeniería de software, diseño visual, motion engineering, gobierno de cambios y DevOps para agentes de IA (Claude Code, Cursor, Antigravity, Gemini CLI, Windsurf).**  
 > Diseñado para que cualquier desarrollador pueda llegar a cualquier proyecto, empresa o cliente y disponer de un copiloto con estándares de clase mundial sin fricción ni configuraciones manuales.
 
 ---
@@ -18,7 +18,7 @@
 
 ## 🗺️ Ciclo de Vida Completo del Software (Flujo Natural con `/pt`, Spec Kit y OpenSpec)
 
-> De las **53 skills propias** (+ **24 externas oficiales de Cloudflare** y **2 librerías SDD read-only**: `spec-kit` + `openspec`), el núcleo operativo son **31 skills Core** organizadas en **6 dominios**.  
+> De las **59 skills propias** (+ **24 externas oficiales de Cloudflare** y **2 librerías SDD read-only**: `spec-kit` + `openspec`), el núcleo operativo son **34 skills Core** organizadas en **6 dominios**.  
 > **`/pt`** actúa como puerta de entrada táctica para todo el ciclo de vida del software: decide si usar **`spec-kit`** (proyecto nuevo) u **`OpenSpec`** (repo existente), arma prompts de 12 parámetros sin alucinaciones y coordina tus skills Core hasta producción.  
 > Ver **esquema normativo ISO/IEC/IEEE 29148 + 15288 + 25010 (Etapas `E0–E7` y Ciclos Macro/Meso/Micro)** en **[`docs/ARQUITECTURA_Y_FLUJO_SKILLS.md`](docs/ARQUITECTURA_Y_FLUJO_SKILLS.md#00--esquema-maestro-de-derivación-progresiva-y-ciclos-isoiecieee-291482018--152882023--250102023)**, **gráficas separadas por capa** ([Entrada/SDD](docs/ARQUITECTURA_Y_FLUJO_SKILLS.md#11--capa-de-entrada-táctica-onboarding-y-sdd) · [Backend & BD](docs/ARQUITECTURA_Y_FLUJO_SKILLS.md#12--capa-de-backend-apis-y-base-de-datos) · [Frontend SDD](docs/ARQUITECTURA_Y_FLUJO_SKILLS.md#13--capa-de-frontend-sdd-identidad-visual-y-uiux) · [Landing & SEO](docs/ARQUITECTURA_Y_FLUJO_SKILLS.md#14--capa-de-sitio-público-landing-seo-y-rendimiento) · [Docs & Gobernanza](docs/ARQUITECTURA_Y_FLUJO_SKILLS.md#15--capa-de-documentación-viva-y-gobierno-de-cambios-docs) · [Cloud & DevOps](docs/ARQUITECTURA_Y_FLUJO_SKILLS.md#16--capa-de-infraestructura-cloud-devops-y-git)) y jerarquía máquina en **[`skills-hierarchy.json`](skills-hierarchy.json)**.
 
@@ -139,7 +139,7 @@ seed actualizar            # (sync)        Instala/actualiza el proyecto actual 
 seed iniciar               # (init)        Detecta stack/UI/BD y crea toolkit.config.json en el proyecto actual
 seed escanear --strict     # (scan)        Escaneo anti-mock en el proyecto actual
 seed cambio metricas       # (chg metrics) Métricas SIGCS del registro de cambios del proyecto actual
-seed ciclo mapa            # (iso)         Muestra jerarquía ISO 29148/15288 de las 53 skills (iniciar|crear|tokens|validar-doc|auditar|congelar|impacto|exportar-docx)
+seed ciclo mapa            # (iso)         Muestra jerarquía ISO 29148/15288 de las 59 skills (iniciar|crear|tokens|validar-doc|auditar|congelar|impacto|exportar-docx)
 seed externas --check      # (external)    Verifica si hay nueva versión de Cloudflare Skills
 seed nueva-skill mi-skill "Descripción clara de qué resuelve."
 seed verificar             # (verify)      Corre todas las pruebas automatizadas del toolkit
@@ -164,7 +164,7 @@ node .seed-to-plants/scripts/install.mjs --target claude-project
 ```bash
 node tests/verify-toolkit.mjs
 ```
-Valida frontmatter de las 53 skills propias, referencias internas, sintaxis JS/Python, archivos JSON, validadores MDES, CLIs integrados y `--dry-run` del instalador.
+Valida frontmatter de las 59 skills propias, referencias internas, sintaxis JS/Python, archivos JSON, validadores MDES, CLIs integrados y `--dry-run` del instalador.
 
 ---
 
@@ -202,7 +202,7 @@ Confirma que has asimilado estas reglas antes de comenzar a editar código.
 
 ---
 
-## 🧭 Catálogo Maestro de Skills (53 Propias + 24 Externas = 77 Totales)
+## 🧭 Catálogo Maestro de Skills (59 Propias + 24 Externas = 83 Totales)
 
 Organizado por **6 dominios funcionales** separando **🟢 Core** (motor diario), **🔵 Especialistas**, **🟡 Micro-patrones UI** y **🟠 Atajos**:
 
@@ -235,11 +235,17 @@ Organizado por **6 dominios funcionales** separando **🟢 Core** (motor diario)
 </details>
 
 <details>
-<summary><b>3. 🎨 Identidad Visual, Frontend SDD y UI/UX (13 skills · 5 Core + 4 Especialistas + 4 Micro-patrones)</b></summary>
+<summary><b>3. 🎨 Identidad Visual, Frontend SDD y UI/UX (19 skills · 8 Core + 7 Especialistas + 4 Micro-patrones)</b></summary>
 
 | Comando | Nivel | Descripción |
 | :--- | :---: | :--- |
-| **`/design-tokens-source`** | 🟢 Core | Fuente única de identidad visual (`seed tokens`): tokens de marca, neutros, HSL, tipografía y contraste **WCAG 2.2 AA**. |
+| **`/design-tokens-source`** | 🟢 Core | Fuente única de identidad visual (`seed tokens`): tokens de marca, neutros, HSL, tipografía y contraste **WCAG 2.2 AA**, con **tema claro y oscuro** por separado (`extraer --merge`, `auditar --scheme`). |
+| **`/dark-theme-architect`** | 🔵 Especialista | Diseño del tema oscuro como tokens (`seed tema-oscuro`): diagnóstico DT-001…DT-012, propuesta con vista previa y aplicación solo con aprobación. |
+| **`/design-discovery`** | 🔵 Especialista | Pre-extracción D1 (`seed descubrir-diseno`): stack, mecanismo de tema y deuda visual medible (colores/radios/sombras únicos, cobertura de tokens, hotspots). |
+| **`/component-token-mapper`** | 🟢 Core | Parametrización D4 (`seed parametrizar`): tokens primitivo → semántico → componente, validados en claro y oscuro, con adaptadores PrimeNG, Tailwind/shadcn, Angular Material y MUI. |
+| **`/design-system-docs`** | 🔵 Especialista | Documentación D5 (`seed docs-diseno`): `DESIGN_SYSTEM.md`, `DESIGN_RULES_AI.md` para agentes y `theme-preview.html`, con control de frescura. |
+| **`/token-codemod`** | 🟢 Core | Migración D6 (`seed migrar-tokens`): sustituye colores, radios y neutros fijos por tokens con plan, parches y `aplicar --approved`. |
+| **`/design-orchestrator`** | 🟢 Core | Rediseño visual de punta a punta (`seed rediseno`): extraer → diagnosticar → proponer → aprobar → aplicar por pantalla → verificar, con puertas D3/D4/D6. |
 | **`/screen-spec-architect`** | 🟢 Core | **Gestor Frontend SDD #1** (`seed pantallas`): genera especificaciones `SCR-XXX` por módulo desde `routes-map.json`, RF y RBAC. |
 | **`/screen-designer-sdd`** | 🟢 Core | **Gestor Frontend SDD #2** (`seed disenar`): diseña cada pantalla en 3 niveles (`00_relacional.md`, `01_frontend.md` UI-STD-001) con subagentes. |
 | **`/screen-builder-sdd`** | 🟢 Core | **Gestor Frontend SDD #3** (`seed construir`): construye pantallas reales Frontend-First multi-agente (cero hex, librería UI real, 5 estados, WCAG). |

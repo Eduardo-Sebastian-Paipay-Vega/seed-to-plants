@@ -1487,6 +1487,43 @@ try {
   fs.rmSync(tmpRoot, { recursive: true, force: true });
 }
 
+console.log('\n=== 8. Capa de Diseño: smoke tests por skill (tests/smoke.mjs) ===');
+{
+  // Contrato docs/arquitectura/CAPA_DE_DISENO.md §8: cada skill de la capa trae tests/smoke.mjs
+  for (const name of skillDirs) {
+    const smoke = path.join(SKILLS_DIR, name, 'tests', 'smoke.mjs');
+    if (!fs.existsSync(smoke)) continue;
+    let ok = true;
+    let detail = '';
+    try {
+      execFileSync(process.execPath, [smoke], { stdio: 'pipe', encoding: 'utf8', timeout: 180000 });
+    } catch (err) {
+      ok = false;
+      detail = String(err.stderr || err.stdout || err.message).trim().slice(0, 600);
+    }
+    check(`${name}: tests/smoke.mjs`, ok, detail);
+  }
+  // color-core.mjs se distribuye como copia idéntica en cada skill que lo usa
+  const cores = skillDirs
+    .map((n) => path.join(SKILLS_DIR, n, 'scripts', 'color-core.mjs'))
+    .filter((f) => fs.existsSync(f));
+  const firstCore = cores.length ? fs.readFileSync(cores[0], 'utf8') : '';
+  check(`color-core.mjs idéntico en ${cores.length} skills`,
+    cores.length >= 2 && cores.every((f) => fs.readFileSync(f, 'utf8') === firstCore),
+    cores.map((f) => path.relative(REPO_ROOT, f)).join(', '));
+  // La copia del contrato en references/ no debe divergir del documento rector
+  const rector = path.join(REPO_ROOT, 'docs', 'arquitectura', 'CAPA_DE_DISENO.md');
+  if (fs.existsSync(rector)) {
+    const rectorTxt = fs.readFileSync(rector, 'utf8');
+    const copies = skillDirs
+      .map((n) => path.join(SKILLS_DIR, n, 'references', 'design-layer-contract.md'))
+      .filter((f) => fs.existsSync(f));
+    check(`references/design-layer-contract.md sincronizado con CAPA_DE_DISENO.md (${copies.length} copias)`,
+      copies.length > 0 && copies.every((f) => fs.readFileSync(f, 'utf8') === rectorTxt),
+      copies.filter((f) => fs.readFileSync(f, 'utf8') !== rectorTxt).map((f) => path.relative(REPO_ROOT, f)).join(', '));
+  }
+}
+
 console.log(`\n========================================`);
 console.log(`Resultado: ${passed} aprobadas, ${failed} fallidas.`);
 console.log(`========================================`);

@@ -1,6 +1,6 @@
 # 📖 Manual de Uso del Usuario — Seed to Plants
 
-Este manual está diseñado para que cualquier desarrollador aproveche al máximo las **53 skills** del kit en su día a día, organizado por **pestañas desplegables por funcionalidad** (incluyendo el ciclo normativo ISO 29148/15288 con `/spec-brs`, `/spec-conops`, `/spec-opscon`, `/spec-strs`, `/spec-syrs`, `/spec-srs` y el compilador editorial `.docx` de Fase 1.1 `/spec-deliverables-docx`).
+Este manual está diseñado para que cualquier desarrollador aproveche al máximo las **59 skills** del kit en su día a día, organizado por **pestañas desplegables por funcionalidad** (incluyendo el ciclo normativo ISO 29148/15288 con `/spec-brs`, `/spec-conops`, `/spec-opscon`, `/spec-strs`, `/spec-syrs`, `/spec-srs` y el compilador editorial `.docx` de Fase 1.1 `/spec-deliverables-docx`).
 
 ---
 
@@ -98,6 +98,43 @@ En el chat de tu agente de IA, escribe:
 * **Para qué sirve:** Fuente única de verdad de todos los tokens visuales (identidad de marca, neutros, estados, conversión automática Hex→HSL para `shadcn/ui`, overrides aislados de landing, tipografía, sidebar y puente `[data-motion-theme="brand"]` para MDES). Su CLI (`seed tokens iniciar|extraer|sincronizar-landing|generar|auditar`) verifica contraste **WCAG 2.2 AA** real y detecta tokens duplicados y hex sueltos en componentes.
 * **Ejemplo de prompt:**
   > *"/design-tokens-source extrae todos los tokens actuales de este frontend, genera design-tokens.json + docs/diseno/DESIGN_TOKENS.md y audita contraste WCAG y hex sueltos."*
+
+
+### `/dark-theme-architect`
+* **Para qué:** diagnosticar y rediseñar el tema oscuro como tokens (escala de superficies, sin negro puro, marca desaturada, contraste AA).
+* **Ejemplo de uso:**
+  > *"/dark-theme-architect diagnostica nuestro modo oscuro y propón uno nuevo; no apliques nada hasta que lo apruebe."*
+* **CLI:** `seed tema-oscuro diagnosticar | proponer | aplicar --approved`.
+
+### `/design-discovery`
+* **Para qué:** medir el frontend antes de tocarlo: stack, mecanismo de cambio de tema, colores/radios/sombras únicos y cobertura de tokens.
+* **Ejemplo de uso:**
+  > *"/design-discovery inventaría este frontend y dime cuánta deuda visual hay y en qué archivos."*
+* **CLI:** `seed descubrir-diseno [escanear | reporte] [--strict --min-coverage 0.8]`.
+
+### `/component-token-mapper`
+* **Para qué:** pasar de tokens semánticos a tokens por componente (botón, campo, tarjeta, tabla…) y generar los adaptadores de la librería UI.
+* **Ejemplo de uso:**
+  > *"/component-token-mapper parametriza los componentes y genera el preset de PrimeNG para claro y oscuro."*
+* **CLI:** `seed parametrizar mapear | validar --strict | adaptar --lib primeng|tailwind|shadcn|material|mui|all [--write --out <carpeta>]`.
+
+### `/design-system-docs`
+* **Para qué:** documentar el sistema de diseño para personas y para agentes de IA, con vista previa de ambos temas.
+* **Ejemplo de uso:**
+  > *"/design-system-docs genera DESIGN_SYSTEM.md y las reglas para agentes a partir de los tokens aprobados."*
+* **CLI:** `seed docs-diseno generar | verificar --strict`.
+
+### `/token-codemod`
+* **Para qué:** sustituir colores, radios y neutros de Tailwind fijos por tokens, con plan revisable y aplicación solo tras aprobación.
+* **Ejemplo de uso:**
+  > *"/token-codemod planifica la migración a tokens de src/ y enséñame el plan antes de tocar nada."*
+* **CLI:** `seed migrar-tokens escanear [--strict] | planificar | aplicar --approved [--dry-run]`.
+
+### `/design-orchestrator`
+* **Para qué:** conducir un rediseño visual completo con puertas de aprobación y aplicación pantalla por pantalla.
+* **Ejemplo de uso:**
+  > *"/design-orchestrator quiero rediseñar el tema oscuro del sistema: extrae los dos temas, propón tokens y aplícalos por pantalla."*
+* **CLI:** `seed rediseno iniciar | estado | siguiente | aprobar --phase D3|D4|D6 | verificar | reporte | cerrar --screen`.
 
 ### `/screen-spec-architect` *(Gestor Frontend — Herramienta #1)*
 * **Para qué sirve:** Genera y mantiene la propuesta y especificación técnica SDD de cada pantalla (`SCR-XXX`) agrupada por módulo a partir de `routes-map.json`, `RF-XX`, `CU-XX`, roles RBAC y `design-tokens.json`, lista para programación Frontend-First (`seed pantallas iniciar|sincronizar|generar|auditar`).
@@ -284,6 +321,12 @@ Este repositorio integra [`cloudflare/skills`](https://github.com/cloudflare/ski
 | Destacar la fila que abrió un modal | `/resaltar-fila-abierta` |
 | Crear animaciones, ilustraciones o escenas en código (MDES) | `/motion-design-engineer` |
 | Centralizar, extraer, editar o auditar tokens de identidad/colores | `/design-tokens-source` |
+| Crear, diagnosticar o rediseñar el modo oscuro | `/dark-theme-architect` |
+| Medir la deuda visual y el mecanismo de tema de un frontend | `/design-discovery` |
+| Tokens por componente y adaptadores PrimeNG / Tailwind / shadcn / Material / MUI | `/component-token-mapper` |
+| Documentar el sistema de diseño y reglas para agentes de IA | `/design-system-docs` |
+| Sustituir colores fijos por tokens con plan y aprobación | `/token-codemod` |
+| Rediseño visual completo con aprobación y aplicación por pantalla | `/design-orchestrator` |
 | Planear, extraer o auditar todas las rutas FE/API/WS y errores | `/routes-architect` |
 | Implementar o auditar SEO técnico integral y GEO (AI Search) | `/busqueda` |
 | Optimizar y verificar rendimiento, activos, CRO y CWV de una landing | `/landing-page-optimization-engineering` |

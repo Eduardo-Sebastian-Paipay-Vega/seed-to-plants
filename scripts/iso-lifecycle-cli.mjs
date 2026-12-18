@@ -1242,7 +1242,7 @@ function cmdAuditarDocx(opts) {
 
 function printHelp() {
   console.log('Uso: node iso-lifecycle-cli.mjs <mapa|iniciar|crear|transicionar-rf|tokens|validar-doc|auditar|congelar|actualizar|impacto|exportar-docx|auditar-docx> [opciones]');
-  console.log('  mapa            [--stage <E0..E7>] [--ciclo <macro|meso|micro>] [--json]  Muestra jerarquía de las 53 skills');
+  console.log('  mapa            [--stage <E0..E7>] [--ciclo <macro|meso|micro>] [--json]  Muestra jerarquía de las 59 skills');
   console.log('  iniciar         [--dir <ruta>] [--incremento <INC-01>] [--con-syrs]        Crea docs/requisitos/ y docs/requirements/ (SSOT)');
   console.log('  crear           <brs|conops|opscon|strs|syrs|srs|rf|esc|todos> [--id ...] Crea artefactos híbridos (.md+.json/.yaml/.csv/.mmd/.feature)');
   console.log('  transicionar-rf <RF-XXX> --to <estado> [--api ...] [--module ...]         Avanza máquina de estados de 7 fases con compuertas');

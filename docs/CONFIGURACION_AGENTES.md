@@ -1,6 +1,6 @@
 # ⚙️ Guía de Configuración para Agentes de IA
 
-Esta guía detalla cómo integrar y activar las **53 skills** de este toolkit en los principales entornos y agentes de inteligencia artificial del mercado: **Claude Code**, **Cursor IDE**, **Google Antigravity / Gemini CLI**, **Windsurf / Cascade**, y **VS Code con Cline / Roo Code / Copilot**.
+Esta guía detalla cómo integrar y activar las **59 skills** de este toolkit en los principales entornos y agentes de inteligencia artificial del mercado: **Claude Code**, **Cursor IDE**, **Google Antigravity / Gemini CLI**, **Windsurf / Cascade**, y **VS Code con Cline / Roo Code / Copilot**.
 
 ---
 
@@ -81,7 +81,13 @@ Siempre que el usuario solicite una tarea coincidente con las siguientes directi
 - Reordenar columnas: `.claude/skills/tabla-orden-dinamico/SKILL.md`
 - Resaltar fila activa: `.claude/skills/resaltar-fila-abierta/SKILL.md`
 - Ingeniería de animaciones e ilustraciones (MDES): `.claude/skills/motion-design-engineer/SKILL.md`
-- Fuente única de tokens de identidad visual (landing + sistema): `.claude/skills/design-tokens-source/SKILL.md`
+- Fuente única de tokens de identidad visual (landing + sistema, claro + oscuro): `.claude/skills/design-tokens-source/SKILL.md`
+- Diseño del tema oscuro como tokens: `.claude/skills/dark-theme-architect/SKILL.md`
+- Descubrimiento del frontend (D1): `.claude/skills/design-discovery/SKILL.md`
+- Parametrización por componente y adaptadores (D4): `.claude/skills/component-token-mapper/SKILL.md`
+- Documentación del sistema de diseño y reglas para IA (D5): `.claude/skills/design-system-docs/SKILL.md`
+- Migración de valores fijos a tokens (D6): `.claude/skills/token-codemod/SKILL.md`
+- Orquestación del rediseño visual (puertas D3/D4/D6): `.claude/skills/design-orchestrator/SKILL.md`
 - Gestor Frontend SDD (propuestas y especificaciones de pantalla por módulo/ruta/RF/CU): `.claude/skills/screen-spec-architect/SKILL.md`
 - Diseñador detallado por pantalla y componentes UI-STD-001 (`#frontend`/`#backend`/`#integraciones`): `.claude/skills/screen-designer-sdd/SKILL.md`
 - Constructor Multi-Agente Frontend-First (código real alineado a `01_frontend.md` y tokens): `.claude/skills/screen-builder-sdd/SKILL.md`
