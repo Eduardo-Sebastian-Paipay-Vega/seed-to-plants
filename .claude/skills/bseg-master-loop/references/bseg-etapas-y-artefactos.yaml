@@ -1,0 +1,26 @@
+# Mapa Cerrado de Etapas — Flujo BSEG (`Fase 0` + `Fase 1`)
+version: "1.0.0"
+state_file: "_bseg/estado.csv"
+
+stages:
+  # Fase 0 (12 etapas — verificadas físicamente por audit-fase0-inputs.mjs)
+  - { id: "F0-G0", phase: "FASE_0", skill: "f0-inicial", gate: "G0" }
+  - { id: "F0-F1a", phase: "FASE_0", skill: "dds-dag-bootstrap", gate: "A0" }
+  - { id: "F0-F1b", phase: "FASE_0", skill: "f0-investigacion-evidencia", gate: "Tier 1-3" }
+  - { id: "F0-G1", phase: "FASE_0", skill: "f0-unificacion-req-v1", gate: "G1" }
+  - { id: "F0-G2", phase: "FASE_0", skill: "f0-benchmark-req-v2", gate: "G2" }
+  - { id: "F0-F5", phase: "FASE_0", skill: "f0-normalizacion-pk-v3", gate: "F5" }
+  - { id: "F0-DOC002", phase: "FASE_0", skill: "f0-stakeholders-doc001", gate: "DOC002_APROBADO" }
+  - { id: "F0-FAS006", phase: "FASE_0", skill: "f0-pov-roles", gate: "F0SUB06_APROBADO" }
+  - { id: "F0-G3", phase: "FASE_0", skill: "f0-auditoria-necesidades-pk-v4", gate: "G3" }
+  - { id: "F0-F8", phase: "FASE_0", skill: "f0-proceso-unicornio", gate: "F8_UNICORNIO_APROBADO" }
+  - { id: "F0-G4", phase: "FASE_0", skill: "f0-auditoria-incoherencias", gate: "G4" }
+  - { id: "F0-FIN", phase: "FASE_0", skill: "f0-cierre-documental", gate: "DDS_LISTO_SDD" }
+
+  # Fase 1 (6 macro-etapas — verificadas físicamente por audit-fase1-outputs.mjs)
+  - { id: "F1-GATE00", phase: "FASE_1", skill: "f1-gate0-auditor", gate: "F1-GATE-00" }
+  - { id: "F1-PRO01", phase: "FASE_1", skill: "rf-descomposicion-atomica", gate: "G-RF" }
+  - { id: "F1-SUB02-RF", phase: "FASE_1", skill: "ers-loop-y-empaquetado", gate: "F1-03" }
+  - { id: "F1-SUB02-CU", phase: "FASE_1", skill: "cu-modularizacion-rf", gate: "G1/G2" }
+  - { id: "F1-PRO06", phase: "FASE_1", skill: "f1pro06-estandar-alineacion-rf-cu", gate: "DICTAMEN-F1-06" }
+  - { id: "F1-SUB03-EXIT", phase: "FASE_1", skill: "f1-pro09-arquitectura", gate: "READY_FOR_PHASE_2" }

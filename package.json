@@ -5,7 +5,8 @@
   "type": "module",
   "license": "MIT",
   "bin": {
-    "seed": "./scripts/seed.mjs"
+    "seed": "./scripts/seed.mjs",
+    "bseg": "./scripts/bseg.mjs"
   },
   "scripts": {
     "verify": "node tests/verify-toolkit.mjs",
