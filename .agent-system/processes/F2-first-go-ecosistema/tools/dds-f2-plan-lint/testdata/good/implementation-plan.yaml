@@ -1,0 +1,44 @@
+schema_version: "1.0.0"
+plan_id: "PLN-F2-001"
+source_handoff:
+  file: "dds-f1-sub03/handoff-first-go.yaml"
+  audit_script: "audit-fase1-outputs.mjs"
+  audit_result: "6/6 PASS"
+  state: "READY_FOR_PHASE_2"
+  artefacts: { rf_package: "F1-ART-05", cu_package: "F1-ART-06" }
+architecture_target: { standard: "FAS-002", maturity_level: "L2_EXTRACTION_READY", language_policy: "GO_FIRST" }
+waves:
+  - wave_id: "W0"
+    name: "Fundación y Guardrails"
+    exit_gate: "go test ./tests/arch/... && go build ./cmd/server"
+    work_packages:
+      - { wp_id: "WP-W0-001", title: "Repo Go, platform y migrador", module_id: "platform", dag_level: 0, layer_target: "platform", language_target: "go", rf_refs: [], cu_refs: [], adr_refs: ["ADR-001"], depends_on_wp: [], deliverables: ["go.mod"], verification_cmd: "go build ./cmd/server" }
+      - { wp_id: "WP-W0-002", title: "tests/arch", module_id: "platform", dag_level: 0, layer_target: "arch_tests", language_target: "go", rf_refs: [], cu_refs: [], adr_refs: [], depends_on_wp: ["WP-W0-001"], deliverables: ["tests/arch/arch_test.go"], verification_cmd: "go test -v ./tests/arch/..." }
+  - wave_id: "W1"
+    name: "Contratos"
+    exit_gate: "go build ./internal/modules/... && go test ./tests/arch/..."
+    work_packages:
+      - { wp_id: "WP-W1-001", title: "public inventory", module_id: "inventory", dag_level: 0, layer_target: "public", language_target: "go", rf_refs: ["RF-010","RF-011"], cu_refs: [], adr_refs: [], depends_on_wp: ["WP-W0-002"], deliverables: ["internal/modules/inventory/public/"], verification_cmd: "go build ./internal/modules/inventory/public/... && go test ./tests/arch/..." }
+      - { wp_id: "WP-W1-002", title: "public sales", module_id: "sales", dag_level: 1, layer_target: "public", language_target: "go", rf_refs: ["RF-020"], cu_refs: [], adr_refs: [], depends_on_wp: ["WP-W0-002"], deliverables: ["internal/modules/sales/public/"], verification_cmd: "go build ./internal/modules/sales/public/... && go test ./tests/arch/..." }
+  - wave_id: "W2"
+    name: "DAG nivel 0"
+    exit_gate: "go test -race ./internal/modules/inventory/... && go test ./tests/arch/..."
+    work_packages:
+      - { wp_id: "WP-W2-001", title: "inventory domain", module_id: "inventory", dag_level: 0, layer_target: "domain", language_target: "go", rf_refs: ["RF-010","RF-011"], cu_refs: ["CU-010","CU-011"], adr_refs: [], depends_on_wp: ["WP-W1-001"], deliverables: ["internal/modules/inventory/domain/"], verification_cmd: "go test -race ./internal/modules/inventory/domain/... && go test ./tests/arch/..." }
+      - { wp_id: "WP-W2-002", title: "inventory application", module_id: "inventory", dag_level: 0, layer_target: "application", language_target: "go", rf_refs: ["RF-010","RF-011"], cu_refs: ["CU-010","CU-011"], adr_refs: [], depends_on_wp: ["WP-W2-001"], deliverables: ["internal/modules/inventory/application/"], verification_cmd: "go test -race ./internal/modules/inventory/application/... && go test ./tests/arch/..." }
+      - { wp_id: "WP-W2-003", title: "inventory outbound", module_id: "inventory", dag_level: 0, layer_target: "outbound", language_target: "go", rf_refs: ["RF-010","RF-011"], cu_refs: ["CU-010","CU-011"], adr_refs: [], depends_on_wp: ["WP-W2-002"], deliverables: ["internal/modules/inventory/adapters/outbound/"], verification_cmd: "go test -race -tags=integration ./internal/modules/inventory/adapters/outbound/... && go test ./tests/arch/..." }
+      - { wp_id: "WP-W2-004", title: "inventory inbound", module_id: "inventory", dag_level: 0, layer_target: "inbound", language_target: "go", rf_refs: ["RF-010","RF-011"], cu_refs: ["CU-010","CU-011"], adr_refs: [], depends_on_wp: ["WP-W2-003"], deliverables: ["internal/modules/inventory/adapters/inbound/"], verification_cmd: "go test -race ./internal/modules/inventory/adapters/inbound/... && go test ./tests/arch/..." }
+  - wave_id: "W3"
+    name: "DAG nivel 1..N"
+    exit_gate: "go test -race ./internal/modules/... && go test ./tests/arch/..."
+    work_packages:
+      - { wp_id: "WP-W3-001", title: "sales domain", module_id: "sales", dag_level: 1, layer_target: "domain", language_target: "go", rf_refs: ["RF-020"], cu_refs: ["CU-020"], adr_refs: [], depends_on_wp: ["WP-W1-002"], deliverables: ["internal/modules/sales/domain/"], verification_cmd: "go test -race ./internal/modules/sales/domain/... && go test ./tests/arch/..." }
+      - { wp_id: "WP-W3-002", title: "sales application", module_id: "sales", dag_level: 1, layer_target: "application", language_target: "go", rf_refs: ["RF-020"], cu_refs: ["CU-020"], adr_refs: [], depends_on_wp: ["WP-W3-001"], deliverables: ["internal/modules/sales/application/"], verification_cmd: "go test -race ./internal/modules/sales/application/... && go test ./tests/arch/..." }
+      - { wp_id: "WP-W3-003", title: "sales outbound", module_id: "sales", dag_level: 1, layer_target: "outbound", language_target: "go", rf_refs: ["RF-020"], cu_refs: ["CU-020"], adr_refs: [], depends_on_wp: ["WP-W3-002"], deliverables: ["internal/modules/sales/adapters/outbound/"], verification_cmd: "go test -race -tags=integration ./internal/modules/sales/adapters/outbound/... && go test ./tests/arch/..." }
+      - { wp_id: "WP-W3-004", title: "sales inbound", module_id: "sales", dag_level: 1, layer_target: "inbound", language_target: "go", rf_refs: ["RF-020"], cu_refs: ["CU-020"], adr_refs: [], depends_on_wp: ["WP-W3-003"], deliverables: ["internal/modules/sales/adapters/inbound/"], verification_cmd: "go test -race ./internal/modules/sales/adapters/inbound/... && go test ./tests/arch/..." }
+  - wave_id: "W4"
+    name: "Cableado E2E y cierre"
+    exit_gate: "go test -race ./... && go test -tags=integration,e2e ./... && go test ./tests/arch/... && go build ./cmd/server"
+    work_packages:
+      - { wp_id: "WP-W4-001", title: "Composition root", module_id: "bootstrap", dag_level: 0, layer_target: "bootstrap", language_target: "go", rf_refs: [], cu_refs: [], adr_refs: ["ADR-001"], depends_on_wp: ["WP-W3-004","WP-W2-004"], deliverables: ["cmd/server/main.go"], verification_cmd: "go build ./cmd/server && go test ./tests/arch/..." }
+      - { wp_id: "WP-W4-002", title: "E2E", module_id: "bootstrap", dag_level: 0, layer_target: "e2e", language_target: "go", rf_refs: ["RF-010","RF-011","RF-020"], cu_refs: [], adr_refs: [], depends_on_wp: ["WP-W4-001"], deliverables: ["tests/e2e/"], verification_cmd: "go test -tags=e2e ./tests/e2e/..." }

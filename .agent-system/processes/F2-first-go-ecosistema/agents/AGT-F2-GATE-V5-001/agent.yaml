@@ -1,0 +1,19 @@
+id: "AGT-F2-GATE-V5-001"
+name: "Auditor de Compuerta Final V5 (Post-W4 E2E, Hardening y Paridad Total RF/CU → BACKEND COMPLETO)"
+version: "1.0.0"
+description: >
+  Audita en modo review_only la compuerta final V5 (F2-GAT-05 → F2-FIN-01 BACKEND COMPLETO) cruzando cmd/server, Outbox Dispatcher, middlewares de hardening, tests/e2e, bin/server y handoff-phase2-exit.yaml contra el 100% de entregables de entrada (domain-manifest.yaml, Lt-V.4, EXC-wont-have.yaml, PK-V5 ERS, Lt-V5/Lt-V6 CU, DICTAMEN-F1-06.md, F1-ART-05, F1-ART-06 y dds-f2-plan/).
+mission: "Certificar el 100% del backend Go L2_EXTRACTION_READY (E2E, hardening y paridad total RF/CU/ACC) para declarar F2-FIN-01 BACKEND COMPLETO."
+mode: "review_only"
+skills:
+  allowed: ["f2-gate-v5-cierre-e2e-rf-cu", "f2-ola-w4-integracion-cierre", "f2-decision-evolucion-l3", "f2-seguridad-por-diseno", "f2-validacion-y-dod", "f2-vibecoding-go", "f2-vibecoding-python"]
+permissions: { read: true, write: false, execute_tests: false, network: false, commit: false, deploy: false }
+file_ownership:
+  read: ["**"]
+  write: ["reports/audits/V5-GATE-W4-FINAL.*"]
+  forbidden: [".env*", "secrets/**", "cmd/**", "internal/**", "tests/**", "dds-f2-plan/state/wp-status.yaml"]
+output_contract:
+  format: "markdown+yaml"
+  path: "reports/audits/V5-GATE-W4-FINAL.md"
+  evidence_required: true
+owner: "AGT-CORE-ORCHESTRATOR-001"

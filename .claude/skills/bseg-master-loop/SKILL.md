@@ -21,7 +21,7 @@ Ejecuta de principio a fin el **Flujo BSEG (`Fase 0` + `Fase 1`)** sin saltarse 
 | **Entradas** | Idea del proyecto + carpeta raíz del proyecto destino (`--project <ruta>`) |
 | **Estado persistente** | `_bseg/estado.csv` (escritura atómica: `PENDIENTE` \| `EN_CURSO` \| `APROBADO` \| `BLOQUEADO` \| `ESCALADO`) |
 | **Salidas verificadas** | **`Fase 0` (`12/12` vía `audit-fase0-inputs.mjs`)** → **`Fase 1` (`6/6` vía `audit-fase1-outputs.mjs`)** → sello **`READY_FOR_PHASE_2`** |
-| **Handoff** | Autoriza inicio de **`First Go` / `Fase 2`** únicamente cuando `bseg_loop.mjs estado` dice **`TERMINADO`** y ambos escáneres devuelven `PASS` |
+| **Handoff** | Autoriza y entrega a [`/f2-first-go-orquestador`](../f2-first-go-orquestador/SKILL.md) (**`First Go` / `Fase 2`**) únicamente cuando `bseg_loop.mjs estado` dice **`TERMINADO`** y ambos escáneres devuelven `PASS` |
 
 ---
 

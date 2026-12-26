@@ -88,7 +88,7 @@ function scanProject(rootDir) {
   let exitSeal = "";
   const hfg = path.join(rootDir, "dds-f1-sub03/handoff-first-go.yaml");
   if (fs.existsSync(hfg)) {
-    const m = fs.readFileSync(hfg, "utf8").match(/exit_status:\s*["']?([A-Z0-9_]+)["']?/);
+    const m = fs.readFileSync(hfg, "utf8").match(/(?:exit_status|state|status):\s*["']?([A-Z0-9_]+)["']?/);
     if (m) exitSeal = m[1];
   }
   return auditFase1Snapshot({ existingFiles, f106Verdict, exitSeal });

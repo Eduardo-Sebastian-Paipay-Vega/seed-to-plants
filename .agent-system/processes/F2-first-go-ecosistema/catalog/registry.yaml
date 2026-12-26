@@ -1,0 +1,54 @@
+registry_version: "1.0.0"
+updated_at: "2026-12-26"
+ecosystem: "F2-FIRSTGO (FAS-002 + FAS-003 + SOP-MOD-001 v2 + DDS-POLY-001)"
+orchestrator: { id: "AGT-CORE-ORCHESTRATOR-001", path: "orchestrator/ORQUESTADOR.md", skill_name: "f2-first-go-orquestador" }
+skills:
+  - { id: "SKL-F2-001", name: "f2-estandar-monolito-hexagonal-go", path: "skills/f2-estandar-monolito-hexagonal-go/SKILL.md", needs: ["NEC-004"], status: "active" }
+  - { id: "SKL-F2-002", name: "f2-gobernanza-poliglota", path: "skills/f2-gobernanza-poliglota/SKILL.md", needs: ["NEC-005"], status: "active" }
+  - { id: "SKL-F2-003", name: "f2-decision-evolucion-l3", path: "skills/f2-decision-evolucion-l3/SKILL.md", needs: ["NEC-015"], status: "active" }
+  - { id: "SKL-F2-004", name: "f2-validar-handoff-f1", path: "skills/f2-validar-handoff-f1/SKILL.md", needs: ["NEC-001"], status: "active" }
+  - { id: "SKL-F2-005", name: "f2-blueprint-modulo-11d", path: "skills/f2-blueprint-modulo-11d/SKILL.md", needs: ["NEC-002"], status: "active" }
+  - { id: "SKL-F2-006", name: "f2-generar-plan-implementacion", path: "skills/f2-generar-plan-implementacion/SKILL.md", needs: ["NEC-003"], status: "active" }
+  - { id: "SKL-F2-007", name: "f2-ola-w0-fundacion", path: "skills/f2-ola-w0-fundacion/SKILL.md", needs: ["NEC-006"], status: "active" }
+  - { id: "SKL-F2-008", name: "f2-ola-w1-contratos-public", path: "skills/f2-ola-w1-contratos-public/SKILL.md", needs: ["NEC-007"], status: "active" }
+  - { id: "SKL-F2-009", name: "f2-capa-domain", path: "skills/f2-capa-domain/SKILL.md", needs: ["NEC-008", "NEC-010"], status: "active" }
+  - { id: "SKL-F2-010", name: "f2-capa-application", path: "skills/f2-capa-application/SKILL.md", needs: ["NEC-008", "NEC-010"], status: "active" }
+  - { id: "SKL-F2-011", name: "f2-capa-outbound", path: "skills/f2-capa-outbound/SKILL.md", needs: ["NEC-008", "NEC-010"], status: "active" }
+  - { id: "SKL-F2-012", name: "f2-capa-inbound", path: "skills/f2-capa-inbound/SKILL.md", needs: ["NEC-008", "NEC-010"], status: "active" }
+  - { id: "SKL-F2-013", name: "f2-ola-w4-integracion-cierre", path: "skills/f2-ola-w4-integracion-cierre/SKILL.md", needs: ["NEC-009"], status: "active" }
+  - { id: "SKL-F2-014", name: "f2-seguridad-por-diseno", path: "skills/f2-seguridad-por-diseno/SKILL.md", needs: ["NEC-010", "NEC-012"], status: "active" }
+  - { id: "SKL-F2-015", name: "f2-validacion-y-dod", path: "skills/f2-validacion-y-dod/SKILL.md", needs: ["NEC-011"], status: "active" }
+  - { id: "SKL-F2-016", name: "f2-auditoria-flujo-loop", path: "skills/f2-auditoria-flujo-loop/SKILL.md", needs: ["NEC-013"], status: "active" }
+  - { id: "SKL-F2-017", name: "f2-vibecoding-go", path: "skills/f2-vibecoding-go/SKILL.md", needs: ["NEC-016"], status: "active" }
+  - { id: "SKL-F2-018", name: "f2-vibecoding-python", path: "skills/f2-vibecoding-python/SKILL.md", needs: ["NEC-005", "NEC-017"], status: "active" }
+  - { id: "SKL-F2-019", name: "f2-ola-w2-modulos-raiz", path: "skills/f2-ola-w2-modulos-raiz/SKILL.md", needs: ["NEC-008"], status: "active" }
+  - { id: "SKL-F2-020", name: "f2-ola-w3-modulos-dependientes", path: "skills/f2-ola-w3-modulos-dependientes/SKILL.md", needs: ["NEC-008"], status: "active" }
+  - { id: "SKL-F2-021", name: "f2-gate-v1-fundacion", path: "skills/f2-gate-v1-fundacion/SKILL.md", needs: ["NEC-006", "NEC-013"], status: "active" }
+  - { id: "SKL-F2-022", name: "f2-gate-v2-contratos-rf-cu", path: "skills/f2-gate-v2-contratos-rf-cu/SKILL.md", needs: ["NEC-007", "NEC-013"], status: "active" }
+  - { id: "SKL-F2-023", name: "f2-gate-v3-raiz-rf-cu", path: "skills/f2-gate-v3-raiz-rf-cu/SKILL.md", needs: ["NEC-008", "NEC-013"], status: "active" }
+  - { id: "SKL-F2-024", name: "f2-gate-v4-dependientes-rf-cu", path: "skills/f2-gate-v4-dependientes-rf-cu/SKILL.md", needs: ["NEC-008", "NEC-013"], status: "active" }
+  - { id: "SKL-F2-025", name: "f2-gate-v5-cierre-e2e-rf-cu", path: "skills/f2-gate-v5-cierre-e2e-rf-cu/SKILL.md", needs: ["NEC-009", "NEC-013"], status: "active" }
+agents:
+  - { id: "AGT-F2-HANDOFF-VALIDATOR-001", definition: "agents/AGT-F2-HANDOFF-VALIDATOR-001/agent.yaml", adapter: "adapters/claude-code/agents/f2-handoff-validator.md", mode: "read_only", skills: ["f2-validar-handoff-f1"], status: "testing", owner: "AGT-CORE-ORCHESTRATOR-001" }
+  - { id: "AGT-F2-PLANNER-001", definition: "agents/AGT-F2-PLANNER-001/agent.yaml", adapter: "adapters/claude-code/agents/f2-planner.md", mode: "write_scoped", skills: ["f2-blueprint-modulo-11d", "f2-generar-plan-implementacion", "f2-gobernanza-poliglota", "f2-estandar-monolito-hexagonal-go"], status: "testing", owner: "AGT-CORE-ORCHESTRATOR-001" }
+  - { id: "AGT-F2-IMPL-PLATFORM-001", definition: "agents/AGT-F2-IMPL-PLATFORM-001/agent.yaml", adapter: "adapters/claude-code/agents/f2-impl-platform.md", mode: "write_scoped", skills: ["f2-ola-w0-fundacion", "f2-estandar-monolito-hexagonal-go", "f2-seguridad-por-diseno", "f2-vibecoding-go"], status: "testing", owner: "AGT-CORE-ORCHESTRATOR-001" }
+  - { id: "AGT-F2-IMPL-CONTRACTS-001", definition: "agents/AGT-F2-IMPL-CONTRACTS-001/agent.yaml", adapter: "adapters/claude-code/agents/f2-impl-contracts.md", mode: "write_scoped", skills: ["f2-ola-w1-contratos-public", "f2-estandar-monolito-hexagonal-go", "f2-seguridad-por-diseno", "f2-vibecoding-go"], status: "testing", owner: "AGT-CORE-ORCHESTRATOR-001" }
+  - { id: "AGT-F2-IMPL-MODULE-001", definition: "agents/AGT-F2-IMPL-MODULE-001/agent.yaml", adapter: "adapters/claude-code/agents/f2-impl-module.md", mode: "write_scoped", skills: ["f2-ola-w2-modulos-raiz", "f2-ola-w3-modulos-dependientes", "f2-capa-domain", "f2-capa-application", "f2-capa-outbound", "f2-capa-inbound", "f2-estandar-monolito-hexagonal-go", "f2-seguridad-por-diseno", "f2-vibecoding-go", "f2-vibecoding-python"], status: "testing", owner: "AGT-CORE-ORCHESTRATOR-001" }
+  - { id: "AGT-F2-IMPL-INTEGRATOR-001", definition: "agents/AGT-F2-IMPL-INTEGRATOR-001/agent.yaml", adapter: "adapters/claude-code/agents/f2-impl-integrator.md", mode: "write_scoped", skills: ["f2-ola-w4-integracion-cierre", "f2-decision-evolucion-l3", "f2-gobernanza-poliglota", "f2-estandar-monolito-hexagonal-go", "f2-vibecoding-go"], status: "testing", owner: "AGT-CORE-ORCHESTRATOR-001" }
+  - { id: "AGT-F2-QA-001", definition: "agents/AGT-F2-QA-001/agent.yaml", adapter: "adapters/claude-code/agents/f2-qa.md", mode: "test_only", skills: ["f2-validacion-y-dod"], status: "testing", owner: "AGT-CORE-ORCHESTRATOR-001" }
+  - { id: "AGT-F2-ARCH-REVIEW-001", definition: "agents/AGT-F2-ARCH-REVIEW-001/agent.yaml", adapter: "adapters/claude-code/agents/f2-arch-review.md", mode: "review_only", skills: ["f2-estandar-monolito-hexagonal-go"], status: "testing", owner: "AGT-CORE-ORCHESTRATOR-001" }
+  - { id: "AGT-F2-SECURITY-REVIEW-001", definition: "agents/AGT-F2-SECURITY-REVIEW-001/agent.yaml", adapter: "adapters/claude-code/agents/f2-security-review.md", mode: "review_only", skills: ["f2-seguridad-por-diseno"], status: "testing", owner: "AGT-CORE-ORCHESTRATOR-001" }
+  - { id: "AGT-F2-VIBE-GO-AUDITOR-001", definition: "agents/AGT-F2-VIBE-GO-AUDITOR-001/agent.yaml", adapter: "adapters/claude-code/agents/f2-vibe-go-auditor.md", mode: "review_only", skills: ["f2-vibecoding-go", "f2-estandar-monolito-hexagonal-go"], status: "testing", owner: "AGT-CORE-ORCHESTRATOR-001" }
+  - { id: "AGT-F2-VIBE-PY-AUDITOR-001", definition: "agents/AGT-F2-VIBE-PY-AUDITOR-001/agent.yaml", adapter: "adapters/claude-code/agents/f2-vibe-python-auditor.md", mode: "review_only", skills: ["f2-vibecoding-python", "f2-gobernanza-poliglota"], status: "testing", owner: "AGT-CORE-ORCHESTRATOR-001" }
+  - { id: "AGT-F2-GATE-V1-001", definition: "agents/AGT-F2-GATE-V1-001/agent.yaml", adapter: "adapters/claude-code/agents/f2-gate-v1-auditor.md", mode: "review_only", skills: ["f2-gate-v1-fundacion", "f2-ola-w0-fundacion", "f2-vibecoding-go", "f2-estandar-monolito-hexagonal-go"], status: "testing", owner: "AGT-CORE-ORCHESTRATOR-001" }
+  - { id: "AGT-F2-GATE-V2-001", definition: "agents/AGT-F2-GATE-V2-001/agent.yaml", adapter: "adapters/claude-code/agents/f2-gate-v2-auditor.md", mode: "review_only", skills: ["f2-gate-v2-contratos-rf-cu", "f2-ola-w1-contratos-public", "f2-estandar-monolito-hexagonal-go", "f2-seguridad-por-diseno"], status: "testing", owner: "AGT-CORE-ORCHESTRATOR-001" }
+  - { id: "AGT-F2-GATE-V3-001", definition: "agents/AGT-F2-GATE-V3-001/agent.yaml", adapter: "adapters/claude-code/agents/f2-gate-v3-auditor.md", mode: "review_only", skills: ["f2-gate-v3-raiz-rf-cu", "f2-ola-w2-modulos-raiz", "f2-validacion-y-dod", "f2-seguridad-por-diseno", "f2-vibecoding-go"], status: "testing", owner: "AGT-CORE-ORCHESTRATOR-001" }
+  - { id: "AGT-F2-GATE-V4-001", definition: "agents/AGT-F2-GATE-V4-001/agent.yaml", adapter: "adapters/claude-code/agents/f2-gate-v4-auditor.md", mode: "review_only", skills: ["f2-gate-v4-dependientes-rf-cu", "f2-ola-w3-modulos-dependientes", "f2-validacion-y-dod", "f2-seguridad-por-diseno", "f2-vibecoding-go", "f2-vibecoding-python", "f2-gobernanza-poliglota"], status: "testing", owner: "AGT-CORE-ORCHESTRATOR-001" }
+  - { id: "AGT-F2-GATE-V5-001", definition: "agents/AGT-F2-GATE-V5-001/agent.yaml", adapter: "adapters/claude-code/agents/f2-gate-v5-auditor.md", mode: "review_only", skills: ["f2-gate-v5-cierre-e2e-rf-cu", "f2-ola-w4-integracion-cierre", "f2-decision-evolucion-l3", "f2-seguridad-por-diseno", "f2-validacion-y-dod", "f2-vibecoding-go", "f2-vibecoding-python"], status: "testing", owner: "AGT-CORE-ORCHESTRATOR-001" }
+  - { id: "AGT-F2-FLOW-AUDITOR-001", definition: "agents/AGT-F2-FLOW-AUDITOR-001/agent.yaml", adapter: "adapters/claude-code/agents/f2-flow-auditor.md", mode: "review_only", skills: ["f2-auditoria-flujo-loop", "f2-validar-handoff-f1", "f2-validacion-y-dod", "f2-estandar-monolito-hexagonal-go", "f2-seguridad-por-diseno", "f2-gobernanza-poliglota", "f2-vibecoding-go", "f2-vibecoding-python", "f2-gate-v1-fundacion", "f2-gate-v2-contratos-rf-cu", "f2-gate-v3-raiz-rf-cu", "f2-gate-v4-dependientes-rf-cu", "f2-gate-v5-cierre-e2e-rf-cu"], status: "testing", owner: "AGT-CORE-ORCHESTRATOR-001" }
+tools:
+  - { name: "dds-f2-plan-lint", path: "tools/dds-f2-plan-lint/", language: "go", subcommands: ["handoff", "dag", "lint"], tested: true }
+  - { name: "tests_arch (referencia)", path: "tools/reference/tests_arch/arch_test.go", language: "go", stdlib_only: true, tested: true }
+  - { name: "audit-vibe-go.mjs", path: "skills/f2-vibecoding-go/scripts/audit-vibe-go.mjs", language: "node-mjs", tested: true }
+  - { name: "audit-vibe-python.mjs", path: "skills/f2-vibecoding-python/scripts/audit-vibe-python.mjs", language: "node-mjs", tested: true }
+  - { name: "audit-f2-gates.mjs", path: "skills/f2-gate-v5-cierre-e2e-rf-cu/scripts/audit-f2-gates.mjs", language: "node-mjs", subcommands: ["V1", "V2", "V3", "V4", "V5"], tested: true }

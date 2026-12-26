@@ -1,0 +1,6 @@
+handoff:
+  phase: "F1"
+  state: "READY_FOR_PHASE_2"
+  audit:
+    script: "audit-fase1-outputs.mjs"
+    audit_result: "6/6 PASS"

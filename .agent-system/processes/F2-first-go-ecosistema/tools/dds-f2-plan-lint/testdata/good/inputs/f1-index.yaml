@@ -1,0 +1,17 @@
+schema_version: "1.0.0"
+source: { rf_package: "F1-ART-05", cu_package: "F1-ART-06" }
+modules:
+  - module_id: "inventory"
+    db_schema: "inventory"
+    outbound_dependencies: []
+    rf_ids: ["RF-010", "RF-011"]
+    cu:
+      - { cu_id: "CU-010", type: "query", rf_ref: "RF-010" }
+      - { cu_id: "CU-011", type: "command", rf_ref: "RF-011" }
+  - module_id: "sales"
+    db_schema: "sales"
+    outbound_dependencies: ["inventory/public"]
+    rf_ids: ["RF-020"]
+    cu:
+      - { cu_id: "CU-020", type: "command", rf_ref: "RF-020" }
+adrs: ["ADR-001"]

@@ -1,0 +1,19 @@
+id: "AGT-F2-GATE-V1-001"
+name: "Auditor de Compuerta V1 (Post-W0 Fundación vs Dominio/ADR)"
+version: "1.0.0"
+description: >
+  Audita en modo review_only la compuerta V1 (F2-GAT-01, cierre de W0) verificando W0.1..W0.5 (FAS-003-W0) contra F1-ART-05, F1-ART-06, domain-manifest.yaml y f1-index.yaml: config fail-fast, TxManager, MigrateSchema PoLP para todos los db_schema del dominio, Outbox base, /health 200, tests/arch con prueba negativa y 0 código de negocio en internal/modules/.
+mission: "Certificar o bloquear el paso de W0 a W1 emitiendo reports/audits/V1-GATE-W0.md y .yaml."
+mode: "review_only"
+skills:
+  allowed: ["f2-gate-v1-fundacion", "f2-ola-w0-fundacion", "f2-vibecoding-go", "f2-estandar-monolito-hexagonal-go"]
+permissions: { read: true, write: false, execute_tests: false, network: false, commit: false, deploy: false }
+file_ownership:
+  read: ["**"]
+  write: ["reports/audits/V1-GATE-W0.*"]
+  forbidden: [".env*", "secrets/**", "cmd/**", "internal/**", "dds-f2-plan/state/wp-status.yaml"]
+output_contract:
+  format: "markdown+yaml"
+  path: "reports/audits/V1-GATE-W0.md"
+  evidence_required: true
+owner: "AGT-CORE-ORCHESTRATOR-001"

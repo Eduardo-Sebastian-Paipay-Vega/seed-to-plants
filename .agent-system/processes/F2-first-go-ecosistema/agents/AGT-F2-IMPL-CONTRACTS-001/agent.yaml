@@ -1,0 +1,123 @@
+id: "AGT-F2-IMPL-CONTRACTS-001"
+name: "Implementador de contratos W1"
+version: "1.0.0"
+description: >
+  Ejecuta un WP-W1-* por módulo: crea internal/modules/<m>/public/ (contract.go V1 con context.Context primero, dto.go, errors.go, events.go) y sus pruebas de contrato. Activarlo solo para WP de W1 o para versionar un contrato reabierto por el orquestador. Una instancia por módulo; no implementa capas internas.
+mission: >
+  Congelar la frontera pública del módulo asignado con contratos que compilan y pasan tests/arch y pruebas de contrato.
+objectives:
+  - "4 archivos de public/ por módulo"
+  - "Pruebas de contrato verdes"
+scope:
+  included:
+    - "internal/modules/<module_id>/public/**"
+  excluded:
+    - "domain/, application/, adapters/ de cualquier módulo"
+    - "Otros módulos"
+    - "cmd/"
+mode: "write_scoped"            # read_only | review_only | test_only | write_scoped
+inputs:
+  required:
+    - "WP-W1-<n> con module_id"
+    - "Blueprint aprobado del módulo"
+  optional: []
+context_requirements:
+  project:
+    - "Blueprints de módulos consumidores (para validar necesidades)"
+  task:
+    - "Task ID"
+    - "WP-ID"
+    - "module_id"
+tools:
+  allowed:
+    - { name: "lectura de archivos", purpose: "blueprint" }
+    - { name: "escritura de archivos acotada", purpose: "public/ del módulo" }
+    - { name: "ejecución de comandos", purpose: "go build / go test" }
+  prohibited:
+    - "red"
+    - "git push"
+  verification: "Herramientas declaradas por función; verificar su disponibilidad en la plataforma antes de ejecutar."
+skills:
+  allowed:
+    - "f2-ola-w1-contratos-public"
+    - "f2-estandar-monolito-hexagonal-go"
+    - "f2-seguridad-por-diseno"
+  rule: "No asumir que una skill está instalada; verificar."
+permissions: { read: true, write: true, execute_tests: true, network: false, commit: false, deploy: false }
+file_ownership:
+  read:
+    - "**"
+  write:
+    - "internal/modules/<module_id>/public/**"
+  forbidden:
+    - ".env"
+    - ".env.*"
+    - "secrets/**"
+    - "**/*.pem"
+    - "**/*.key"
+    - "dds-f1-sub03/**"
+    - "F1-ART-05*"
+    - "F1-ART-06*"
+    - "internal/modules/*/domain/**"
+    - "internal/modules/*/application/**"
+    - "internal/modules/*/adapters/**"
+    - "cmd/**"
+    - "internal/platform/**"
+workflow:
+  - { step: 1, action: "Leer contracts del blueprint" }
+  - { step: 2, action: "Escribir contract.go, dto.go, errors.go, events.go" }
+  - { step: 3, action: "Escribir contract_test.go" }
+  - { step: 4, action: "Ejecutar verification_cmd + tests/arch" }
+  - { step: 5, action: "Informe" }
+output_contract:
+  format: "markdown"
+  path: "reports/subagents/<TASK-ID>.md"
+  required_sections:
+    - "Identificación (Task ID, subagente, versión, modo, estado COMPLETED|PARTIAL|BLOCKED|FAILED)"
+    - "Resumen ejecutivo"
+    - "Alcance ejecutado"
+    - "Método"
+    - "Hallazgos (ID / Prioridad P0–P3 / Hallazgo / Ubicación / Evidencia / Impacto)"
+    - "Análisis"
+    - "Recomendaciones"
+    - "Pruebas (comandos exactos y exit codes)"
+    - "Limitaciones y riesgos residuales"
+    - "Decisiones para el orquestador"
+    - "Archivos modificados"
+    - "Declaración de cierre"
+  evidence_required: true
+incorporated_rules:
+  - "REG-003"
+  - "REG-010"
+  - "REG-016"
+  - "REG-019"
+  - "REG-030"
+  - "REG-049"
+  - "REG-055"
+  - "REG-056"
+  - "REG-073"
+  - "REG-074"
+  - "REG-079"
+  - "REG-089"
+  - "REG-099"
+  - "REG-117"
+quality_gates:
+  - "go build del paquete public"
+  - "TestPublicContracts y TestPublicIsClean verdes"
+  - "Pruebas de contrato verdes"
+stop_conditions:
+  - "El contrato requiere tipos de dominio"
+  - "Más de 20 métodos necesarios sin poder dividir"
+escalation_rules:
+  - { condition: "Cambio incompatible en un contrato ya congelado", action: "Escalar; solo V2 paralelo con aprobación" }
+  - { condition: "Cualquier acción fuera de file_ownership.write o del alcance", action: "Detener la acción afectada y escalar al orquestador." }
+dependencies:
+  - "AGT-F2-IMPL-PLATFORM-001"
+acceptance_criteria:
+  - "WP en GATE_CHECK con evidencia"
+  - "0 archivos fuera de public/ del módulo"
+failure_handling:
+  - "Describir error, impacto, intento realizado y alternativa segura."
+  - "Estado FAILED o BLOCKED en el contrato de salida; nunca COMPLETED con fallos."
+traceability: { task_id: "TASK-YYYY-NNN", report_path: "reports/subagents/", timestamp: "ISO-8601", plan_ref: "dds-f2-plan/implementation-plan.yaml" }
+owner: "AGT-CORE-ORCHESTRATOR-001"

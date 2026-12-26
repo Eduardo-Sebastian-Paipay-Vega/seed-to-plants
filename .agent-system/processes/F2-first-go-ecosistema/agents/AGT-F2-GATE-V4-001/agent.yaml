@@ -1,0 +1,19 @@
+id: "AGT-F2-GATE-V4-001"
+name: "Auditor de Compuerta V4 (Post-W3 Módulos Dependientes Nivel 1..N vs ERS/RF/CU)"
+version: "1.0.0"
+description: >
+  Audita en modo review_only la compuerta V4 (F2-GAT-04, cierre por nivel k=1..N y global de W3) cruzando los módulos dependientes contra PK-V5 (ERS: EARS, rutas RP/RA/RE, ACC), Lt-V6 (CU), DICTAMEN-F1-06.md, F1-ART-05 (RF-Impl + ADR-SAT) y F1-ART-06 (CU-Impl). Verifica avance topológico estricto, ACL pura hacia <dep>/public, Outbox atómico, idempotencia processed_events y cero SQL cruzado.
+mission: "Certificar cada nivel topológico k=1..N y el cierre de W3 frente a sus RFs/CUs antes de abrir W4."
+mode: "review_only"
+skills:
+  allowed: ["f2-gate-v4-dependientes-rf-cu", "f2-ola-w3-modulos-dependientes", "f2-validacion-y-dod", "f2-seguridad-por-diseno", "f2-vibecoding-go", "f2-vibecoding-python", "f2-gobernanza-poliglota"]
+permissions: { read: true, write: false, execute_tests: false, network: false, commit: false, deploy: false }
+file_ownership:
+  read: ["**"]
+  write: ["reports/audits/V4-GATE-W3.*"]
+  forbidden: [".env*", "secrets/**", "cmd/**", "internal/**", "services/**", "dds-f2-plan/state/wp-status.yaml"]
+output_contract:
+  format: "markdown+yaml"
+  path: "reports/audits/V4-GATE-W3.md"
+  evidence_required: true
+owner: "AGT-CORE-ORCHESTRATOR-001"

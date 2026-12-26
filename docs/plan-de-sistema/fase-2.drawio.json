@@ -1,0 +1,302 @@
+{
+  "version": "33.0.9",
+  "pages": [
+    {
+      "id": "LpeT8kZ4zpqJ5FwjzCIL",
+      "name": "Fase 2 - ejecución backend",
+      "cells": [
+        {
+          "id": "Hj19IcFZCie4CJFKSh8R-2",
+          "type": "edge",
+          "parent": "1",
+          "source": "i5luNZlz2apMNc5Cll2m-1",
+          "target": "Hj19IcFZCie4CJFKSh8R-1"
+        },
+        {
+          "id": "i5luNZlz2apMNc5Cll2m-1",
+          "type": "node",
+          "parent": "1",
+          "label": "[F2-ART-01] PK - implementación -- RF (entrada)"
+        },
+        {
+          "id": "Hj19IcFZCie4CJFKSh8R-3",
+          "type": "edge",
+          "parent": "1",
+          "source": "i5luNZlz2apMNc5Cll2m-2",
+          "target": "Hj19IcFZCie4CJFKSh8R-1"
+        },
+        {
+          "id": "i5luNZlz2apMNc5Cll2m-2",
+          "type": "node",
+          "parent": "1",
+          "label": "[F2-ART-02] PK - implementación -- CU (entrada)"
+        },
+        {
+          "id": "Hj19IcFZCie4CJFKSh8R-1",
+          "type": "node",
+          "parent": "1",
+          "label": "[F2-PRO-01] Plan de implementación (Inicio - Fin)"
+        },
+        {
+          "id": "Yrn8fSkP83DwFtxhDGQn-4",
+          "type": "edge",
+          "parent": "1",
+          "source": "Yrn8fSkP83DwFtxhDGQn-1",
+          "target": "Yrn8fSkP83DwFtxhDGQn-3"
+        },
+        {
+          "id": "Yrn8fSkP83DwFtxhDGQn-1",
+          "type": "node",
+          "parent": "1",
+          "label": "[F2-ART-03] PK - implementación Arquitectura"
+        },
+        {
+          "id": "Yrn8fSkP83DwFtxhDGQn-2",
+          "type": "edge",
+          "parent": "1",
+          "source": "Hj19IcFZCie4CJFKSh8R-1",
+          "target": "Yrn8fSkP83DwFtxhDGQn-1"
+        },
+        {
+          "id": "Yrn8fSkP83DwFtxhDGQn-3",
+          "type": "node",
+          "parent": "1",
+          "label": "[F2-SUB-01] Ejecución (W0 -> W4)"
+        },
+        {
+          "id": "vX0Rm0Pn1D8JsAdjULNI-16",
+          "type": "edge",
+          "parent": "Yrn8fSkP83DwFtxhDGQn-3",
+          "source": "vX0Rm0Pn1D8JsAdjULNI-1",
+          "target": "vX0Rm0Pn1D8JsAdjULNI-15"
+        },
+        {
+          "id": "vX0Rm0Pn1D8JsAdjULNI-1",
+          "type": "node",
+          "parent": "Yrn8fSkP83DwFtxhDGQn-3",
+          "label": "[F2-PRO-03] W0 - Fundación y Guardrails"
+        },
+        {
+          "id": "vX0Rm0Pn1D8JsAdjULNI-20",
+          "type": "edge",
+          "parent": "Yrn8fSkP83DwFtxhDGQn-3",
+          "source": "vX0Rm0Pn1D8JsAdjULNI-3",
+          "target": "vX0Rm0Pn1D8JsAdjULNI-18"
+        },
+        {
+          "id": "vX0Rm0Pn1D8JsAdjULNI-24",
+          "type": "edge",
+          "parent": "Yrn8fSkP83DwFtxhDGQn-3",
+          "source": "vX0Rm0Pn1D8JsAdjULNI-18",
+          "target": "vX0Rm0Pn1D8JsAdjULNI-4"
+        },
+        {
+          "id": "vX0Rm0Pn1D8JsAdjULNI-3",
+          "type": "node",
+          "parent": "Yrn8fSkP83DwFtxhDGQn-3",
+          "label": "[F2-PRO-04] W1 - Contratos Públicos y Topología"
+        },
+        {
+          "id": "vX0Rm0Pn1D8JsAdjULNI-29",
+          "type": "edge",
+          "parent": "Yrn8fSkP83DwFtxhDGQn-3",
+          "source": "vX0Rm0Pn1D8JsAdjULNI-23",
+          "target": "vX0Rm0Pn1D8JsAdjULNI-5"
+        },
+        {
+          "id": "vX0Rm0Pn1D8JsAdjULNI-4",
+          "type": "node",
+          "parent": "Yrn8fSkP83DwFtxhDGQn-3",
+          "label": "[F2-PRO-05] W2 - Módulos Raíz (DAG Nivel 0)"
+        },
+        {
+          "id": "vX0Rm0Pn1D8JsAdjULNI-32",
+          "type": "edge",
+          "parent": "Yrn8fSkP83DwFtxhDGQn-3",
+          "source": "vX0Rm0Pn1D8JsAdjULNI-28",
+          "target": "vX0Rm0Pn1D8JsAdjULNI-6"
+        },
+        {
+          "id": "vX0Rm0Pn1D8JsAdjULNI-5",
+          "type": "node",
+          "parent": "Yrn8fSkP83DwFtxhDGQn-3",
+          "label": "[F2-PRO-06] W3 - Módulos Dependientes (DAG Nivel 1..N)"
+        },
+        {
+          "id": "vX0Rm0Pn1D8JsAdjULNI-6",
+          "type": "node",
+          "parent": "Yrn8fSkP83DwFtxhDGQn-3",
+          "label": "[F2-PRO-07] W4 - Cableado E2E, Hardening y Cierre"
+        },
+        {
+          "id": "vX0Rm0Pn1D8JsAdjULNI-13",
+          "type": "edge",
+          "parent": "Yrn8fSkP83DwFtxhDGQn-3",
+          "source": "vX0Rm0Pn1D8JsAdjULNI-11",
+          "target": "vX0Rm0Pn1D8JsAdjULNI-1"
+        },
+        {
+          "id": "f2-e-art04-v1",
+          "type": "edge",
+          "parent": "Yrn8fSkP83DwFtxhDGQn-3",
+          "source": "vX0Rm0Pn1D8JsAdjULNI-11",
+          "target": "vX0Rm0Pn1D8JsAdjULNI-15"
+        },
+        {
+          "id": "vX0Rm0Pn1D8JsAdjULNI-21",
+          "type": "edge",
+          "parent": "Yrn8fSkP83DwFtxhDGQn-3",
+          "source": "vX0Rm0Pn1D8JsAdjULNI-11",
+          "target": "vX0Rm0Pn1D8JsAdjULNI-18"
+        },
+        {
+          "id": "vX0Rm0Pn1D8JsAdjULNI-26",
+          "type": "edge",
+          "parent": "Yrn8fSkP83DwFtxhDGQn-3",
+          "source": "vX0Rm0Pn1D8JsAdjULNI-11",
+          "target": "vX0Rm0Pn1D8JsAdjULNI-23"
+        },
+        {
+          "id": "vX0Rm0Pn1D8JsAdjULNI-34",
+          "type": "edge",
+          "parent": "Yrn8fSkP83DwFtxhDGQn-3",
+          "source": "vX0Rm0Pn1D8JsAdjULNI-11",
+          "target": "vX0Rm0Pn1D8JsAdjULNI-28"
+        },
+        {
+          "id": "vX0Rm0Pn1D8JsAdjULNI-36",
+          "type": "edge",
+          "parent": "Yrn8fSkP83DwFtxhDGQn-3",
+          "source": "vX0Rm0Pn1D8JsAdjULNI-11",
+          "target": "vX0Rm0Pn1D8JsAdjULNI-31"
+        },
+        {
+          "id": "vX0Rm0Pn1D8JsAdjULNI-11",
+          "type": "node",
+          "parent": "Yrn8fSkP83DwFtxhDGQn-3",
+          "label": "[F2-ART-04] PK - implementación -- RF (referencia en ejecución)"
+        },
+        {
+          "id": "vX0Rm0Pn1D8JsAdjULNI-14",
+          "type": "edge",
+          "parent": "Yrn8fSkP83DwFtxhDGQn-3",
+          "source": "vX0Rm0Pn1D8JsAdjULNI-12",
+          "target": "vX0Rm0Pn1D8JsAdjULNI-1"
+        },
+        {
+          "id": "f2-e-art05-v1",
+          "type": "edge",
+          "parent": "Yrn8fSkP83DwFtxhDGQn-3",
+          "source": "vX0Rm0Pn1D8JsAdjULNI-12",
+          "target": "vX0Rm0Pn1D8JsAdjULNI-15"
+        },
+        {
+          "id": "vX0Rm0Pn1D8JsAdjULNI-22",
+          "type": "edge",
+          "parent": "Yrn8fSkP83DwFtxhDGQn-3",
+          "source": "vX0Rm0Pn1D8JsAdjULNI-12",
+          "target": "vX0Rm0Pn1D8JsAdjULNI-18"
+        },
+        {
+          "id": "vX0Rm0Pn1D8JsAdjULNI-27",
+          "type": "edge",
+          "parent": "Yrn8fSkP83DwFtxhDGQn-3",
+          "source": "vX0Rm0Pn1D8JsAdjULNI-12",
+          "target": "vX0Rm0Pn1D8JsAdjULNI-23"
+        },
+        {
+          "id": "vX0Rm0Pn1D8JsAdjULNI-35",
+          "type": "edge",
+          "parent": "Yrn8fSkP83DwFtxhDGQn-3",
+          "source": "vX0Rm0Pn1D8JsAdjULNI-12",
+          "target": "vX0Rm0Pn1D8JsAdjULNI-28"
+        },
+        {
+          "id": "vX0Rm0Pn1D8JsAdjULNI-37",
+          "type": "edge",
+          "parent": "Yrn8fSkP83DwFtxhDGQn-3",
+          "source": "vX0Rm0Pn1D8JsAdjULNI-12",
+          "target": "vX0Rm0Pn1D8JsAdjULNI-31"
+        },
+        {
+          "id": "vX0Rm0Pn1D8JsAdjULNI-12",
+          "type": "node",
+          "parent": "Yrn8fSkP83DwFtxhDGQn-3",
+          "label": "[F2-ART-05] PK - implementación -- CU (referencia en ejecución)"
+        },
+        {
+          "id": "vX0Rm0Pn1D8JsAdjULNI-17",
+          "type": "edge",
+          "parent": "Yrn8fSkP83DwFtxhDGQn-3",
+          "source": "vX0Rm0Pn1D8JsAdjULNI-15",
+          "target": "vX0Rm0Pn1D8JsAdjULNI-3"
+        },
+        {
+          "id": "vX0Rm0Pn1D8JsAdjULNI-15",
+          "type": "node",
+          "parent": "Yrn8fSkP83DwFtxhDGQn-3",
+          "label": "[F2-GAT-01] V1 (post-W0: Fundación)"
+        },
+        {
+          "id": "vX0Rm0Pn1D8JsAdjULNI-18",
+          "type": "node",
+          "parent": "Yrn8fSkP83DwFtxhDGQn-3",
+          "label": "[F2-GAT-02] V2 (post-W1: Contratos y Topología)"
+        },
+        {
+          "id": "vX0Rm0Pn1D8JsAdjULNI-25",
+          "type": "edge",
+          "parent": "Yrn8fSkP83DwFtxhDGQn-3",
+          "source": "vX0Rm0Pn1D8JsAdjULNI-4",
+          "target": "vX0Rm0Pn1D8JsAdjULNI-23"
+        },
+        {
+          "id": "vX0Rm0Pn1D8JsAdjULNI-23",
+          "type": "node",
+          "parent": "Yrn8fSkP83DwFtxhDGQn-3",
+          "label": "[F2-GAT-03] V3 (post-W2: Módulos Raíz)"
+        },
+        {
+          "id": "vX0Rm0Pn1D8JsAdjULNI-30",
+          "type": "edge",
+          "parent": "Yrn8fSkP83DwFtxhDGQn-3",
+          "source": "vX0Rm0Pn1D8JsAdjULNI-5",
+          "target": "vX0Rm0Pn1D8JsAdjULNI-28"
+        },
+        {
+          "id": "vX0Rm0Pn1D8JsAdjULNI-28",
+          "type": "node",
+          "parent": "Yrn8fSkP83DwFtxhDGQn-3",
+          "label": "[F2-GAT-04] V4 (post-W3: Módulos Dependientes)"
+        },
+        {
+          "id": "vX0Rm0Pn1D8JsAdjULNI-33",
+          "type": "edge",
+          "parent": "Yrn8fSkP83DwFtxhDGQn-3",
+          "source": "vX0Rm0Pn1D8JsAdjULNI-6",
+          "target": "vX0Rm0Pn1D8JsAdjULNI-31"
+        },
+        {
+          "id": "vX0Rm0Pn1D8JsAdjULNI-31",
+          "type": "node",
+          "parent": "Yrn8fSkP83DwFtxhDGQn-3",
+          "label": "[F2-GAT-05] V5 (post-W4: Cierre Backend)"
+        },
+        {
+          "id": "vX0Rm0Pn1D8JsAdjULNI-38",
+          "type": "node",
+          "parent": "1",
+          "label": "[F2-FIN-01] BACKEND COMPLETO"
+        },
+        {
+          "id": "f2-e-v5-done",
+          "type": "edge",
+          "parent": "1",
+          "source": "vX0Rm0Pn1D8JsAdjULNI-31",
+          "target": "vX0Rm0Pn1D8JsAdjULNI-38",
+          "label": "PASS (V1..V5 OK)"
+        }
+      ]
+    }
+  ]
+}

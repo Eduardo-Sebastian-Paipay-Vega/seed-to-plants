@@ -125,6 +125,20 @@ function parseDiagramFile(filePath) {
     diagrams.push({ id, name, nodes, edges, singlePage: true });
   }
 
+  // Fallback: JSON puro Draw.io v33 (solo pages[].cells[], sin string XML `data`)
+  if (diagrams.length === 0 && Array.isArray(jsonObj?.pages)) {
+    for (const p of jsonObj.pages) {
+      const cells = Array.isArray(p.cells) ? p.cells : [];
+      const nodes = cells
+        .filter((c) => c.type === "node")
+        .map((c) => ({ id: c.id, parent: c.parent || "1", label: c.label || "", style: "" }));
+      const edges = cells
+        .filter((c) => c.type === "edge")
+        .map((c) => ({ id: c.id, parent: c.parent || "1", source: c.source || "", target: c.target || "", label: c.label || "", style: "" }));
+      diagrams.push({ id: p.id || `page-${diagrams.length + 1}`, name: p.name || `Página-${diagrams.length + 1}`, nodes, edges, jsonOnly: true });
+    }
+  }
+
   return { isJson, jsonObj, xml, diagrams };
 }
 
@@ -324,7 +338,7 @@ function tagDiagram(filePath, prefix, outPath, matrixPath) {
   if (outPath) {
     if (parsed.isJson && parsed.jsonObj) {
       const nextJson = structuredClone(parsed.jsonObj);
-      nextJson.data = updatedXml;
+      if (parsed.xml) nextJson.data = updatedXml;
       if (Array.isArray(nextJson.pages)) {
         for (const p of nextJson.pages) {
           if (!Array.isArray(p.cells)) continue;
