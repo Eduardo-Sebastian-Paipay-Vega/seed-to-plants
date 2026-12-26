@@ -180,6 +180,8 @@ def main():
     ap = argparse.ArgumentParser(description="Validador determinista de fichas de descomposición de RF (G-RF).")
     ap.add_argument("--fichas", required=True, help="Directorio con <RF>.md")
     ap.add_argument("--inventario", required=True, help="rf-inventario.csv")
+    ap.add_argument("--trazabilidad", help="Opcional: trazabilidad-rf.csv (verifica need_ids y obj_ids no vacíos)")
+    ap.add_argument("--roles-obsoletos", help="Opcional: roles antiguos separados por coma para alertar en cuerpo")
     ap.add_argument("--salida", help="Ruta del informe .md (por defecto, salida estándar)")
     args = ap.parse_args()
 
@@ -207,9 +209,44 @@ def main():
         globales.append(f"Fichas sin RF vigente en el inventario: {', '.join(sobran)} (REG-030).")
 
     resultados = {}
+    atomicos_definidos = set()
+    textos_ficha = {}
     for rid in sorted(set(archivos) & esperados) + sobran:
         _, errs, avs = validar_ficha(archivos[rid])
         resultados[rid] = (errs, avs)
+        txt = archivos[rid].read_text(encoding="utf-8")
+        textos_ficha[rid] = txt
+        atomicos_definidos.update(re.findall(r"\b(RF-[A-Z0-9-]+?\.\d+)\b", txt))
+
+    # Integridad referencial cruzada: toda referencia RF-XX-YYY.Z citada debe existir
+    for rid, txt in textos_ficha.items():
+        refs = set(re.findall(r"\b(RF-[A-Z0-9]+-\d+\.\d+)\b", txt))
+        inexistentes = sorted(r for r in refs if r not in atomicos_definidos)
+        for ref in inexistentes:
+            resultados[rid][0].append(f"Referencia rota: `{ref}` no existe en las fichas del lote.")
+
+    # Alerta opcional de roles obsoletos en el texto
+    if args.roles_obsoletos:
+        obsoletos = [r.strip() for r in args.roles_obsoletos.split(",") if r.strip()]
+        for rid, txt in textos_ficha.items():
+            for rol in obsoletos:
+                if re.search(rf"\b{re.escape(rol)}\b", txt, re.IGNORECASE):
+                    resultados[rid][1].append(f"Posible rol obsoleto `{rol}` mencionado en el cuerpo de la ficha.")
+
+    # Chequeo opcional de trazabilidad-rf.csv (need_ids y obj_ids no vacíos)
+    if args.trazabilidad:
+        ruta_tr = Path(args.trazabilidad)
+        if not ruta_tr.is_file():
+            globales.append(f"No existe archivo de trazabilidad: {ruta_tr}.")
+        else:
+            with ruta_tr.open(encoding="utf-8-sig", newline="") as f:
+                lector = csv.DictReader(f)
+                vacias = 0
+                for fila in lector:
+                    if not (fila.get("need_ids") or "").strip() or not (fila.get("obj_ids") or "").strip():
+                        vacias += 1
+                if vacias:
+                    globales.append(f"trazabilidad-rf.csv tiene {vacias} fila(s) con `need_ids` u `obj_ids` vacíos.")
 
     total_err = len(globales) + sum(len(e) for e, _ in resultados.values())
     total_av = sum(len(a) for _, a in resultados.values())

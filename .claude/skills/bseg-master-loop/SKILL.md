@@ -46,6 +46,8 @@ flowchart LR
 - **R-BSEG-02 (`DEBE`):** bloquear la entrada a `Fase 1` hasta que `audit-fase0-inputs.mjs` retorne `PASS` (`12/12`).
 - **R-BSEG-03 (`DEBE`):** bloquear el cierre `READY_FOR_PHASE_2` hasta que `audit-fase1-outputs.mjs` retorne `PASS` (`6/6`).
 - **R-BSEG-04 (`NO DEBE`):** NO DEBE escribir código de producción durante `Fase 0` o `Fase 1` (`R-PLAN-ONLY`, `SCOPE_LEAK_VIOLATION`) ni sobrescribir paquetes congelados.
+- **R-BSEG-05 (`DEBE` — QA independiente obligatorio):** ninguna etapa de generación por lotes (`F1-PRO-01`, `F1-SUB-02`, `F1-SUB-03`) puede cerrarse como `APROBADO` por autoevaluación; requiere dictamen independiente registrado.
+- **R-BSEG-06 (`DEBE` — respaldo local):** tras cada tanda masiva de generación o corrección (`>= 10` archivos), hacer un **commit local de checkpoint** (sin push ni PR) antes de continuar.
 
 | Dato faltante / anomalía | Suposición prohibida | Fallback exacto |
 | :--- | :--- | :--- |

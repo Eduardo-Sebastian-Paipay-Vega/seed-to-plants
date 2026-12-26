@@ -106,6 +106,7 @@ Origen: IN-02, IN-03 · REG-004, REG-023, REG-034…044 · Consumidores: `AGT-RE
 - **R-INV-01 (`DEBE`):** todo `RF` vigente en `rf-inventario.csv` DEBE conciliar 1:1 con `pk-v4/` y excluir todo ID listado en `EXC-wont-have.yaml`.
 - **R-INV-02 (`DEBE` — puente `FAS-001-PLAN-INJ` `R-LTV4-01..02`):** al congelar `F1-ART-01` (`Lt - V.4`) hacia `F1-SUB-02` (`F1-E-02`), DEBE acompañarse de `domain-manifest.yaml` declarando `rf_id`, `module_id`, `db_schema != "public"`, `tipo` (`command` \| `query`), `dependencias_rf`, `trazabilidad_fase0` y `ubiquitous_glossary`.
 - **R-INV-03 (`NO DEBE`):** NO DEBE incluir IDs superados de `pk-v3`, inventar `RF` ausentes ni copiar datos personales desde `fuentes-externas/`.
+- **R-INV-04 (`DEBE` — precedencia de incremento aprobado):** si un incremento aprobado (`INC-XX`) ya está reflejado en `openapi.yaml` y choca en roles o estados con `pk-v4`, **los roles y estados de `INC-XX` mandan** y el excedente de `pk-v4` se registra como backlog posterior (`D-XXX`).
 
 | Dato faltante / anomalía | Suposición prohibida | Fallback exacto |
 | :--- | :--- | :--- |

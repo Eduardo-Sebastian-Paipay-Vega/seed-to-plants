@@ -43,6 +43,7 @@ flowchart LR
 - **R-GATE0-03 (`DEBE`):** verificar la presencia de `EXC-wont-have.yaml`, `DOC-001-glosario.yaml`, `DOC-002` y `baseline-fase-0.yaml` (`DDS_LISTO_SDD`).
 - **R-GATE0-04 (`NO DEBE`):** modificar ni escribir archivos dentro de las carpetas de `Fase 0` (auditoría estrictamente solo lectura).
 - **R-GATE0-05 (`DEBE`):** emitir **`PHASE0_INPUT_INCOMPLETE`** si falta cualquier artefacto obligatorio o `G4 = RECHAZADO`.
+- **R-GATE0-06 (`DEBE` — vigencia e impacto en código):** comprobar que la línea base/rama de `Fase 0` sea la **vigente** frente al repo hermano de código/API (`PHASE0_STALE_BASELINE` si hay commits/RF más recientes) y ejecutar un **chequeo de solo lectura** de impacto en código antes de aprobar cualquier `ADR` que elimine capacidades existentes (ej. IA de pago).
 
 | Dato faltante / anomalía | Suposición prohibida | Fallback exacto |
 | :--- | :--- | :--- |

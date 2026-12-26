@@ -143,7 +143,7 @@ Origen: IN-01 §4–§6, §9 · REG-009…027, REG-029…031, REG-037, REG-044 �
 
 - **R-GRF-01 (`DEBE`):** toda ficha `RF-XXX.md` DEBE pasar `scripts/validar_fichas.py` con `0` `ERROR` antes de entrar a dictamen QA.
 - **R-GRF-02 (`DEBE`):** el dictamen final DEBE emitirlo `AGT-REQ-QA-001` (nunca el script solo); si falla, aplica `FAIL -> REMEDIATE` (máx. `2` ciclos → `AUDIT_LOOP_EXCEEDED`).
-- **R-GRF-03 (`NO DEBE`):** NO DEBE aprobarse una ficha con palabras ambiguas (`REG-013`), modales prohibidos (`REG-010`) ni checks `- [ ]` pendientes en §10.
+- **R-GRF-03 (`NO DEBE`):** NO DEBE aprobarse una ficha con palabras ambiguas (`REG-013`), modales prohibidos (`REG-010`), checks `- [ ]` pendientes en §10, referencias `RF-XX-YYY.Z` rotas ni `need_ids`/`obj_ids` vacíos en `trazabilidad-rf.csv` (usar `--trazabilidad` y `--roles-obsoletos` en `validar_fichas.py`).
 
 | Dato faltante / anomalía | Suposición prohibida | Fallback exacto |
 | :--- | :--- | :--- |

@@ -26,7 +26,7 @@ export const FASE0_STAGES = [
   { id: "FIN-SDD", files: ["dds-baseline-f0/DDS_FINAL_RESUMEN.md", "dds-baseline-f0/baseline-fase-0.yaml", "dds-baseline-f0/indice-entregables-fase-0.csv", "dds-baseline-f0/handoff-sdd.yaml"] },
 ];
 
-export function auditFase0Snapshot({ existingFiles, g4Verdict, blockingCount = 0 }) {
+export function auditFase0Snapshot({ existingFiles, g4Verdict, blockingCount = 0, expectedBaseline = "", actualBaseline = "", siblingRepoImpact = "" }) {
   const fileSet = new Set(existingFiles);
   const missingByStage = [];
   const warnings = [];
@@ -38,6 +38,13 @@ export function auditFase0Snapshot({ existingFiles, g4Verdict, blockingCount = 0
       missingByStage.push({ stage: st.id, missing });
       errors.push({ code: "PHASE0_INPUT_INCOMPLETE", stage: st.id, msg: `Faltan ${missing.length} artefacto(s): ${missing.join(", ")}` });
     }
+  }
+
+  if (expectedBaseline && actualBaseline && expectedBaseline !== actualBaseline) {
+    errors.push({ code: "PHASE0_STALE_BASELINE", stage: "G0", msg: `Baseline desfasado: esperado "${expectedBaseline}", encontrado "${actualBaseline}".` });
+  }
+  if (siblingRepoImpact === "UNCHECKED") {
+    warnings.push({ code: "SIBLING_CODE_UNCHECKED", msg: "Verificar en solo lectura impacto de ADRs que eliminan capacidades sobre repo de código hermano." });
   }
 
   if (g4Verdict === "APROBADO_CON_OBSERVACIONES") {
@@ -90,6 +97,8 @@ function runSelfTest() {
     existingFiles: allFiles.filter((f) => f !== "pk-v4/decisiones-agregacion.csv" && f !== "pk-v3/traceability/EXC-wont-have.yaml"),
     g4Verdict: "RECHAZADO",
     blockingCount: 2,
+    expectedBaseline: "0.1.18",
+    actualBaseline: "0.1.5",
   });
 
   console.log("Caso A (12/12 APROBADO):", { pass: rA.pass, status: rA.status, stages: `${rA.stagesComplete}/${rA.stagesTotal}` });
