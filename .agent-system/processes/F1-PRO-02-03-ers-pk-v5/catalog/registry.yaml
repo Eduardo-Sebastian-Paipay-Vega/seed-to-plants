@@ -1,0 +1,67 @@
+registry_version: "1.0.0"
+updated_at: "2026-12-26"
+ecosistema: "DDS/F1 — F1-PRO-02 (ERS) ⇄ F1-PRO-03 (auditoría) → F1-ART-03 PK-V5"
+generado_por: "dds-creador-skills-subagentes (DDS-GEN-001 v1.0.0)"
+
+orchestrator:
+  id: "AGT-CORE-ORCHESTRATOR-001"
+  definition: "orchestrator/ORQUESTADOR.md"
+  skills: ["ers-loop-y-empaquetado", "ers-auditoria-f1-03"]
+
+skills:
+  - name: "ers-lista-v4-normalizada"
+    id: "SKL-ERS-V4-001"
+    path: "skills/ers-lista-v4-normalizada/SKILL.md"
+    needs: ["NEC-02"]
+    used_by: ["AGT-ERS-INVENTORY-001"]
+    status: "active"
+  - name: "ers-especificacion-rf"
+    id: "SKL-ERS-SPEC-001"
+    path: "skills/ers-especificacion-rf/SKILL.md"
+    needs: ["NEC-03"]
+    used_by: ["AGT-ERS-SPEC-001"]
+    depends_on: ["ers-auditoria-f1-03"]
+    status: "active"
+  - name: "ers-auditoria-f1-03"
+    id: "SKL-ERS-AUD-001"
+    path: "skills/ers-auditoria-f1-03/SKILL.md"
+    tools: ["skills/ers-auditoria-f1-03/scripts/ers_check.py"]
+    needs: ["NEC-05", "NEC-06"]
+    used_by: ["AGT-ERS-SPEC-001", "AGT-ERS-AUDIT-001", "AGT-CORE-ORCHESTRATOR-001"]
+    status: "active"
+  - name: "ers-loop-y-empaquetado"
+    id: "SKL-ERS-LOOP-001"
+    path: "skills/ers-loop-y-empaquetado/SKILL.md"
+    tools: ["skills/ers-loop-y-empaquetado/scripts/cola_loop.py", "skills/ers-loop-y-empaquetado/scripts/empaquetar_pk_v5.py"]
+    needs: ["NEC-04", "NEC-07"]
+    used_by: ["AGT-CORE-ORCHESTRATOR-001"]
+    status: "active"
+
+agents:
+  - id: "AGT-ERS-INVENTORY-001"
+    name: "Normalizador de Lista V4"
+    definition: "agents/AGT-ERS-INVENTORY-001/agent.yaml"
+    instructions: "agents/AGT-ERS-INVENTORY-001/instructions.md"
+    adapter_claude_code: "adapters/claude-code/agents/ers-normalizador-v4.md"
+    mode: "write_scoped"
+    skills: ["ers-lista-v4-normalizada"]
+    status: "testing"
+    owner: "AGT-CORE-ORCHESTRATOR-001"
+  - id: "AGT-ERS-SPEC-001"
+    name: "Especificador de RF (F1-PRO-02)"
+    definition: "agents/AGT-ERS-SPEC-001/agent.yaml"
+    instructions: "agents/AGT-ERS-SPEC-001/instructions.md"
+    adapter_claude_code: "adapters/claude-code/agents/ers-especificador.md"
+    mode: "write_scoped"
+    skills: ["ers-especificacion-rf", "ers-auditoria-f1-03"]
+    status: "testing"
+    owner: "AGT-CORE-ORCHESTRATOR-001"
+  - id: "AGT-ERS-AUDIT-001"
+    name: "Auditor de ERS (F1-PRO-03)"
+    definition: "agents/AGT-ERS-AUDIT-001/agent.yaml"
+    instructions: "agents/AGT-ERS-AUDIT-001/instructions.md"
+    adapter_claude_code: "adapters/claude-code/agents/ers-auditor-f1-03.md"
+    mode: "review_only"
+    skills: ["ers-auditoria-f1-03"]
+    status: "testing"
+    owner: "AGT-CORE-ORCHESTRATOR-001"

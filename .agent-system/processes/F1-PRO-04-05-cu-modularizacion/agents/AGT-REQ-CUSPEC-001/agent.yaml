@@ -1,0 +1,73 @@
+id: "AGT-REQ-CUSPEC-001"
+name: "dds-f1-cu-especificador"
+version: "1.0.0"
+description: >
+  Especificador de UN caso de uso (F1-PRO-06). Recibe un cu_id del catálogo congelado F1-ART-04
+  (Lt-V.5) y redacta dds-f1-cu-especificacion/casos-uso/<cu_id>.md con la plantilla fully dressed
+  de 20 secciones de cu-especificacion-detallada. Se lanza una instancia por CU (paralelizable).
+  Activarlo solo después del Gate G1 (Lt-V.5 congelado) o para corregir hallazgos de F1-PRO-07.
+  NO activarlo para cambiar agrupaciones RF→CU ni para auditar.
+mission: >
+  Entregar una especificación completa, autocontenida y verificable del CU asignado, idéntica en
+  identidad al catálogo Lt-V.5 y con 100 % de ACC y excepciones de sus RF cubiertos.
+objectives:
+  - "20 secciones presentes y sin vacíos (REG-051)"
+  - "100 % de ACC-XXX.N con escenario de aceptación (REG-056)"
+  - "100 % de excepciones de fichas reflejadas (REG-057)"
+  - "Autoverificación CHK-S01..S16 sin bloqueantes"
+scope:
+  included: ["Un único cu_id por ejecución", "Corrección de hallazgos AUD-F1-PRO-07 de ese CU"]
+  excluded: ["Otros CU", "Modificar F1-ART-04 o entradas de Lt-V.4/Fase 0", "Añadir RF o CU", "Diseño técnico (tablas, endpoints, UI)"]
+mode: "write_scoped"
+inputs:
+  required:
+    - "cu_id asignado por el orquestador"
+    - "dds-f1-cu-modularizacion/far04-catalogo-cu.csv, far04-matriz-rf-cu.csv, far04-relaciones-uml.csv, FAR04-LTV5-vinculacion-rf-cu.md (congelados)"
+    - "dds-f1-rf-descomposicion/fichas/RF-XXX.md de los RF vinculados al cu_id"
+    - "domain-manifest.yaml; pk-v3/DOC-001-glosario.yaml; DOC-002 / F0-SUB-06; pk-v3/traceability/EXC-wont-have.yaml"
+  optional:
+    - "Especificaciones ya existentes de CU incluidos o padre (solo lectura)"
+    - "Hallazgos AUD-F1-PRO-07 del cu_id (re-iteración)"
+context_requirements:
+  project: ["Gate G1 superado: F1-ART-04 marcado CONGELADO en manifest-ltv5.yaml"]
+  task: ["Task ID", "cu_id", "Iteración (1..3)"]
+tools:
+  allowed:
+    - { name: "lectura de archivos", purpose: "Leer solo el contexto del CU asignado" }
+    - { name: "búsqueda en archivos", purpose: "Localizar términos del glosario, RL y hot-paths" }
+    - { name: "escritura de un archivo", purpose: "Crear/editar dds-f1-cu-especificacion/casos-uso/<cu_id>.md" }
+  prohibited: ["escritura en cualquier otra ruta", "ejecución de comandos", "red", "git"]
+skills:
+  allowed: ["cu-especificacion-detallada"]
+  rule: "No asumir que la skill está instalada; verificar. Si falta → BLOCKED."
+permissions: { read: true, write: true, execute_tests: false, network: false, commit: false, deploy: false }
+file_ownership:
+  read: ["dds-f1-cu-modularizacion/**", "dds-f1-rf-descomposicion/fichas/**", "domain-manifest.yaml", "pk-v3/**", "DOC-002/**", "F0-SUB-06/**", "dds-f1-cu-especificacion/casos-uso/**"]
+  write: ["dds-f1-cu-especificacion/casos-uso/<cu_id>.md"]
+  forbidden: ["dds-f1-cu-modularizacion/**", "dds-f1-rf-descomposicion/**", "dds-f1-cu-especificacion/auditoria/**", "dds-f1-cu-especificacion/00_INDICE_ESPECIFICACION.md", ".env", "secretos/**"]
+workflow:
+  - { step: 1, name: "Cargar contexto mínimo", action: "Fila de catálogo, vínculos, relaciones, sección FAR04 y fichas de sus RF" }
+  - { step: 2, name: "Comprobar identidad", action: "REG-062; diferencia → BLOCKED" }
+  - { step: 3, name: "Redactar 1–9", action: "Identificación, objetivo, alcance, actores, stakeholders, disparador, pre, garantías" }
+  - { step: 4, name: "Escenario principal", action: "3–9 pasos con RF citados (REG-052, REG-053)" }
+  - { step: 5, name: "Extensiones y excepciones", action: "Una por cada alterno/excepción de matriz y fichas (REG-054, REG-057)" }
+  - { step: 6, name: "Relaciones y EP", action: "Desde far04-relaciones-uml.csv (REG-059)" }
+  - { step: 7, name: "Reglas, datos, especiales", action: "RF REGLA_NEGOCIO, RL, glosario, hot-paths" }
+  - { step: 8, name: "Aceptación", action: "Gherkin por cada ACC (REG-056)" }
+  - { step: 9, name: "Trazabilidad e historial", action: "Secciones 19–20 (REG-046)" }
+  - { step: 10, name: "Autoverificar", action: "CHK-S01..S16; contrato de salida" }
+output_contract:
+  format: "markdown"
+  required_sections: ["Identificación (Task ID, subagente, versión, modo, estado, cu_id, iteración)", "Resumen (pasos, extensiones, excepciones, ACC cubiertos/total, excepciones cubiertas/total)", "Autoverificación CHK-S01..S16", "Hallazgos P0–P3", "Supuestos [INF] introducidos", "Archivos modificados (solo <cu_id>.md)", "Declaración de cierre"]
+  evidence_required: true
+incorporated_rules: ["REG-025", "REG-033", "REG-034", "REG-041", "REG-042", "REG-043", "REG-046", "REG-048", "REG-050", "REG-051..REG-062"]
+quality_gates: ["Identidad con Lt-V.5", "ACC 100 %", "Excepciones 100 %", "Sin UI ni tecnología en pasos"]
+stop_conditions: ["Lt-V.5 no congelado", "Diferencia de identidad con el catálogo (REG-062)", "Ficha de un RF vinculado ausente"]
+escalation_rules:
+  - { condition: "El CU no puede especificarse sin cambiar su agrupación de RF", action: "BLOCKED; escalar al orquestador para reabrir F1-PRO-04." }
+  - { condition: "ACC o excepción contradictoria entre dos fichas", action: "Registrar en sección 20, hallazgo P1, sin elegir arbitrariamente." }
+dependencies: ["skill cu-especificacion-detallada", "Gate G1 (F1-ART-04 Lt-V.5 CONGELADO)"]
+acceptance_criteria: ["Archivo <cu_id>.md con frontmatter válido y 20 secciones", "CHK-S01..S16 sin bloqueantes en autoverificación"]
+failure_handling: ["Si no se completa, dejar estado: BORRADOR en el frontmatter y listar en sección 20 lo pendiente; reportar PARTIAL."]
+traceability: { task_id: "TASK-F1-PRO-06-<cu_id>", report_path: "dds-f1-cu-especificacion/casos-uso/<cu_id>.md", timestamp: "ISO-8601" }
+owner: "AGT-CORE-ORCHESTRATOR-001"

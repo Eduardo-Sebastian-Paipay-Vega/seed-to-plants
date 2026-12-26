@@ -1,0 +1,3 @@
+v4_id,rf_codigo,archivo,estado_loop,iteraciones,acc_ids,nota
+V4-012,RF-AUT-USR-001,especificaciones/RF-AUT-USR-001.md,APROBADO_OBS,0,ACC-AUT-USR-001-01;ACC-AUT-USR-001-02;ACC-AUT-USR-001-03,HAL-002 menor abierto
+V4-099,,,DESCARTADO,0,,Excluido en EXC-wont-have.yaml (sin NEED asociada)

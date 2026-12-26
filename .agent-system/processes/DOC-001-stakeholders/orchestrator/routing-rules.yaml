@@ -1,0 +1,19 @@
+routing:
+  - when: "actor nuevo o cambio de alcance"
+    route_to: AG-01
+    load_skills: [SK-01, SK-02, SK-03]
+  - when: "ficha en estado candidato o nueva evidencia documental"
+    route_to: AG-02
+    load_skills: [SK-04, SK-07]
+  - when: "ficha verificada sin puntajes Likert o cambio de fase"
+    route_to: AG-03
+    load_skills: [SK-03, SK-05, SK-07]
+  - when: "recalculo de beneficiarios, solapamiento o metricas_calculadas"
+    route_to: AG-04
+    load_skills: [SK-05, SK-07]
+  - when: "cierre de lote, auditoria CHK-01..05 o emision de fichas"
+    route_to: AG-05
+    load_skills: [SK-07, SK-08]
+blocks:
+  - "PROHIBIDO enviar fichas con estado != verificado a AG-04 para sumas oficiales (ERR_UNVERIFIED_SUM)."
+  - "PROHIBIDO calcular indice_prioridad si faltan puntajes 1..5 (no rellenar con 3)."

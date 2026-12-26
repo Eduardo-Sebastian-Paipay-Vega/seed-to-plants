@@ -1,0 +1,62 @@
+registry_version: "1.0.0"
+updated_at: "2026-12-26"
+ecosistema: "DDS/F1 — Descomposición de RF (una ficha .md por RF)"
+generado_por: "dds-creador-skills-subagentes (DDS-GEN-001 v1.0.0)"
+
+orchestrator:
+  id: "AGT-CORE-ORCHESTRATOR-001"
+  definition: "orchestrator/ORQUESTADOR.md"
+
+skills:
+  - name: "rf-inventario-canonico"
+    id: "SKL-RF-INV-001"
+    path: "skills/rf-inventario-canonico/SKILL.md"
+    needs: ["NEC-02", "NEC-07"]
+    used_by: ["AGT-REQ-INVENTORY-001"]
+    status: "active"
+  - name: "rf-descomposicion-atomica"
+    id: "SKL-RF-DECOMP-001"
+    path: "skills/rf-descomposicion-atomica/SKILL.md"
+    needs: ["NEC-03", "NEC-04", "NEC-07"]
+    used_by: ["AGT-REQ-DECOMP-001"]
+    depends_on: ["rf-calidad-g-rf"]
+    status: "active"
+  - name: "rf-calidad-g-rf"
+    id: "SKL-RF-QUAL-001"
+    path: "skills/rf-calidad-g-rf/SKILL.md"
+    tools: ["skills/rf-calidad-g-rf/scripts/validar_fichas.py"]
+    needs: ["NEC-04", "NEC-05"]
+    used_by: ["AGT-REQ-DECOMP-001", "AGT-REQ-QA-001", "AGT-CORE-ORCHESTRATOR-001"]
+    status: "active"
+
+agents:
+  - id: "AGT-REQ-INVENTORY-001"
+    name: "Inventariador canónico de RF"
+    definition: "agents/AGT-REQ-INVENTORY-001/agent.yaml"
+    instructions: "agents/AGT-REQ-INVENTORY-001/instructions.md"
+    adapter_claude_code: "adapters/claude-code/agents/rf-inventariador.md"
+    mode: "write_scoped"
+    skills: ["rf-inventario-canonico"]
+    domains: ["requirements", "inventory"]
+    status: "testing"
+    owner: "AGT-CORE-ORCHESTRATOR-001"
+  - id: "AGT-REQ-DECOMP-001"
+    name: "Descomponedor de RF"
+    definition: "agents/AGT-REQ-DECOMP-001/agent.yaml"
+    instructions: "agents/AGT-REQ-DECOMP-001/instructions.md"
+    adapter_claude_code: "adapters/claude-code/agents/rf-descomponedor.md"
+    mode: "write_scoped"
+    skills: ["rf-descomposicion-atomica", "rf-calidad-g-rf"]
+    domains: ["requirements", "decomposition"]
+    status: "testing"
+    owner: "AGT-CORE-ORCHESTRATOR-001"
+  - id: "AGT-REQ-QA-001"
+    name: "Auditor G-RF de descomposición"
+    definition: "agents/AGT-REQ-QA-001/agent.yaml"
+    instructions: "agents/AGT-REQ-QA-001/instructions.md"
+    adapter_claude_code: "adapters/claude-code/agents/rf-auditor-g-rf.md"
+    mode: "review_only"
+    skills: ["rf-calidad-g-rf"]
+    domains: ["requirements", "quality"]
+    status: "testing"
+    owner: "AGT-CORE-ORCHESTRATOR-001"

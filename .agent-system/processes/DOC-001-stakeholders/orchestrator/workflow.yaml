@@ -1,0 +1,9 @@
+workflow: DOC-001-stakeholders
+version: "1.0.0"
+steps:
+  - { id: S1, agent: AG-01, output: "candidates.yaml", next: S2 }
+  - { id: S2, agent: AG-02, output: "verified.yaml", gate: G_EVIDENCIA, on_fail: "solicitar_pendientes -> S2", next: S3 }
+  - { id: S3, agent: AG-03, requires_state: "verificado", output: "parameterized.yaml", next: S4 }
+  - { id: S4, agent: AG-04, requires_state: "verificado", output: "calculated.yaml", next: S5 }
+  - { id: S5, agent: AG-05, output: "audit-report.md", gate: G_AUDITORIA_CHK, on_fail: "registrar_desviaciones -> S3", next: S6 }
+  - { id: S6, agent: AG-00, output: "outputs/registro-maestro/* + outputs/fichas/* + outputs/handoff.yaml", state: "DOC001_APROBADO" }

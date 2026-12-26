@@ -1,0 +1,3 @@
+v4_id,titulo,estado,rf_codigos,mod,sub,fuente_ruta,need_ids,actores,pendiente_validacion,justificacion_descarte
+V4-012,Control de acceso al portal operativo,incluido,RF-AUT-USR-001,AUT,USR,estandar-NDF-F1-02-03#5,NEED-012,Usuario Registrado;Servicio de Identidad,no,
+V4-099,Modo oscuro,descartado,,,,pk-v3/EXC-wont-have.yaml,,,no,Excluido en EXC-wont-have.yaml (sin NEED asociada)

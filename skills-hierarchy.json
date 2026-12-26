@@ -1,5 +1,6 @@
 {
   "version": "1.0.0",
+  "taxonomyVersion": "1.0.0",
   "standards": [
     "ISO/IEC/IEEE 29148:2018",
     "ISO/IEC/IEEE 15288:2023",
@@ -49,121 +50,1253 @@
       "id": "E0",
       "name": "Orquestación y Contexto Transversal",
       "cycle": "TRANSVERSAL",
-      "deliverables": ["toolkit.config.json", "docs/pt/loop-state.json"]
+      "deliverables": [
+        "toolkit.config.json",
+        "docs/pt/loop-state.json"
+      ]
     },
     {
       "id": "E1",
       "name": "Estrategia y Operación Global (BRS + ConOps + Glosario)",
       "cycle": "MACRO",
-      "deliverables": ["docs/requirements/00-governance/glossary.json", "docs/requirements/01-business/brs.md", "docs/requirements/01-business/scope-constraints.json", "docs/requirements/01-business/conops.md", "docs/requirements/01-business/context-map.mmd", "PROJECT_PLAYBOOK.md"]
+      "deliverables": [
+        "docs/requirements/00-governance/glossary.json",
+        "docs/requirements/01-business/brs.md",
+        "docs/requirements/01-business/scope-constraints.json",
+        "docs/requirements/01-business/conops.md",
+        "docs/requirements/01-business/context-map.mmd",
+        "PROJECT_PLAYBOOK.md"
+      ]
     },
     {
       "id": "E2",
       "name": "Necesidades y Escenarios de Uso (StRS + OpsCon)",
       "cycle": "MESO",
-      "deliverables": ["docs/requirements/02-operational/stakeholders.csv", "docs/requirements/02-operational/strs-rules.md", "docs/requirements/02-operational/opscon/ESC-XXX.md", "docs/requerimientos/01_informacion_adicional.csv", "docs/requerimientos/02_catalogo_requerimientos.csv", "docs/requerimientos/03_criterios_aceptacion.csv", "SCR-XXX"]
+      "deliverables": [
+        "docs/requirements/02-operational/stakeholders.csv",
+        "docs/requirements/02-operational/strs-rules.md",
+        "docs/requirements/02-operational/opscon/ESC-XXX.md",
+        "docs/requerimientos/01_informacion_adicional.csv",
+        "docs/requerimientos/02_catalogo_requerimientos.csv",
+        "docs/requerimientos/03_criterios_aceptacion.csv",
+        "SCR-XXX"
+      ]
     },
     {
       "id": "E3",
       "name": "Especificación del Sistema Integrado (SyRS — consolidable en software puro)",
       "cycle": "MACRO",
-      "deliverables": ["docs/requirements/03-system-software/syrs.md", "docs/requirements/03-system-software/system-interfaces.yaml", "INFRA_AS_IS.md", "INFRA_TO_BE.md", "docs/cloudflare/*.md"]
+      "deliverables": [
+        "docs/requirements/03-system-software/syrs.md",
+        "docs/requirements/03-system-software/system-interfaces.yaml",
+        "INFRA_AS_IS.md",
+        "INFRA_TO_BE.md",
+        "docs/cloudflare/*.md"
+      ]
     },
     {
       "id": "E4",
       "name": "Requisitos de Software, Calidad (SRS + ISO/IEC 25010:2023) y Contratos",
       "cycle": "MESO",
-      "deliverables": ["docs/requirements/03-system-software/index.md", "docs/requirements/03-system-software/rf-catalog.json", "docs/requirements/03-system-software/rf/RF-XXX.md", "docs/requirements/03-system-software/rnf-iso25010.json", "routes-map.json", "DICCIONARIO_BD.md", "design-tokens.json"]
+      "deliverables": [
+        "docs/requirements/03-system-software/index.md",
+        "docs/requirements/03-system-software/rf-catalog.json",
+        "docs/requirements/03-system-software/rf/RF-XXX.md",
+        "docs/requirements/03-system-software/rnf-iso25010.json",
+        "routes-map.json",
+        "DICCIONARIO_BD.md",
+        "design-tokens.json"
+      ]
     },
     {
       "id": "E5",
       "name": "Trazabilidad Bidireccional e Inspección (RTM + Auditoría ISO 29148)",
       "cycle": "MESO",
-      "deliverables": ["docs/requirements/04-verification/rtm.csv", "docs/requirements/04-verification/features/RF-XXX.feature", "docs/requisitos/05-RTM.json", "APPSEC_BASELINE.md", "QA_STRATEGY.md"]
+      "deliverables": [
+        "docs/requirements/04-verification/rtm.csv",
+        "docs/requirements/04-verification/features/RF-XXX.feature",
+        "docs/requisitos/05-RTM.json",
+        "APPSEC_BASELINE.md",
+        "QA_STRATEGY.md"
+      ]
     },
     {
       "id": "E6",
       "name": "Línea Base (Requirements Baseline) y Construcción Controlada",
       "cycle": "MESO/MICRO",
-      "deliverables": ["docs/requirements/00-governance/baseline.json", "docs/requirements/00-governance/CHANGELOG-REQ.md", "docs/deliverables/phase-1.1/*.docx", "BACKEND_ARCHITECTURE.md", "Código Real"]
+      "deliverables": [
+        "docs/requirements/00-governance/baseline.json",
+        "docs/requirements/00-governance/CHANGELOG-REQ.md",
+        "docs/deliverables/phase-1.1/*.docx",
+        "BACKEND_ARCHITECTURE.md",
+        "Código Real"
+      ]
     },
     {
       "id": "E7",
       "name": "Bucle Cíclico de Retroalimentación, Despliegue y Evolución",
       "cycle": "MICRO/MESO/MACRO",
-      "deliverables": ["CHG-XXXX", "CHANGELOG_INTERNO.md", "docs/arquitectura/*", "Guías y Manuales"]
+      "deliverables": [
+        "CHG-XXXX",
+        "CHANGELOG_INTERNO.md",
+        "docs/arquitectura/*",
+        "Guías y Manuales"
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "id": "L0",
+      "name": "Kernel y Orquestación",
+      "submodules": [
+        {
+          "id": "L0.1",
+          "name": "Bootstrap y Configuración"
+        },
+        {
+          "id": "L0.2",
+          "name": "Orquestador Táctico y SDD",
+          "externalRefs": [
+            "external/spec-kit",
+            "external/openspec"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L1",
+      "name": "Estrategia y Especificación",
+      "submodules": [
+        {
+          "id": "L1.1",
+          "name": "Onboarding y Planificación"
+        },
+        {
+          "id": "L1.2",
+          "name": "Cadena Normativa ISO 29148"
+        },
+        {
+          "id": "L1.3",
+          "name": "Catálogos y Entregables Req."
+        }
+      ]
+    },
+    {
+      "id": "L2",
+      "name": "Contratos, Datos e Infra",
+      "submodules": [
+        {
+          "id": "L2.1",
+          "name": "Arquitectura de Rutas"
+        },
+        {
+          "id": "L2.2",
+          "name": "Gobernanza y Soporte BD"
+        },
+        {
+          "id": "L2.3",
+          "name": "Infraestructura y Cloud",
+          "externalRefs": [
+            "external/cloudflare-skills (25 skills read-only)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L3",
+      "name": "Sistema de Diseño (D0–D6)",
+      "submodules": [
+        {
+          "id": "L3.1",
+          "name": "Pipeline de Diseño D0–D5"
+        },
+        {
+          "id": "L3.2",
+          "name": "Migración de Tokens D6"
+        }
+      ]
+    },
+    {
+      "id": "L4",
+      "name": "Construcción de Producto",
+      "submodules": [
+        {
+          "id": "L4.1",
+          "name": "Ingeniería Backend"
+        },
+        {
+          "id": "L4.2",
+          "name": "Pipeline SDD Pantallas UI"
+        },
+        {
+          "id": "L4.3",
+          "name": "Especialistas UI y Motion"
+        },
+        {
+          "id": "L4.4",
+          "name": "Micro-Patrones UI"
+        },
+        {
+          "id": "L4.5",
+          "name": "Web Pública, Landing y SEO"
+        }
+      ]
+    },
+    {
+      "id": "L5",
+      "name": "Calidad, Gobierno y Ops",
+      "submodules": [
+        {
+          "id": "L5.1",
+          "name": "Seguridad, QA y Anti-Mock"
+        },
+        {
+          "id": "L5.2",
+          "name": "Gobierno de Cambios y Contexto"
+        },
+        {
+          "id": "L5.3",
+          "name": "Documentación y Reportes"
+        },
+        {
+          "id": "L5.4",
+          "name": "Git y Operaciones Staging"
+        }
+      ]
     }
   ],
   "externalReferences": {
-    "installableSkills": "external/cloudflare-skills (24 skills oficiales read-only)",
-    "sddTemplates": ["external/spec-kit", "external/openspec"]
+    "installableSkills": "external/cloudflare-skills (25 skills oficiales read-only)",
+    "sddTemplates": [
+      "external/spec-kit",
+      "external/openspec"
+    ]
   },
   "skills": [
-    { "name": "pt", "stage": "E0", "tier": "core", "cycle": "TRANSVERSAL" },
-    { "name": "iniciar-toolkit", "stage": "E0", "tier": "core", "cycle": "TRANSVERSAL" },
-
-    { "name": "spec-brs", "stage": "E1", "tier": "core", "cycle": "MACRO" },
-    { "name": "spec-conops", "stage": "E1", "tier": "core", "cycle": "MACRO" },
-    { "name": "repo-playbook", "stage": "E1", "tier": "core", "cycle": "MACRO" },
-    { "name": "crear-plan-maestro", "stage": "E1", "tier": "core", "cycle": "MACRO" },
-
-    { "name": "spec-opscon", "stage": "E2", "tier": "core", "cycle": "MESO" },
-    { "name": "spec-strs", "stage": "E2", "tier": "core", "cycle": "MESO" },
-    { "name": "generador-requerimientos-csv", "stage": "E2", "tier": "core", "cycle": "MESO" },
-    { "name": "screen-spec-architect", "stage": "E2", "tier": "core", "cycle": "MESO" },
-
-    { "name": "spec-syrs", "stage": "E3", "tier": "core", "cycle": "MACRO" },
-    { "name": "infra-as-is-to-be", "stage": "E3", "tier": "core", "cycle": "MACRO" },
-    { "name": "cl-flare", "stage": "E3", "tier": "core", "cycle": "MACRO" },
-
-    { "name": "spec-srs", "stage": "E4", "tier": "core", "cycle": "MESO" },
-    { "name": "routes-architect", "stage": "E4", "tier": "core", "cycle": "MESO" },
-    { "name": "db-guardian", "stage": "E4", "tier": "core", "cycle": "MESO" },
-    { "name": "support-db", "stage": "E4", "tier": "specialist", "cycle": "MESO" },
-    { "name": "diccionario-datos", "stage": "E4", "tier": "specialist", "cycle": "MESO" },
-    { "name": "design-tokens-source", "stage": "E4", "tier": "core", "cycle": "MESO" },
-    { "name": "design-discovery", "stage": "E4", "tier": "specialist", "cycle": "MESO" },
-    { "name": "dark-theme-architect", "stage": "E4", "tier": "specialist", "cycle": "MESO" },
-    { "name": "component-token-mapper", "stage": "E4", "tier": "core", "cycle": "MESO" },
-    { "name": "design-system-docs", "stage": "E4", "tier": "specialist", "cycle": "MESO" },
-    { "name": "design-orchestrator", "stage": "E4", "tier": "core", "cycle": "MESO" },
-    { "name": "screen-designer-sdd", "stage": "E4", "tier": "core", "cycle": "MESO" },
-
-    { "name": "appsec-engineering", "stage": "E5", "tier": "core", "cycle": "MESO" },
-    { "name": "engineering-qa", "stage": "E5", "tier": "core", "cycle": "MESO" },
-    { "name": "mock-free-audit", "stage": "E5", "tier": "core", "cycle": "MICRO" },
-
-    { "name": "spec-deliverables-docx", "stage": "E6", "tier": "core", "cycle": "MESO" },
-    { "name": "backend-architect", "stage": "E6", "tier": "core", "cycle": "MICRO" },
-    { "name": "screen-builder-sdd", "stage": "E6", "tier": "core", "cycle": "MICRO" },
-    { "name": "token-codemod", "stage": "E6", "tier": "core", "cycle": "MICRO" },
-    { "name": "system-state-screens", "stage": "E6", "tier": "core", "cycle": "MICRO" },
-    { "name": "enterprise-sidebar", "stage": "E6", "tier": "specialist", "cycle": "MICRO" },
-    { "name": "motion-design-engineer", "stage": "E6", "tier": "specialist", "cycle": "MICRO" },
-    { "name": "frontend-standards", "stage": "E6", "tier": "specialist", "cycle": "MICRO" },
-    { "name": "frontend-review", "stage": "E6", "tier": "specialist", "cycle": "MICRO" },
-    { "name": "responsividad", "stage": "E6", "tier": "micro-pattern", "cycle": "MICRO" },
-    { "name": "mejorar-vista-fija", "stage": "E6", "tier": "micro-pattern", "cycle": "MICRO" },
-    { "name": "tabla-orden-dinamico", "stage": "E6", "tier": "micro-pattern", "cycle": "MICRO" },
-    { "name": "resaltar-fila-abierta", "stage": "E6", "tier": "micro-pattern", "cycle": "MICRO" },
-    { "name": "website-landing-cloner", "stage": "E6", "tier": "core", "cycle": "MESO" },
-    { "name": "landing-design-guardian", "stage": "E6", "tier": "core", "cycle": "MESO" },
-    { "name": "busqueda", "stage": "E6", "tier": "core", "cycle": "MESO" },
-    { "name": "landing-page-optimization-engineering", "stage": "E6", "tier": "core", "cycle": "MESO" },
-    { "name": "landing-uniformizar", "stage": "E6", "tier": "wrapper", "cycle": "MICRO" },
-    { "name": "landing-recopilar", "stage": "E6", "tier": "wrapper", "cycle": "MICRO" },
-    { "name": "landing-auditar", "stage": "E6", "tier": "wrapper", "cycle": "MICRO" },
-    { "name": "landing-aplicar", "stage": "E6", "tier": "wrapper", "cycle": "MICRO" },
-    { "name": "landing-verificar", "stage": "E6", "tier": "wrapper", "cycle": "MICRO" },
-    { "name": "landing-actualizar", "stage": "E6", "tier": "wrapper", "cycle": "MICRO" },
-
-    { "name": "change-governance", "stage": "E7", "tier": "core", "cycle": "MICRO" },
-    { "name": "actualizar-contexto", "stage": "E7", "tier": "core", "cycle": "MICRO" },
-    { "name": "crear-guia-tecnica", "stage": "E7", "tier": "specialist", "cycle": "MESO" },
-    { "name": "crear-manual-usuario", "stage": "E7", "tier": "specialist", "cycle": "MESO" },
-    { "name": "reporte-semanal-resumen", "stage": "E7", "tier": "specialist", "cycle": "MICRO" },
-    { "name": "resolver-conflicto-merge", "stage": "E7", "tier": "specialist", "cycle": "MICRO" },
-    { "name": "update-main-staging", "stage": "E7", "tier": "specialist", "cycle": "MESO" },
-    { "name": "diagnostico-staging", "stage": "E7", "tier": "specialist", "cycle": "MICRO" }
+    {
+      "name": "pt",
+      "stage": "E0",
+      "tier": "core",
+      "cycle": "TRANSVERSAL",
+      "layer": "L0",
+      "layer_name": "Kernel y Orquestación",
+      "submodule": "L0.2",
+      "submodule_name": "Orquestador Táctico y SDD",
+      "tags": [
+        "l0",
+        "l0.2",
+        "core",
+        "e0",
+        "transversal",
+        "orchestrator-sdd"
+      ]
+    },
+    {
+      "name": "iniciar-toolkit",
+      "stage": "E0",
+      "tier": "core",
+      "cycle": "TRANSVERSAL",
+      "layer": "L0",
+      "layer_name": "Kernel y Orquestación",
+      "submodule": "L0.1",
+      "submodule_name": "Bootstrap y Configuración",
+      "tags": [
+        "l0",
+        "l0.1",
+        "core",
+        "e0",
+        "transversal"
+      ]
+    },
+    {
+      "name": "spec-brs",
+      "stage": "E1",
+      "tier": "core",
+      "cycle": "MACRO",
+      "layer": "L1",
+      "layer_name": "Estrategia y Especificación",
+      "submodule": "L1.2",
+      "submodule_name": "Cadena Normativa ISO 29148",
+      "tags": [
+        "l1",
+        "l1.2",
+        "core",
+        "e1",
+        "macro",
+        "iso-29148"
+      ]
+    },
+    {
+      "name": "spec-conops",
+      "stage": "E1",
+      "tier": "core",
+      "cycle": "MACRO",
+      "layer": "L1",
+      "layer_name": "Estrategia y Especificación",
+      "submodule": "L1.2",
+      "submodule_name": "Cadena Normativa ISO 29148",
+      "tags": [
+        "l1",
+        "l1.2",
+        "core",
+        "e1",
+        "macro",
+        "iso-29148"
+      ]
+    },
+    {
+      "name": "repo-playbook",
+      "stage": "E1",
+      "tier": "core",
+      "cycle": "MACRO",
+      "layer": "L1",
+      "layer_name": "Estrategia y Especificación",
+      "submodule": "L1.1",
+      "submodule_name": "Onboarding y Planificación",
+      "tags": [
+        "l1",
+        "l1.1",
+        "core",
+        "e1",
+        "macro"
+      ]
+    },
+    {
+      "name": "crear-plan-maestro",
+      "stage": "E1",
+      "tier": "core",
+      "cycle": "MACRO",
+      "layer": "L1",
+      "layer_name": "Estrategia y Especificación",
+      "submodule": "L1.1",
+      "submodule_name": "Onboarding y Planificación",
+      "tags": [
+        "l1",
+        "l1.1",
+        "core",
+        "e1",
+        "macro"
+      ]
+    },
+    {
+      "name": "spec-opscon",
+      "stage": "E2",
+      "tier": "core",
+      "cycle": "MESO",
+      "layer": "L1",
+      "layer_name": "Estrategia y Especificación",
+      "submodule": "L1.2",
+      "submodule_name": "Cadena Normativa ISO 29148",
+      "tags": [
+        "l1",
+        "l1.2",
+        "core",
+        "e2",
+        "meso",
+        "iso-29148"
+      ]
+    },
+    {
+      "name": "spec-strs",
+      "stage": "E2",
+      "tier": "core",
+      "cycle": "MESO",
+      "layer": "L1",
+      "layer_name": "Estrategia y Especificación",
+      "submodule": "L1.2",
+      "submodule_name": "Cadena Normativa ISO 29148",
+      "tags": [
+        "l1",
+        "l1.2",
+        "core",
+        "e2",
+        "meso",
+        "iso-29148"
+      ]
+    },
+    {
+      "name": "generador-requerimientos-csv",
+      "stage": "E2",
+      "tier": "core",
+      "cycle": "MESO",
+      "layer": "L1",
+      "layer_name": "Estrategia y Especificación",
+      "submodule": "L1.3",
+      "submodule_name": "Catálogos y Entregables Req.",
+      "tags": [
+        "l1",
+        "l1.3",
+        "core",
+        "e2",
+        "meso"
+      ]
+    },
+    {
+      "name": "screen-spec-architect",
+      "stage": "E2",
+      "tier": "core",
+      "cycle": "MESO",
+      "layer": "L4",
+      "layer_name": "Construcción de Producto",
+      "submodule": "L4.2",
+      "submodule_name": "Pipeline SDD Pantallas UI",
+      "tags": [
+        "l4",
+        "l4.2",
+        "core",
+        "e2",
+        "meso"
+      ]
+    },
+    {
+      "name": "spec-syrs",
+      "stage": "E3",
+      "tier": "core",
+      "cycle": "MACRO",
+      "layer": "L1",
+      "layer_name": "Estrategia y Especificación",
+      "submodule": "L1.2",
+      "submodule_name": "Cadena Normativa ISO 29148",
+      "tags": [
+        "l1",
+        "l1.2",
+        "core",
+        "e3",
+        "macro",
+        "iso-29148"
+      ]
+    },
+    {
+      "name": "infra-as-is-to-be",
+      "stage": "E3",
+      "tier": "core",
+      "cycle": "MACRO",
+      "layer": "L2",
+      "layer_name": "Contratos, Datos e Infra",
+      "submodule": "L2.3",
+      "submodule_name": "Infraestructura y Cloud",
+      "tags": [
+        "l2",
+        "l2.3",
+        "core",
+        "e3",
+        "macro"
+      ]
+    },
+    {
+      "name": "cl-flare",
+      "stage": "E3",
+      "tier": "core",
+      "cycle": "MACRO",
+      "layer": "L2",
+      "layer_name": "Contratos, Datos e Infra",
+      "submodule": "L2.3",
+      "submodule_name": "Infraestructura y Cloud",
+      "tags": [
+        "l2",
+        "l2.3",
+        "core",
+        "e3",
+        "macro",
+        "orchestrator-cloudflare"
+      ]
+    },
+    {
+      "name": "spec-srs",
+      "stage": "E4",
+      "tier": "core",
+      "cycle": "MESO",
+      "layer": "L1",
+      "layer_name": "Estrategia y Especificación",
+      "submodule": "L1.2",
+      "submodule_name": "Cadena Normativa ISO 29148",
+      "tags": [
+        "l1",
+        "l1.2",
+        "core",
+        "e4",
+        "meso",
+        "iso-29148"
+      ]
+    },
+    {
+      "name": "routes-architect",
+      "stage": "E4",
+      "tier": "core",
+      "cycle": "MESO",
+      "layer": "L2",
+      "layer_name": "Contratos, Datos e Infra",
+      "submodule": "L2.1",
+      "submodule_name": "Arquitectura de Rutas",
+      "tags": [
+        "l2",
+        "l2.1",
+        "core",
+        "e4",
+        "meso"
+      ]
+    },
+    {
+      "name": "db-guardian",
+      "stage": "E4",
+      "tier": "core",
+      "cycle": "MESO",
+      "layer": "L2",
+      "layer_name": "Contratos, Datos e Infra",
+      "submodule": "L2.2",
+      "submodule_name": "Gobernanza y Soporte BD",
+      "tags": [
+        "l2",
+        "l2.2",
+        "core",
+        "e4",
+        "meso"
+      ]
+    },
+    {
+      "name": "support-db",
+      "stage": "E4",
+      "tier": "specialist",
+      "cycle": "MESO",
+      "layer": "L2",
+      "layer_name": "Contratos, Datos e Infra",
+      "submodule": "L2.2",
+      "submodule_name": "Gobernanza y Soporte BD",
+      "tags": [
+        "l2",
+        "l2.2",
+        "specialist",
+        "e4",
+        "meso"
+      ]
+    },
+    {
+      "name": "diccionario-datos",
+      "stage": "E4",
+      "tier": "specialist",
+      "cycle": "MESO",
+      "layer": "L2",
+      "layer_name": "Contratos, Datos e Infra",
+      "submodule": "L2.2",
+      "submodule_name": "Gobernanza y Soporte BD",
+      "tags": [
+        "l2",
+        "l2.2",
+        "specialist",
+        "e4",
+        "meso"
+      ]
+    },
+    {
+      "name": "design-tokens-source",
+      "stage": "E4",
+      "tier": "core",
+      "cycle": "MESO",
+      "layer": "L3",
+      "layer_name": "Sistema de Diseño (D0–D6)",
+      "submodule": "L3.1",
+      "submodule_name": "Pipeline de Diseño D0–D5",
+      "tags": [
+        "l3",
+        "l3.1",
+        "core",
+        "e4",
+        "meso",
+        "design-layer"
+      ]
+    },
+    {
+      "name": "design-discovery",
+      "stage": "E4",
+      "tier": "specialist",
+      "cycle": "MESO",
+      "layer": "L3",
+      "layer_name": "Sistema de Diseño (D0–D6)",
+      "submodule": "L3.1",
+      "submodule_name": "Pipeline de Diseño D0–D5",
+      "tags": [
+        "l3",
+        "l3.1",
+        "specialist",
+        "e4",
+        "meso",
+        "design-layer"
+      ]
+    },
+    {
+      "name": "dark-theme-architect",
+      "stage": "E4",
+      "tier": "specialist",
+      "cycle": "MESO",
+      "layer": "L3",
+      "layer_name": "Sistema de Diseño (D0–D6)",
+      "submodule": "L3.1",
+      "submodule_name": "Pipeline de Diseño D0–D5",
+      "tags": [
+        "l3",
+        "l3.1",
+        "specialist",
+        "e4",
+        "meso",
+        "design-layer"
+      ]
+    },
+    {
+      "name": "component-token-mapper",
+      "stage": "E4",
+      "tier": "core",
+      "cycle": "MESO",
+      "layer": "L3",
+      "layer_name": "Sistema de Diseño (D0–D6)",
+      "submodule": "L3.1",
+      "submodule_name": "Pipeline de Diseño D0–D5",
+      "tags": [
+        "l3",
+        "l3.1",
+        "core",
+        "e4",
+        "meso",
+        "design-layer"
+      ]
+    },
+    {
+      "name": "design-system-docs",
+      "stage": "E4",
+      "tier": "specialist",
+      "cycle": "MESO",
+      "layer": "L3",
+      "layer_name": "Sistema de Diseño (D0–D6)",
+      "submodule": "L3.1",
+      "submodule_name": "Pipeline de Diseño D0–D5",
+      "tags": [
+        "l3",
+        "l3.1",
+        "specialist",
+        "e4",
+        "meso",
+        "design-layer"
+      ]
+    },
+    {
+      "name": "design-orchestrator",
+      "stage": "E4",
+      "tier": "core",
+      "cycle": "MESO",
+      "layer": "L3",
+      "layer_name": "Sistema de Diseño (D0–D6)",
+      "submodule": "L3.1",
+      "submodule_name": "Pipeline de Diseño D0–D5",
+      "tags": [
+        "l3",
+        "l3.1",
+        "core",
+        "e4",
+        "meso",
+        "design-layer"
+      ]
+    },
+    {
+      "name": "screen-designer-sdd",
+      "stage": "E4",
+      "tier": "core",
+      "cycle": "MESO",
+      "layer": "L4",
+      "layer_name": "Construcción de Producto",
+      "submodule": "L4.2",
+      "submodule_name": "Pipeline SDD Pantallas UI",
+      "tags": [
+        "l4",
+        "l4.2",
+        "core",
+        "e4",
+        "meso"
+      ]
+    },
+    {
+      "name": "appsec-engineering",
+      "stage": "E5",
+      "tier": "core",
+      "cycle": "MESO",
+      "layer": "L5",
+      "layer_name": "Calidad, Gobierno y Ops",
+      "submodule": "L5.1",
+      "submodule_name": "Seguridad, QA y Anti-Mock",
+      "tags": [
+        "l5",
+        "l5.1",
+        "core",
+        "e5",
+        "meso"
+      ]
+    },
+    {
+      "name": "engineering-qa",
+      "stage": "E5",
+      "tier": "core",
+      "cycle": "MESO",
+      "layer": "L5",
+      "layer_name": "Calidad, Gobierno y Ops",
+      "submodule": "L5.1",
+      "submodule_name": "Seguridad, QA y Anti-Mock",
+      "tags": [
+        "l5",
+        "l5.1",
+        "core",
+        "e5",
+        "meso"
+      ]
+    },
+    {
+      "name": "mock-free-audit",
+      "stage": "E5",
+      "tier": "core",
+      "cycle": "MICRO",
+      "layer": "L5",
+      "layer_name": "Calidad, Gobierno y Ops",
+      "submodule": "L5.1",
+      "submodule_name": "Seguridad, QA y Anti-Mock",
+      "tags": [
+        "l5",
+        "l5.1",
+        "core",
+        "e5",
+        "micro"
+      ]
+    },
+    {
+      "name": "spec-deliverables-docx",
+      "stage": "E6",
+      "tier": "core",
+      "cycle": "MESO",
+      "layer": "L1",
+      "layer_name": "Estrategia y Especificación",
+      "submodule": "L1.3",
+      "submodule_name": "Catálogos y Entregables Req.",
+      "tags": [
+        "l1",
+        "l1.3",
+        "core",
+        "e6",
+        "meso",
+        "docx-export"
+      ]
+    },
+    {
+      "name": "backend-architect",
+      "stage": "E6",
+      "tier": "core",
+      "cycle": "MICRO",
+      "layer": "L4",
+      "layer_name": "Construcción de Producto",
+      "submodule": "L4.1",
+      "submodule_name": "Ingeniería Backend",
+      "tags": [
+        "l4",
+        "l4.1",
+        "core",
+        "e6",
+        "micro"
+      ]
+    },
+    {
+      "name": "screen-builder-sdd",
+      "stage": "E6",
+      "tier": "core",
+      "cycle": "MICRO",
+      "layer": "L4",
+      "layer_name": "Construcción de Producto",
+      "submodule": "L4.2",
+      "submodule_name": "Pipeline SDD Pantallas UI",
+      "tags": [
+        "l4",
+        "l4.2",
+        "core",
+        "e6",
+        "micro"
+      ]
+    },
+    {
+      "name": "token-codemod",
+      "stage": "E6",
+      "tier": "core",
+      "cycle": "MICRO",
+      "layer": "L3",
+      "layer_name": "Sistema de Diseño (D0–D6)",
+      "submodule": "L3.2",
+      "submodule_name": "Migración de Tokens D6",
+      "tags": [
+        "l3",
+        "l3.2",
+        "core",
+        "e6",
+        "micro",
+        "design-layer"
+      ]
+    },
+    {
+      "name": "system-state-screens",
+      "stage": "E6",
+      "tier": "core",
+      "cycle": "MICRO",
+      "layer": "L4",
+      "layer_name": "Construcción de Producto",
+      "submodule": "L4.3",
+      "submodule_name": "Especialistas UI y Motion",
+      "tags": [
+        "l4",
+        "l4.3",
+        "core",
+        "e6",
+        "micro"
+      ]
+    },
+    {
+      "name": "enterprise-sidebar",
+      "stage": "E6",
+      "tier": "specialist",
+      "cycle": "MICRO",
+      "layer": "L4",
+      "layer_name": "Construcción de Producto",
+      "submodule": "L4.3",
+      "submodule_name": "Especialistas UI y Motion",
+      "tags": [
+        "l4",
+        "l4.3",
+        "specialist",
+        "e6",
+        "micro"
+      ]
+    },
+    {
+      "name": "motion-design-engineer",
+      "stage": "E6",
+      "tier": "specialist",
+      "cycle": "MICRO",
+      "layer": "L4",
+      "layer_name": "Construcción de Producto",
+      "submodule": "L4.3",
+      "submodule_name": "Especialistas UI y Motion",
+      "tags": [
+        "l4",
+        "l4.3",
+        "specialist",
+        "e6",
+        "micro"
+      ]
+    },
+    {
+      "name": "frontend-standards",
+      "stage": "E6",
+      "tier": "specialist",
+      "cycle": "MICRO",
+      "layer": "L4",
+      "layer_name": "Construcción de Producto",
+      "submodule": "L4.3",
+      "submodule_name": "Especialistas UI y Motion",
+      "tags": [
+        "l4",
+        "l4.3",
+        "specialist",
+        "e6",
+        "micro"
+      ]
+    },
+    {
+      "name": "frontend-review",
+      "stage": "E6",
+      "tier": "specialist",
+      "cycle": "MICRO",
+      "layer": "L4",
+      "layer_name": "Construcción de Producto",
+      "submodule": "L4.3",
+      "submodule_name": "Especialistas UI y Motion",
+      "tags": [
+        "l4",
+        "l4.3",
+        "specialist",
+        "e6",
+        "micro"
+      ]
+    },
+    {
+      "name": "responsividad",
+      "stage": "E6",
+      "tier": "micro-pattern",
+      "cycle": "MICRO",
+      "layer": "L4",
+      "layer_name": "Construcción de Producto",
+      "submodule": "L4.4",
+      "submodule_name": "Micro-Patrones UI",
+      "tags": [
+        "l4",
+        "l4.4",
+        "micro-pattern",
+        "e6",
+        "micro"
+      ]
+    },
+    {
+      "name": "mejorar-vista-fija",
+      "stage": "E6",
+      "tier": "micro-pattern",
+      "cycle": "MICRO",
+      "layer": "L4",
+      "layer_name": "Construcción de Producto",
+      "submodule": "L4.4",
+      "submodule_name": "Micro-Patrones UI",
+      "tags": [
+        "l4",
+        "l4.4",
+        "micro-pattern",
+        "e6",
+        "micro"
+      ]
+    },
+    {
+      "name": "tabla-orden-dinamico",
+      "stage": "E6",
+      "tier": "micro-pattern",
+      "cycle": "MICRO",
+      "layer": "L4",
+      "layer_name": "Construcción de Producto",
+      "submodule": "L4.4",
+      "submodule_name": "Micro-Patrones UI",
+      "tags": [
+        "l4",
+        "l4.4",
+        "micro-pattern",
+        "e6",
+        "micro"
+      ]
+    },
+    {
+      "name": "resaltar-fila-abierta",
+      "stage": "E6",
+      "tier": "micro-pattern",
+      "cycle": "MICRO",
+      "layer": "L4",
+      "layer_name": "Construcción de Producto",
+      "submodule": "L4.4",
+      "submodule_name": "Micro-Patrones UI",
+      "tags": [
+        "l4",
+        "l4.4",
+        "micro-pattern",
+        "e6",
+        "micro"
+      ]
+    },
+    {
+      "name": "website-landing-cloner",
+      "stage": "E6",
+      "tier": "core",
+      "cycle": "MESO",
+      "layer": "L4",
+      "layer_name": "Construcción de Producto",
+      "submodule": "L4.5",
+      "submodule_name": "Web Pública, Landing y SEO",
+      "tags": [
+        "l4",
+        "l4.5",
+        "core",
+        "e6",
+        "meso"
+      ]
+    },
+    {
+      "name": "landing-design-guardian",
+      "stage": "E6",
+      "tier": "core",
+      "cycle": "MESO",
+      "layer": "L4",
+      "layer_name": "Construcción de Producto",
+      "submodule": "L4.5",
+      "submodule_name": "Web Pública, Landing y SEO",
+      "tags": [
+        "l4",
+        "l4.5",
+        "core",
+        "e6",
+        "meso"
+      ]
+    },
+    {
+      "name": "busqueda",
+      "stage": "E6",
+      "tier": "core",
+      "cycle": "MESO",
+      "layer": "L4",
+      "layer_name": "Construcción de Producto",
+      "submodule": "L4.5",
+      "submodule_name": "Web Pública, Landing y SEO",
+      "tags": [
+        "l4",
+        "l4.5",
+        "core",
+        "e6",
+        "meso"
+      ]
+    },
+    {
+      "name": "landing-page-optimization-engineering",
+      "stage": "E6",
+      "tier": "core",
+      "cycle": "MESO",
+      "layer": "L4",
+      "layer_name": "Construcción de Producto",
+      "submodule": "L4.5",
+      "submodule_name": "Web Pública, Landing y SEO",
+      "tags": [
+        "l4",
+        "l4.5",
+        "core",
+        "e6",
+        "meso"
+      ]
+    },
+    {
+      "name": "landing-uniformizar",
+      "stage": "E6",
+      "tier": "wrapper",
+      "cycle": "MICRO",
+      "layer": "L4",
+      "layer_name": "Construcción de Producto",
+      "submodule": "L4.5",
+      "submodule_name": "Web Pública, Landing y SEO",
+      "tags": [
+        "l4",
+        "l4.5",
+        "wrapper",
+        "e6",
+        "micro",
+        "wrapper-landing"
+      ]
+    },
+    {
+      "name": "landing-recopilar",
+      "stage": "E6",
+      "tier": "wrapper",
+      "cycle": "MICRO",
+      "layer": "L4",
+      "layer_name": "Construcción de Producto",
+      "submodule": "L4.5",
+      "submodule_name": "Web Pública, Landing y SEO",
+      "tags": [
+        "l4",
+        "l4.5",
+        "wrapper",
+        "e6",
+        "micro",
+        "wrapper-landing"
+      ]
+    },
+    {
+      "name": "landing-auditar",
+      "stage": "E6",
+      "tier": "wrapper",
+      "cycle": "MICRO",
+      "layer": "L4",
+      "layer_name": "Construcción de Producto",
+      "submodule": "L4.5",
+      "submodule_name": "Web Pública, Landing y SEO",
+      "tags": [
+        "l4",
+        "l4.5",
+        "wrapper",
+        "e6",
+        "micro",
+        "wrapper-landing"
+      ]
+    },
+    {
+      "name": "landing-aplicar",
+      "stage": "E6",
+      "tier": "wrapper",
+      "cycle": "MICRO",
+      "layer": "L4",
+      "layer_name": "Construcción de Producto",
+      "submodule": "L4.5",
+      "submodule_name": "Web Pública, Landing y SEO",
+      "tags": [
+        "l4",
+        "l4.5",
+        "wrapper",
+        "e6",
+        "micro",
+        "wrapper-landing"
+      ]
+    },
+    {
+      "name": "landing-verificar",
+      "stage": "E6",
+      "tier": "wrapper",
+      "cycle": "MICRO",
+      "layer": "L4",
+      "layer_name": "Construcción de Producto",
+      "submodule": "L4.5",
+      "submodule_name": "Web Pública, Landing y SEO",
+      "tags": [
+        "l4",
+        "l4.5",
+        "wrapper",
+        "e6",
+        "micro",
+        "wrapper-landing"
+      ]
+    },
+    {
+      "name": "landing-actualizar",
+      "stage": "E6",
+      "tier": "wrapper",
+      "cycle": "MICRO",
+      "layer": "L4",
+      "layer_name": "Construcción de Producto",
+      "submodule": "L4.5",
+      "submodule_name": "Web Pública, Landing y SEO",
+      "tags": [
+        "l4",
+        "l4.5",
+        "wrapper",
+        "e6",
+        "micro",
+        "wrapper-landing"
+      ]
+    },
+    {
+      "name": "change-governance",
+      "stage": "E7",
+      "tier": "core",
+      "cycle": "MICRO",
+      "layer": "L5",
+      "layer_name": "Calidad, Gobierno y Ops",
+      "submodule": "L5.2",
+      "submodule_name": "Gobierno de Cambios y Contexto",
+      "tags": [
+        "l5",
+        "l5.2",
+        "core",
+        "e7",
+        "micro"
+      ]
+    },
+    {
+      "name": "actualizar-contexto",
+      "stage": "E7",
+      "tier": "core",
+      "cycle": "MICRO",
+      "layer": "L5",
+      "layer_name": "Calidad, Gobierno y Ops",
+      "submodule": "L5.2",
+      "submodule_name": "Gobierno de Cambios y Contexto",
+      "tags": [
+        "l5",
+        "l5.2",
+        "core",
+        "e7",
+        "micro"
+      ]
+    },
+    {
+      "name": "crear-guia-tecnica",
+      "stage": "E7",
+      "tier": "specialist",
+      "cycle": "MESO",
+      "layer": "L5",
+      "layer_name": "Calidad, Gobierno y Ops",
+      "submodule": "L5.3",
+      "submodule_name": "Documentación y Reportes",
+      "tags": [
+        "l5",
+        "l5.3",
+        "specialist",
+        "e7",
+        "meso"
+      ]
+    },
+    {
+      "name": "crear-manual-usuario",
+      "stage": "E7",
+      "tier": "specialist",
+      "cycle": "MESO",
+      "layer": "L5",
+      "layer_name": "Calidad, Gobierno y Ops",
+      "submodule": "L5.3",
+      "submodule_name": "Documentación y Reportes",
+      "tags": [
+        "l5",
+        "l5.3",
+        "specialist",
+        "e7",
+        "meso"
+      ]
+    },
+    {
+      "name": "reporte-semanal-resumen",
+      "stage": "E7",
+      "tier": "specialist",
+      "cycle": "MICRO",
+      "layer": "L5",
+      "layer_name": "Calidad, Gobierno y Ops",
+      "submodule": "L5.3",
+      "submodule_name": "Documentación y Reportes",
+      "tags": [
+        "l5",
+        "l5.3",
+        "specialist",
+        "e7",
+        "micro"
+      ]
+    },
+    {
+      "name": "resolver-conflicto-merge",
+      "stage": "E7",
+      "tier": "specialist",
+      "cycle": "MICRO",
+      "layer": "L5",
+      "layer_name": "Calidad, Gobierno y Ops",
+      "submodule": "L5.4",
+      "submodule_name": "Git y Operaciones Staging",
+      "tags": [
+        "l5",
+        "l5.4",
+        "specialist",
+        "e7",
+        "micro"
+      ]
+    },
+    {
+      "name": "update-main-staging",
+      "stage": "E7",
+      "tier": "specialist",
+      "cycle": "MESO",
+      "layer": "L5",
+      "layer_name": "Calidad, Gobierno y Ops",
+      "submodule": "L5.4",
+      "submodule_name": "Git y Operaciones Staging",
+      "tags": [
+        "l5",
+        "l5.4",
+        "specialist",
+        "e7",
+        "meso"
+      ]
+    },
+    {
+      "name": "diagnostico-staging",
+      "stage": "E7",
+      "tier": "specialist",
+      "cycle": "MICRO",
+      "layer": "L5",
+      "layer_name": "Calidad, Gobierno y Ops",
+      "submodule": "L5.4",
+      "submodule_name": "Git y Operaciones Staging",
+      "tags": [
+        "l5",
+        "l5.4",
+        "specialist",
+        "e7",
+        "micro"
+      ]
+    }
   ]
 }

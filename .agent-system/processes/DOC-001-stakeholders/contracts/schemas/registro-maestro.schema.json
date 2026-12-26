@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DOC-001 Registro Maestro de Stakeholders",
+  "type": "object",
+  "required": ["registro_maestro"],
+  "properties": {
+    "registro_maestro": {
+      "type": "object",
+      "required": ["proyecto_id", "nombre_proyecto", "estandar_base", "fecha_corte", "metricas_calculadas", "fichas_stakeholders"],
+      "properties": {
+        "proyecto_id": { "type": "string", "minLength": 1 },
+        "nombre_proyecto": { "type": "string", "minLength": 1 },
+        "estandar_base": { "type": "string" },
+        "fecha_corte": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "metricas_calculadas": {
+          "type": "object",
+          "required": ["stakeholders_totales", "personas_totales_alcance", "beneficiarios_directos", "beneficiarios_indirectos", "beneficiarios_totales", "tasa_verificacion_pct"],
+          "properties": {
+            "stakeholders_totales": { "type": "integer", "minimum": 0 },
+            "personas_totales_alcance": { "type": "integer", "minimum": 0 },
+            "beneficiarios_directos": { "type": "integer", "minimum": 0 },
+            "beneficiarios_indirectos": { "type": "integer", "minimum": 0 },
+            "beneficiarios_totales": { "type": "integer", "minimum": 0 },
+            "tasa_verificacion_pct": { "type": "number", "minimum": 0, "maximum": 100 }
+          }
+        },
+        "fichas_stakeholders": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["stakeholder_id", "identificacion", "verificacion", "parametrizacion", "beneficiario", "documentacion"],
+            "properties": {
+              "stakeholder_id": { "type": "string", "pattern": "^STK-[0-9]{3,5}$" },
+              "identificacion": {
+                "type": "object",
+                "required": ["nombre_canonico", "tipo_entidad", "ambito", "rol_proyecto"],
+                "properties": {
+                  "nombre_canonico": { "type": "string", "minLength": 3, "maxLength": 120 },
+                  "tipo_entidad": { "enum": ["persona_fisica", "grupo_homogeneo", "organizacion"] },
+                  "ambito": { "enum": ["interno", "externo"] },
+                  "rol_proyecto": { "enum": ["patrocinador", "cliente", "usuario_final", "regulador", "proveedor", "operador", "afectado"] }
+                }
+              },
+              "verificacion": {
+                "type": "object",
+                "required": ["metodo_verificacion", "estado_verificacion"],
+                "properties": {
+                  "metodo_verificacion": { "enum": ["acta_firmada", "organigrama_oficial", "padron_censo", "entrevista_validada", "contrato_convenio", "norma_legal"] },
+                  "evidencia_ref": { "type": "string", "maxLength": 200 },
+                  "estado_verificacion": { "enum": ["candidato", "verificado", "rechazado", "inactivo"] },
+                  "fecha_verificacion": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" }
+                }
+              },
+              "parametrizacion": {
+                "type": "object",
+                "required": ["poder_influencia", "interes_impacto", "legitimidad", "urgencia", "indice_prioridad", "cuadrante_mendelow"],
+                "properties": {
+                  "poder_influencia": { "type": "integer", "minimum": 1, "maximum": 5 },
+                  "interes_impacto": { "type": "integer", "minimum": 1, "maximum": 5 },
+                  "legitimidad": { "type": "integer", "minimum": 1, "maximum": 5 },
+                  "urgencia": { "type": "integer", "minimum": 1, "maximum": 5 },
+                  "indice_prioridad": { "type": "number", "minimum": 1, "maximum": 5 },
+                  "cuadrante_mendelow": { "enum": ["gestionar_de_cerca", "mantener_satisfecho", "mantener_informado", "monitorear"] }
+                }
+              },
+              "beneficiario": {
+                "type": "object",
+                "required": ["categoria_beneficiario", "cantidad_personas_bruta", "factor_solapamiento_pct", "cantidad_personas_neta"],
+                "properties": {
+                  "categoria_beneficiario": { "enum": ["beneficiario_directo", "beneficiario_indirecto", "no_beneficiario"] },
+                  "cantidad_personas_bruta": { "type": "integer", "minimum": 1 },
+                  "factor_solapamiento_pct": { "type": "number", "minimum": 0, "maximum": 100 },
+                  "cantidad_personas_neta": { "type": "integer", "minimum": 0 }
+                }
+              },
+              "documentacion": {
+                "type": "object",
+                "required": ["expectativas_clave", "criterios_exito"],
+                "properties": {
+                  "expectativas_clave": { "type": "array", "minItems": 1, "maxItems": 10, "items": { "type": "string" } },
+                  "criterios_exito": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+                  "requisitos_asociados": { "type": "array", "maxItems": 50, "items": { "type": "string" } }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

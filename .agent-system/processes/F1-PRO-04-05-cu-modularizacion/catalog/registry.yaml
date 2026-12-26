@@ -1,0 +1,16 @@
+registry_version: "1.0.0"
+updated_at: "2026-12-26"
+scope: "F1-SUB-02 · F1-PRO-04 → F1-PRO-07 (DDS Fase 1)"
+skills:
+  - { name: "cu-estandar-modularizacion", id: "SKL-F1-CU-001", path: "skills/cu-estandar-modularizacion/SKILL.md", tools: ["skills/cu-estandar-modularizacion/scripts/audit_far04.py"], needs: ["NEC-001", "NEC-002"], status: "active" }
+  - { name: "cu-modularizacion-rf", id: "SKL-F1-CU-002", path: "skills/cu-modularizacion-rf/SKILL.md", depends_on: ["cu-estandar-modularizacion"], needs: ["NEC-001"], status: "active" }
+  - { name: "cu-especificacion-detallada", id: "SKL-F1-CU-003", path: "skills/cu-especificacion-detallada/SKILL.md", needs: ["NEC-003", "NEC-004"], status: "active" }
+agents:
+  - { id: "AGT-REQ-CUMOD-001", process: "F1-PRO-04", definition: "agents/AGT-REQ-CUMOD-001/agent.yaml", adapter: "adapters/claude-code/agents/dds-f1-cu-modularizador.md", mode: "write_scoped", skills: ["cu-modularizacion-rf", "cu-estandar-modularizacion"], status: "testing", owner: "AGT-CORE-ORCHESTRATOR-001" }
+  - { id: "AGT-REQ-CUAUD-001", process: "F1-PRO-05", definition: "agents/AGT-REQ-CUAUD-001/agent.yaml", adapter: "adapters/claude-code/agents/dds-f1-cu-auditor-modularizacion.md", mode: "review_only", skills: ["cu-estandar-modularizacion"], status: "testing", owner: "AGT-CORE-ORCHESTRATOR-001" }
+  - { id: "AGT-REQ-CUSPEC-001", process: "F1-PRO-06 (provisional)", definition: "agents/AGT-REQ-CUSPEC-001/agent.yaml", adapter: "adapters/claude-code/agents/dds-f1-cu-especificador.md", mode: "write_scoped", skills: ["cu-especificacion-detallada"], status: "testing", owner: "AGT-CORE-ORCHESTRATOR-001" }
+  - { id: "AGT-REQ-CUSPECAUD-001", process: "F1-PRO-07 (provisional)", definition: "agents/AGT-REQ-CUSPECAUD-001/agent.yaml", adapter: "adapters/claude-code/agents/dds-f1-cu-auditor-especificacion.md", mode: "review_only", skills: ["cu-especificacion-detallada"], status: "testing", owner: "AGT-CORE-ORCHESTRATOR-001" }
+orchestrator: { id: "AGT-CORE-ORCHESTRATOR-001", path: "orchestrator/ORQUESTADOR.md" }
+outputs:
+  - { id: "F1-ART-04", version: "Lt-V.5", path: "dds-f1-cu-modularizacion/", producer: "F1-PRO-04", gate: "G1" }
+  - { id: "F1-ART-05", version: "Lt-V.6 (provisional)", path: "dds-f1-cu-especificacion/", producer: "F1-PRO-06", gate: "G2" }

@@ -1,0 +1,13 @@
+registro_maestro:
+  proyecto_id: ""
+  nombre_proyecto: ""
+  estandar_base: "PMBOK + ISO/IEC/IEEE 29148 + AA1000SES"
+  fecha_corte: "YYYY-MM-DD"
+  metricas_calculadas:
+    stakeholders_totales: 0
+    personas_totales_alcance: 0
+    beneficiarios_directos: 0
+    beneficiarios_indirectos: 0
+    beneficiarios_totales: 0
+    tasa_verificacion_pct: 0.0
+  fichas_stakeholders: []

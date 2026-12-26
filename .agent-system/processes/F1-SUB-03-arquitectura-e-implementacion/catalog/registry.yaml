@@ -1,0 +1,22 @@
+registry_version: "1.0.0"
+updated_at: "2026-12-26"
+ecosistema: "F1-SUB-03 (F1-PRO-07, F1-PRO-08, F1-PRO-09)"
+orchestrator: { id: "AGT-CORE-ORCHESTRATOR-001", definition: "orchestrator/ORQUESTADOR.md" }
+skills:
+  - { name: "fas002-estandar-monolito-hexagonal-go", path: "skills/fas002-estandar-monolito-hexagonal-go/SKILL.md", needs: ["NEC-02"], status: "active" }
+  - { name: "decision-lenguaje-go-first", path: "skills/decision-lenguaje-go-first/SKILL.md", needs: ["NEC-03"], status: "active" }
+  - { name: "decision-extraccion-microservicio", path: "skills/decision-extraccion-microservicio/SKILL.md", needs: ["NEC-07"], status: "active" }
+  - { name: "f1-sub03-contrato-y-trazabilidad", path: "skills/f1-sub03-contrato-y-trazabilidad/SKILL.md", needs: ["NEC-01", "NEC-09", "NEC-10"], status: "active",
+      tools: [ { id: "HER-01", path: "skills/f1-sub03-contrato-y-trazabilidad/scripts/f1sub03_check.py", subcommands: ["entradas", "g07", "g08", "g09"] } ] }
+  - { name: "f1-pro07-propuesta-go-first", path: "skills/f1-pro07-propuesta-go-first/SKILL.md", needs: ["NEC-04"], process: "F1-PRO-07", status: "active" }
+  - { name: "f1-pro08-plan-implementacion", path: "skills/f1-pro08-plan-implementacion/SKILL.md", needs: ["NEC-05"], process: "F1-PRO-08", status: "active" }
+  - { name: "f1-pro09-arquitectura", path: "skills/f1-pro09-arquitectura/SKILL.md", needs: ["NEC-06"], process: "F1-PRO-09", status: "active" }
+agents:
+  - { id: "AGT-F1-GOFIRST-GEN-001", definition: "agents/AGT-F1-GOFIRST-GEN-001/agent.yaml", adapter: "adapters/claude-code/agents/f1-gofirst-generador.md", mode: "write_scoped", process: "F1-PRO-07",
+      skills: ["f1-pro07-propuesta-go-first", "decision-lenguaje-go-first", "fas002-estandar-monolito-hexagonal-go", "f1-sub03-contrato-y-trazabilidad"], status: "testing", owner: "AGT-CORE-ORCHESTRATOR-001" }
+  - { id: "AGT-F1-IMPLAN-GEN-001", definition: "agents/AGT-F1-IMPLAN-GEN-001/agent.yaml", adapter: "adapters/claude-code/agents/f1-implementacion-planificador.md", mode: "write_scoped", process: "F1-PRO-08",
+      skills: ["f1-pro08-plan-implementacion", "fas002-estandar-monolito-hexagonal-go", "decision-lenguaje-go-first", "decision-extraccion-microservicio", "f1-sub03-contrato-y-trazabilidad"], status: "testing", owner: "AGT-CORE-ORCHESTRATOR-001" }
+  - { id: "AGT-F1-ARQ-GEN-001", definition: "agents/AGT-F1-ARQ-GEN-001/agent.yaml", adapter: "adapters/claude-code/agents/f1-arquitecto.md", mode: "write_scoped", process: "F1-PRO-09",
+      skills: ["f1-pro09-arquitectura", "fas002-estandar-monolito-hexagonal-go", "decision-lenguaje-go-first", "decision-extraccion-microservicio", "f1-sub03-contrato-y-trazabilidad"], status: "testing", owner: "AGT-CORE-ORCHESTRATOR-001" }
+  - { id: "AGT-F1-SUB03-AUDIT-001", definition: "agents/AGT-F1-SUB03-AUDIT-001/agent.yaml", adapter: "adapters/claude-code/agents/f1-sub03-auditor.md", mode: "review_only", process: "G-07, G-08, G-09",
+      skills: ["f1-pro07-propuesta-go-first", "f1-pro08-plan-implementacion", "f1-pro09-arquitectura", "fas002-estandar-monolito-hexagonal-go", "decision-lenguaje-go-first", "decision-extraccion-microservicio", "f1-sub03-contrato-y-trazabilidad"], status: "testing", owner: "AGT-CORE-ORCHESTRATOR-001" }

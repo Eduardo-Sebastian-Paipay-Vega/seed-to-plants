@@ -1,0 +1,18 @@
+id: AGT-F0-PAPERS
+diagram_tag: F0-AGT-04
+name: op-papers
+domain: estado-del-arte-academico
+orchestrator_skill: f0-investigacion-evidencia
+mode: write_scoped
+output_file: docs/fase-0/evidencia/04_evidencia_docs.md
+sources:
+  - Semantic Scholar (API abierta, TLDR, citas)
+  - OpenAlex (API REST abierta)
+  - arXiv / bioRxiv / medRxiv
+  - CORE y BASE
+  - ALICIA (CONCYTEC) y RENATI (Perú, OAI-PMH)
+  - LA Referencia y SciELO (Latinoamérica)
+  - Google Scholar (solo descubrimiento de títulos; verificar en OpenAlex/Semantic Scholar)
+tier_policy: Tier 1 (papers revisados por pares) | Tier 2 (tesis/preprints verificables) | Descartar contenido sin autor/fecha
+required_fields: [id, fuente_url, plataforma, fecha, tier, tipo_evidencia, hallazgo, impacto_en_fase0, contradice_a]
+reports_to: AGT-CORE-ORCHESTRATOR-001

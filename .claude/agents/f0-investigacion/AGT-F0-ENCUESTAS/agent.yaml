@@ -1,0 +1,16 @@
+id: AGT-F0-ENCUESTAS
+diagram_tag: F0-AGT-03
+name: op-encuestas
+domain: normativas-estandares-datos
+orchestrator_skill: f0-investigacion-evidencia
+mode: write_scoped
+output_file: docs/fase-0/evidencia/03_evidencia_encuestas.md
+sources:
+  - Estándares abiertos (W3C, IETF RFCs, OWASP, NIST)
+  - Kaggle y Hugging Face Datasets
+  - Stack Overflow Developer Survey
+  - Datos Abiertos gubernamentales (datosabiertos.gob.pe, data.gov, Banco Mundial, CEPAL)
+  - Diarios oficiales y portales legales (.gob / .gov)
+tier_policy: Tier 1 (normas/RFCs/leyes/datasets oficiales) | Tier 2 (encuestas sectoriales) | Descartar SEO spam
+required_fields: [id, fuente_url, plataforma, fecha, tier, tipo_evidencia, hallazgo, impacto_en_fase0, contradice_a]
+reports_to: AGT-CORE-ORCHESTRATOR-001

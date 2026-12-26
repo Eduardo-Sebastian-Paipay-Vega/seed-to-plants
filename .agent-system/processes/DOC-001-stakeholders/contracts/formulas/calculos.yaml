@@ -1,0 +1,21 @@
+pesos_indice_prioridad:
+  poder_influencia: 0.35 # [INFERIDO] PV-01
+  interes_impacto: 0.30  # [INFERIDO] PV-01
+  legitimidad: 0.20      # [INFERIDO] PV-01
+  urgencia: 0.15         # [INFERIDO] PV-01
+  suma_obligatoria: 1.00
+formulas:
+  indice_prioridad: "round(0.35*poder_influencia + 0.30*interes_impacto + 0.20*legitimidad + 0.15*urgencia, 2)"
+  cantidad_personas_neta: "round(cantidad_personas_bruta * (1 - factor_solapamiento_pct / 100))"
+  stakeholders_totales: "count(fichas where estado_verificacion == 'verificado')"
+  personas_totales_alcance: "sum(cantidad_personas_neta where estado_verificacion == 'verificado')"
+  beneficiarios_directos: "sum(cantidad_personas_neta where estado_verificacion == 'verificado' and categoria_beneficiario == 'beneficiario_directo')"
+  beneficiarios_indirectos: "sum(cantidad_personas_neta where estado_verificacion == 'verificado' and categoria_beneficiario == 'beneficiario_indirecto')"
+  beneficiarios_totales: "beneficiarios_directos + beneficiarios_indirectos"
+  nota_no_beneficiario: "R-03 y Caso A: no_beneficiario suma 0 en beneficiarios_totales (puede conservar neta=1 para personas_totales_alcance en persona_fisica)."
+  tasa_verificacion_pct: "round((stakeholders_totales / count(fichas where estado_verificacion != 'inactivo')) * 100, 2)"
+cuadrante_mendelow:
+  gestionar_de_cerca: "poder_influencia >= 3 and interes_impacto >= 3"
+  mantener_satisfecho: "poder_influencia >= 3 and interes_impacto < 3"
+  mantener_informado: "poder_influencia < 3 and interes_impacto >= 3"
+  monitorear: "poder_influencia < 3 and interes_impacto < 3"

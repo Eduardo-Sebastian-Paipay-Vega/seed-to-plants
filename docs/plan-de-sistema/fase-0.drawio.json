@@ -1,0 +1,982 @@
+{
+  "version": "33.0.9",
+  "data": "<mxfile host=\"app.diagrams.net\"><diagram id=\"flujo-integral-f1-f8\" name=\"Flujo Integral (F1-F8)\"><mxGraphModel dx=\"1200\" dy=\"1900\" grid=\"1\" gridSize=\"10\" guides=\"1\" tooltips=\"1\" connect=\"1\" arrows=\"1\" fold=\"1\" page=\"0\" pageScale=\"1\" pageWidth=\"1600\" pageHeight=\"1200\" math=\"0\" shadow=\"0\"><root><mxCell id=\"0\"/><mxCell id=\"1\" parent=\"0\"/><mxCell id=\"p1-1\" parent=\"1\" style=\"ellipse;whiteSpace=wrap;html=1;aspect=fixed;strokeColor=#82b366;strokeWidth=1.5;fontSize=13;fontStyle=1;fillColor=#d5e8d4;fontColor=#1B1F24;\" value=\"[F0-INI-01] IDEA\" vertex=\"1\"><mxGeometry height=\"80\" width=\"80\" x=\"340\" y=\"20\" as=\"geometry\"/></mxCell><mxCell id=\"p1-2\" parent=\"1\" style=\"rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=1.5;fontSize=11;fontColor=#1B1F24;\" value=\"[F0-GAT-01] G0: Alcance, semillas y reglas de repo\" vertex=\"1\"><mxGeometry height=\"90\" width=\"200\" x=\"280\" y=\"130\" as=\"geometry\"/></mxCell><mxCell id=\"p1-3\" parent=\"1\" style=\"rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1;fontSize=12;fontColor=#1B1F24;\" value=\"[F0-PRO-01] F1: Descubrimiento paralelo por subagentes\" vertex=\"1\"><mxGeometry height=\"60\" width=\"220\" x=\"270\" y=\"250\" as=\"geometry\"/></mxCell><mxCell id=\"p1-4\" parent=\"1\" style=\"rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;fontColor=#1B1F24;\" value=\"[F0-ART-01] Rama Foros / Usuarios&#10;01_evidencia_foros.md\" vertex=\"1\"><mxGeometry height=\"60\" width=\"165\" x=\"20\" y=\"350\" as=\"geometry\"/></mxCell><mxCell id=\"p1-5\" parent=\"1\" style=\"rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;fontColor=#1B1F24;\" value=\"[F0-ART-02] Rama Softwares&#10;02_evidencia_softwares.md\" vertex=\"1\"><mxGeometry height=\"60\" width=\"175\" x=\"205\" y=\"350\" as=\"geometry\"/></mxCell><mxCell id=\"p1-6\" parent=\"1\" style=\"rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;fontColor=#1B1F24;\" value=\"[F0-ART-03] Rama Encuestas&#10;03_evidencia_encuestas.md\" vertex=\"1\"><mxGeometry height=\"60\" width=\"175\" x=\"400\" y=\"350\" as=\"geometry\"/></mxCell><mxCell id=\"p1-7\" parent=\"1\" style=\"rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;fontColor=#1B1F24;\" value=\"[F0-ART-04] Rama Documentos / Papers&#10;04_evidencia_docs.md\" vertex=\"1\"><mxGeometry height=\"60\" width=\"175\" x=\"595\" y=\"350\" as=\"geometry\"/></mxCell><mxCell id=\"p1-8\" parent=\"1\" style=\"rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1;fontSize=12;fontColor=#1B1F24;\" value=\"[F0-PRO-02] F2: Consolidación y limpieza (Req. V1)\" vertex=\"1\"><mxGeometry height=\"60\" width=\"220\" x=\"270\" y=\"450\" as=\"geometry\"/></mxCell><mxCell id=\"p1-9\" parent=\"1\" style=\"rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;dashed=1;fontSize=11;fontColor=#1B1F24;\" value=\"[F0-LOP-01] Bucle R1: deduplicación, ambigüedad, evidencia\" vertex=\"1\"><mxGeometry height=\"60\" width=\"210\" x=\"540\" y=\"450\" as=\"geometry\"/></mxCell><mxCell id=\"p1-10\" parent=\"1\" style=\"rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=1.5;fontSize=11;fontColor=#1B1F24;\" value=\"[F0-GAT-02] G1: Req. V1 atómicos y trazables\" vertex=\"1\"><mxGeometry height=\"90\" width=\"200\" x=\"280\" y=\"540\" as=\"geometry\"/></mxCell><mxCell id=\"p1-11\" parent=\"1\" style=\"rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1;fontSize=12;fontColor=#1B1F24;\" value=\"[F0-ART-05] F3: Benchmarking adversarial&#10;bench_software.md + CSV\" vertex=\"1\"><mxGeometry height=\"60\" width=\"220\" x=\"270\" y=\"660\" as=\"geometry\"/></mxCell><mxCell id=\"p1-12\" parent=\"1\" style=\"rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1;fontSize=12;fontColor=#1B1F24;\" value=\"[F0-PRO-03] F4: Matriz de síntesis y plan de mitigación (Req. V2)\" vertex=\"1\"><mxGeometry height=\"60\" width=\"220\" x=\"270\" y=\"750\" as=\"geometry\"/></mxCell><mxCell id=\"p1-13\" parent=\"1\" style=\"rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;dashed=1;fontSize=11;fontColor=#1B1F24;\" value=\"[F0-LOP-02] Bucle R2: ventajas y cierre de desventajas\" vertex=\"1\"><mxGeometry height=\"60\" width=\"210\" x=\"540\" y=\"750\" as=\"geometry\"/></mxCell><mxCell id=\"p1-14\" parent=\"1\" style=\"rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=1.5;fontSize=11;fontColor=#1B1F24;\" value=\"[F0-GAT-03] G2: Mitigaciones con métrica o criterio de cierre\" vertex=\"1\"><mxGeometry height=\"90\" width=\"200\" x=\"280\" y=\"840\" as=\"geometry\"/></mxCell><mxCell id=\"p1-15\" parent=\"1\" style=\"rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1;fontSize=12;fontColor=#1B1F24;\" value=\"[F0-PRO-04] F5: Consolidación pre-entrega (V3)&#10;Paquete base DDS + manifiesto\" vertex=\"1\"><mxGeometry height=\"60\" width=\"220\" x=\"270\" y=\"960\" as=\"geometry\"/></mxCell><mxCell id=\"p1-16\" parent=\"1\" style=\"rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1;fontSize=12;fontColor=#1B1F24;\" value=\"[F0-PRO-05] F6: Multiplicación por roles y tensión dialéctica\" vertex=\"1\"><mxGeometry height=\"60\" width=\"220\" x=\"270\" y=\"1050\" as=\"geometry\"/></mxCell><mxCell id=\"p1-17\" parent=\"1\" style=\"rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;fontColor=#1B1F24;\" value=\"[F0-ART-06] Subagentes por rol × artefacto&#10;rol_nombre_necesidades.md\" vertex=\"1\"><mxGeometry height=\"60\" width=\"200\" x=\"70\" y=\"1140\" as=\"geometry\"/></mxCell><mxCell id=\"p1-18\" parent=\"1\" style=\"rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;fontColor=#1B1F24;\" value=\"[F0-PRO-06] Mesa de contradicción\" vertex=\"1\"><mxGeometry height=\"60\" width=\"170\" x=\"330\" y=\"1140\" as=\"geometry\"/></mxCell><mxCell id=\"p1-19\" parent=\"1\" style=\"rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;dashed=1;fontSize=11;fontColor=#1B1F24;\" value=\"[F0-LOP-03] Bucle R3: CONF-### → endurecimiento, partición o compensación\" vertex=\"1\"><mxGeometry height=\"60\" width=\"230\" x=\"540\" y=\"1140\" as=\"geometry\"/></mxCell><mxCell id=\"p1-20\" parent=\"1\" style=\"rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=1.5;fontSize=11;fontColor=#1B1F24;\" value=\"[F0-GAT-04] G3: Conflictos resueltos sin empates vacíos\" vertex=\"1\"><mxGeometry height=\"90\" width=\"200\" x=\"280\" y=\"1230\" as=\"geometry\"/></mxCell><mxCell id=\"p1-21\" parent=\"1\" style=\"rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1;fontSize=12;fontColor=#1B1F24;\" value=\"[F0-PRO-07] F7: Segregación arquitectónica (V4)\" vertex=\"1\"><mxGeometry height=\"60\" width=\"220\" x=\"270\" y=\"1350\" as=\"geometry\"/></mxCell><mxCell id=\"p1-22\" parent=\"1\" style=\"rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;fontColor=#1B1F24;\" value=\"[F0-ART-07] Requisitos&#10;.md + .csv\" vertex=\"1\"><mxGeometry height=\"60\" width=\"150\" x=\"20\" y=\"1440\" as=\"geometry\"/></mxCell><mxCell id=\"p1-23\" parent=\"1\" style=\"rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;fontColor=#1B1F24;\" value=\"[F0-ART-08] Casos de uso&#10;.md + .feature\" vertex=\"1\"><mxGeometry height=\"60\" width=\"150\" x=\"190\" y=\"1440\" as=\"geometry\"/></mxCell><mxCell id=\"p1-24\" parent=\"1\" style=\"rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;fontColor=#1B1F24;\" value=\"[F0-ART-09] Roles / RBAC&#10;.md + .yaml/.csv\" vertex=\"1\"><mxGeometry height=\"60\" width=\"160\" x=\"360\" y=\"1440\" as=\"geometry\"/></mxCell><mxCell id=\"p1-25\" parent=\"1\" style=\"rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;fontColor=#1B1F24;\" value=\"[F0-ART-10] Límites y contratos&#10;.md + OpenAPI/JSON Schema/SQL/TS/.mmd\" vertex=\"1\"><mxGeometry height=\"60\" width=\"240\" x=\"540\" y=\"1440\" as=\"geometry\"/></mxCell><mxCell id=\"p1-26\" parent=\"1\" style=\"rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1;fontSize=12;fontColor=#1B1F24;\" value=\"[F0-PRO-08] F8: Proceso Unicornio&#10;(delta post-V4 + incoherencias)\" vertex=\"1\"><mxGeometry height=\"60\" width=\"220\" x=\"270\" y=\"1540\" as=\"geometry\"/></mxCell><mxCell id=\"p1-27\" parent=\"1\" style=\"rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=1.5;fontSize=11;fontColor=#1B1F24;\" value=\"[F0-GAT-05] G4: Aprobación de baseline DDS\" vertex=\"1\"><mxGeometry height=\"90\" width=\"200\" x=\"280\" y=\"1630\" as=\"geometry\"/></mxCell><mxCell id=\"p1-28\" parent=\"1\" style=\"rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1;fontSize=12;fontColor=#1B1F24;\" value=\"[F0-PRO-09] DDS endurecido / listo para&#10;Spec-Driven Development\" vertex=\"1\"><mxGeometry height=\"60\" width=\"220\" x=\"270\" y=\"1750\" as=\"geometry\"/></mxCell><mxCell id=\"p1-e1\" edge=\"1\" parent=\"1\" source=\"p1-1\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#1B1F24;endArrow=blockThin;endFill=1;endSize=7;\" target=\"p1-2\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"p1-e2\" edge=\"1\" parent=\"1\" source=\"p1-2\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#1B1F24;endArrow=blockThin;endFill=1;endSize=7;\" target=\"p1-3\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"p1-e3\" edge=\"1\" parent=\"1\" source=\"p1-3\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#1B1F24;endArrow=blockThin;endFill=1;endSize=7;\" target=\"p1-4\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"p1-e4\" edge=\"1\" parent=\"1\" source=\"p1-3\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#1B1F24;endArrow=blockThin;endFill=1;endSize=7;\" target=\"p1-5\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"p1-e5\" edge=\"1\" parent=\"1\" source=\"p1-3\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#1B1F24;endArrow=blockThin;endFill=1;endSize=7;\" target=\"p1-6\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"p1-e6\" edge=\"1\" parent=\"1\" source=\"p1-3\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#1B1F24;endArrow=blockThin;endFill=1;endSize=7;\" target=\"p1-7\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"p1-e7\" edge=\"1\" parent=\"1\" source=\"p1-4\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#1B1F24;endArrow=blockThin;endFill=1;endSize=7;\" target=\"p1-8\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"p1-e8\" edge=\"1\" parent=\"1\" source=\"p1-5\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#1B1F24;endArrow=blockThin;endFill=1;endSize=7;\" target=\"p1-8\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"p1-e9\" edge=\"1\" parent=\"1\" source=\"p1-6\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#1B1F24;endArrow=blockThin;endFill=1;endSize=7;\" target=\"p1-8\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"p1-e10\" edge=\"1\" parent=\"1\" source=\"p1-7\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#1B1F24;endArrow=blockThin;endFill=1;endSize=7;\" target=\"p1-8\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"p1-e11\" edge=\"1\" parent=\"1\" source=\"p1-8\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#1B1F24;endArrow=blockThin;endFill=1;endSize=7;\" target=\"p1-10\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"p1-e12\" edge=\"1\" parent=\"1\" source=\"p1-10\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#1B1F24;endArrow=blockThin;endFill=1;endSize=7;\" target=\"p1-11\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"p1-e13\" edge=\"1\" parent=\"1\" source=\"p1-11\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#1B1F24;endArrow=blockThin;endFill=1;endSize=7;\" target=\"p1-12\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"p1-e14\" edge=\"1\" parent=\"1\" source=\"p1-12\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#1B1F24;endArrow=blockThin;endFill=1;endSize=7;\" target=\"p1-14\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"p1-e15\" edge=\"1\" parent=\"1\" source=\"p1-14\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#1B1F24;endArrow=blockThin;endFill=1;endSize=7;\" target=\"p1-15\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"p1-e16\" edge=\"1\" parent=\"1\" source=\"p1-15\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#1B1F24;endArrow=blockThin;endFill=1;endSize=7;\" target=\"p1-16\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"p1-e17\" edge=\"1\" parent=\"1\" source=\"p1-16\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#1B1F24;endArrow=blockThin;endFill=1;endSize=7;\" target=\"p1-17\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"p1-e18\" edge=\"1\" parent=\"1\" source=\"p1-16\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#1B1F24;endArrow=blockThin;endFill=1;endSize=7;\" target=\"p1-18\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"p1-e19\" edge=\"1\" parent=\"1\" source=\"p1-17\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#1B1F24;endArrow=blockThin;endFill=1;endSize=7;\" target=\"p1-18\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"p1-e20\" edge=\"1\" parent=\"1\" source=\"p1-18\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#1B1F24;endArrow=blockThin;endFill=1;endSize=7;\" target=\"p1-20\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"p1-e21\" edge=\"1\" parent=\"1\" source=\"p1-20\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#1B1F24;endArrow=blockThin;endFill=1;endSize=7;\" target=\"p1-21\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"p1-e22\" edge=\"1\" parent=\"1\" source=\"p1-21\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#1B1F24;endArrow=blockThin;endFill=1;endSize=7;\" target=\"p1-22\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"p1-e23\" edge=\"1\" parent=\"1\" source=\"p1-21\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#1B1F24;endArrow=blockThin;endFill=1;endSize=7;\" target=\"p1-23\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"p1-e24\" edge=\"1\" parent=\"1\" source=\"p1-21\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#1B1F24;endArrow=blockThin;endFill=1;endSize=7;\" target=\"p1-24\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"p1-e25\" edge=\"1\" parent=\"1\" source=\"p1-21\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#1B1F24;endArrow=blockThin;endFill=1;endSize=7;\" target=\"p1-25\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"p1-e26\" edge=\"1\" parent=\"1\" source=\"p1-22\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#1B1F24;endArrow=blockThin;endFill=1;endSize=7;\" target=\"p1-26\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"p1-e27\" edge=\"1\" parent=\"1\" source=\"p1-23\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#1B1F24;endArrow=blockThin;endFill=1;endSize=7;\" target=\"p1-26\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"p1-e28\" edge=\"1\" parent=\"1\" source=\"p1-24\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#1B1F24;endArrow=blockThin;endFill=1;endSize=7;\" target=\"p1-26\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"p1-e29\" edge=\"1\" parent=\"1\" source=\"p1-25\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#1B1F24;endArrow=blockThin;endFill=1;endSize=7;\" target=\"p1-26\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"p1-e30\" edge=\"1\" parent=\"1\" source=\"p1-26\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#1B1F24;endArrow=blockThin;endFill=1;endSize=7;\" target=\"p1-27\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"p1-e31\" edge=\"1\" parent=\"1\" source=\"p1-27\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#1B1F24;endArrow=blockThin;endFill=1;endSize=7;\" target=\"p1-28\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"p1-r1a\" edge=\"1\" parent=\"1\" source=\"p1-8\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;strokeColor=#b85450;strokeWidth=1.25;fontSize=11;fontColor=#b85450;endArrow=blockThin;endFill=1;endSize=7;\" target=\"p1-9\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"p1-r1b\" edge=\"1\" parent=\"1\" source=\"p1-9\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;strokeColor=#b85450;strokeWidth=1.25;fontSize=11;fontColor=#b85450;endArrow=blockThin;endFill=1;endSize=7;\" target=\"p1-8\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"p1-r2a\" edge=\"1\" parent=\"1\" source=\"p1-12\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;strokeColor=#b85450;strokeWidth=1.25;fontSize=11;fontColor=#b85450;endArrow=blockThin;endFill=1;endSize=7;\" target=\"p1-13\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"p1-r2b\" edge=\"1\" parent=\"1\" source=\"p1-13\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;strokeColor=#b85450;strokeWidth=1.25;fontSize=11;fontColor=#b85450;endArrow=blockThin;endFill=1;endSize=7;\" target=\"p1-12\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"p1-r3a\" edge=\"1\" parent=\"1\" source=\"p1-18\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;strokeColor=#b85450;strokeWidth=1.25;fontSize=11;fontColor=#b85450;endArrow=blockThin;endFill=1;endSize=7;\" target=\"p1-19\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"p1-r3b\" edge=\"1\" parent=\"1\" source=\"p1-19\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;strokeColor=#b85450;strokeWidth=1.25;fontSize=11;fontColor=#b85450;endArrow=blockThin;endFill=1;endSize=7;\" target=\"p1-18\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell></root></mxGraphModel></diagram><diagram id=\"fase-0-0-y-0-1\" name=\"Fase 0.0 y 0.1\"><mxGraphModel dx=\"2650\" dy=\"1150\" grid=\"1\" gridSize=\"10\" guides=\"1\" tooltips=\"1\" connect=\"1\" arrows=\"1\" fold=\"1\" page=\"0\" pageScale=\"1\" pageWidth=\"1600\" pageHeight=\"1200\" math=\"0\" shadow=\"0\"><root><mxCell id=\"0\"/><mxCell id=\"1\" parent=\"0\"/><mxCell id=\"f00\" parent=\"1\" style=\"swimlane;swimlaneCorners=1;whiteSpace=wrap;html=1;strokeColor=#D5DAE1;strokeWidth=1;fontSize=13;fontStyle=1;fontColor=#1B1F24;fillColor=#F7F8FA;\" value=\"[F0-SUB-01] Fase 0.0 — Descubrimiento, Refinamiento y Empaquetado Base (PK - V.3)\" vertex=\"1\"><mxGeometry height=\"560\" width=\"2540\" x=\"20\" y=\"20\" as=\"geometry\"/></mxCell><mxCell id=\"f00-idea\" parent=\"f00\" style=\"ellipse;whiteSpace=wrap;html=1;aspect=fixed;strokeColor=#82b366;strokeWidth=1.5;fontSize=13;fontStyle=1;fillColor=#d5e8d4;fontColor=#1B1F24;\" value=\"[F0-INI-02] IDEA\" vertex=\"1\"><mxGeometry height=\"80\" width=\"80\" x=\"40\" y=\"250\" as=\"geometry\"/></mxCell><mxCell id=\"f00-g0\" parent=\"f00\" style=\"rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=1.5;fontSize=11;fontColor=#1B1F24;\" value=\"[F0-GAT-06] G0: Alcance,&#10;semillas y reglas\" vertex=\"1\"><mxGeometry height=\"90\" width=\"130\" x=\"160\" y=\"245\" as=\"geometry\"/></mxCell><mxCell id=\"f00-busq\" parent=\"f00\" style=\"rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1;fontSize=12;fontColor=#1B1F24;\" value=\"[F0-PRO-10] F1: Búsqueda de&#10;requerimientos\" vertex=\"1\"><mxGeometry height=\"60\" width=\"140\" x=\"330\" y=\"260\" as=\"geometry\"/></mxCell><mxCell id=\"f00-sub\" parent=\"f00\" style=\"swimlane;swimlaneCorners=1;whiteSpace=wrap;html=1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=12;fontStyle=1;fontColor=#1B1F24;fillColor=#F0F4FF;\" value=\"[F0-SUB-02] SUBAGENTES (paralelo)\" vertex=\"1\"><mxGeometry height=\"470\" width=\"360\" x=\"510\" y=\"55\" as=\"geometry\"/></mxCell><mxCell id=\"f00-opu\" parent=\"f00-sub\" style=\"ellipse;shape=cloud;whiteSpace=wrap;html=1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=12;fontColor=#1B1F24;fillColor=#EEF4FF;\" value=\"[F0-AGT-01] op - usuarios\" vertex=\"1\"><mxGeometry height=\"75\" width=\"125\" x=\"25\" y=\"45\" as=\"geometry\"/></mxCell><mxCell id=\"f00-docu\" parent=\"f00-sub\" style=\"shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;strokeColor=#666666;strokeWidth=1;fontSize=11;fillColor=#f5f5f5;size=16;fontColor=#1B1F24;\" value=\"[F0-ART-11] 01_evidencia_foros.md\" vertex=\"1\"><mxGeometry height=\"55\" width=\"155\" x=\"185\" y=\"55\" as=\"geometry\"/></mxCell><mxCell id=\"f00-ops\" parent=\"f00-sub\" style=\"ellipse;shape=cloud;whiteSpace=wrap;html=1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=12;fontColor=#1B1F24;fillColor=#EEF4FF;\" value=\"[F0-AGT-02] op - softwares\" vertex=\"1\"><mxGeometry height=\"75\" width=\"125\" x=\"25\" y=\"150\" as=\"geometry\"/></mxCell><mxCell id=\"f00-docs\" parent=\"f00-sub\" style=\"shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;strokeColor=#666666;strokeWidth=1;fontSize=11;fillColor=#f5f5f5;size=16;fontColor=#1B1F24;\" value=\"[F0-ART-12] 02_evidencia_softwares.md\" vertex=\"1\"><mxGeometry height=\"55\" width=\"155\" x=\"185\" y=\"160\" as=\"geometry\"/></mxCell><mxCell id=\"f00-ope\" parent=\"f00-sub\" style=\"ellipse;shape=cloud;whiteSpace=wrap;html=1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=12;fontColor=#1B1F24;fillColor=#EEF4FF;\" value=\"[F0-AGT-03] op - encuestas\" vertex=\"1\"><mxGeometry height=\"75\" width=\"125\" x=\"25\" y=\"255\" as=\"geometry\"/></mxCell><mxCell id=\"f00-doce\" parent=\"f00-sub\" style=\"shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;strokeColor=#666666;strokeWidth=1;fontSize=11;fillColor=#f5f5f5;size=16;fontColor=#1B1F24;\" value=\"[F0-ART-13] 03_evidencia_encuestas.md\" vertex=\"1\"><mxGeometry height=\"55\" width=\"155\" x=\"185\" y=\"265\" as=\"geometry\"/></mxCell><mxCell id=\"f00-opp\" parent=\"f00-sub\" style=\"ellipse;shape=cloud;whiteSpace=wrap;html=1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=12;fontColor=#1B1F24;fillColor=#EEF4FF;\" value=\"[F0-AGT-04] op - papers\" vertex=\"1\"><mxGeometry height=\"75\" width=\"125\" x=\"25\" y=\"360\" as=\"geometry\"/></mxCell><mxCell id=\"f00-docp\" parent=\"f00-sub\" style=\"shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;strokeColor=#666666;strokeWidth=1;fontSize=11;fillColor=#f5f5f5;size=16;fontColor=#1B1F24;\" value=\"[F0-ART-14] 04_evidencia_docs.md\" vertex=\"1\"><mxGeometry height=\"55\" width=\"155\" x=\"185\" y=\"370\" as=\"geometry\"/></mxCell><mxCell id=\"f00-se1\" edge=\"1\" parent=\"f00-sub\" source=\"f00-opu\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#1B1F24;endArrow=blockThin;endFill=1;endSize=7;\" target=\"f00-docu\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"f00-se2\" edge=\"1\" parent=\"f00-sub\" source=\"f00-ops\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#1B1F24;endArrow=blockThin;endFill=1;endSize=7;\" target=\"f00-docs\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"f00-se3\" edge=\"1\" parent=\"f00-sub\" source=\"f00-ope\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#1B1F24;endArrow=blockThin;endFill=1;endSize=7;\" target=\"f00-doce\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"f00-se4\" edge=\"1\" parent=\"f00-sub\" source=\"f00-opp\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#1B1F24;endArrow=blockThin;endFill=1;endSize=7;\" target=\"f00-docp\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"f00-unif\" parent=\"f00\" style=\"rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1;fontSize=12;fontColor=#1B1F24;\" value=\"[F0-PRO-11] F2: Unificación y&#10;consolidación\" vertex=\"1\"><mxGeometry height=\"60\" width=\"140\" x=\"920\" y=\"260\" as=\"geometry\"/></mxCell><mxCell id=\"f00-v1\" parent=\"f00\" style=\"shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;strokeColor=#666666;strokeWidth=1;fontSize=11;fillColor=#f5f5f5;size=16;fontColor=#1B1F24;\" value=\"[F0-ART-15] Req. V.1\" vertex=\"1\"><mxGeometry height=\"70\" width=\"70\" x=\"1100\" y=\"255\" as=\"geometry\"/></mxCell><mxCell id=\"f00-g1\" parent=\"f00\" style=\"rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=1.5;fontSize=11;fontColor=#1B1F24;\" value=\"[F0-GAT-07] G1: V.1 atómicos&#10;y trazables\" vertex=\"1\"><mxGeometry height=\"90\" width=\"130\" x=\"1210\" y=\"245\" as=\"geometry\"/></mxCell><mxCell id=\"f00-ref\" parent=\"f00\" style=\"swimlane;swimlaneCorners=1;whiteSpace=wrap;html=1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=12;fontStyle=1;fontColor=#1B1F24;fillColor=#F0F4FF;\" value=\"[F0-SUB-03] Refinamiento y Extracción (V.2 → V.3)\" vertex=\"1\"><mxGeometry height=\"380\" width=\"260\" x=\"1380\" y=\"90\" as=\"geometry\"/></mxCell><mxCell id=\"f00-n1\" parent=\"f00-ref\" style=\"rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1;fontSize=12;fontColor=#1B1F24;\" value=\"[F0-PRO-12] Normalización inicial&#10;(deduplicación y evidencia)\" vertex=\"1\"><mxGeometry height=\"65\" width=\"200\" x=\"30\" y=\"50\" as=\"geometry\"/></mxCell><mxCell id=\"f00-bench\" parent=\"f00-ref\" style=\"rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1;fontSize=12;fontColor=#1B1F24;\" value=\"[F0-PRO-13] F3/F4: Benchmarking adversarial&#10;y Matriz de síntesis\" vertex=\"1\"><mxGeometry height=\"70\" width=\"200\" x=\"30\" y=\"155\" as=\"geometry\"/></mxCell><mxCell id=\"f00-ext\" parent=\"f00-ref\" style=\"rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1;fontSize=12;fontColor=#1B1F24;\" value=\"[F0-PRO-14] Extracción real&#10;de información\" vertex=\"1\"><mxGeometry height=\"65\" width=\"200\" x=\"30\" y=\"265\" as=\"geometry\"/></mxCell><mxCell id=\"f00-re1\" edge=\"1\" parent=\"f00-ref\" source=\"f00-n1\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#1B1F24;endArrow=blockThin;endFill=1;endSize=7;\" target=\"f00-bench\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"f00-re2\" edge=\"1\" parent=\"f00-ref\" source=\"f00-bench\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#1B1F24;endArrow=blockThin;endFill=1;endSize=7;\" target=\"f00-ext\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"f00-v2\" parent=\"f00\" style=\"shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;strokeColor=#d6b656;strokeWidth=1;fontSize=11;fillColor=#fff2cc;size=16;fontColor=#1B1F24;\" value=\"[F0-ART-16] Req. V.2\" vertex=\"1\"><mxGeometry height=\"70\" width=\"75\" x=\"1680\" y=\"120\" as=\"geometry\"/></mxCell><mxCell id=\"f00-g2\" parent=\"f00\" style=\"rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=1.5;fontSize=11;fontColor=#1B1F24;\" value=\"[F0-GAT-08] G2: Mitigaciones&#10;con métrica\" vertex=\"1\"><mxGeometry height=\"90\" width=\"130\" x=\"1680\" y=\"265\" as=\"geometry\"/></mxCell><mxCell id=\"f00-v3\" parent=\"f00\" style=\"shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;strokeColor=#666666;strokeWidth=1;fontSize=11;fillColor=#f5f5f5;size=16;fontColor=#1B1F24;\" value=\"[F0-ART-17] V.3&#10;(pre-empaquetado)\" vertex=\"1\"><mxGeometry height=\"70\" width=\"100\" x=\"1850\" y=\"275\" as=\"geometry\"/></mxCell><mxCell id=\"f00-n2\" parent=\"f00\" style=\"rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1;fontSize=12;fontColor=#1B1F24;\" value=\"[F0-PRO-15] F5: Normalización&#10;estructural (DDS)\" vertex=\"1\"><mxGeometry height=\"60\" width=\"140\" x=\"1990\" y=\"280\" as=\"geometry\"/></mxCell><mxCell id=\"f00-seg\" parent=\"f00\" style=\"swimlane;swimlaneCorners=1;whiteSpace=wrap;html=1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=12;fontStyle=1;fontColor=#1B1F24;fillColor=#F0F4FF;\" value=\"[F0-SUB-04] Segregación de Artefactos Base\" vertex=\"1\"><mxGeometry height=\"410\" width=\"190\" x=\"2170\" y=\"90\" as=\"geometry\"/></mxCell><mxCell id=\"f00-rf\" parent=\"f00-seg\" style=\"shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;strokeColor=#666666;strokeWidth=1;fontSize=11;fillColor=#f5f5f5;size=16;fontColor=#1B1F24;\" value=\"[F0-ART-18] RF&#10;(Requisitos)\" vertex=\"1\"><mxGeometry height=\"65\" width=\"140\" x=\"25\" y=\"45\" as=\"geometry\"/></mxCell><mxCell id=\"f00-cu\" parent=\"f00-seg\" style=\"shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;strokeColor=#666666;strokeWidth=1;fontSize=11;fillColor=#f5f5f5;size=16;fontColor=#1B1F24;\" value=\"[F0-ART-19] CU&#10;(Casos de uso)\" vertex=\"1\"><mxGeometry height=\"65\" width=\"140\" x=\"25\" y=\"135\" as=\"geometry\"/></mxCell><mxCell id=\"f00-rl\" parent=\"f00-seg\" style=\"shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;strokeColor=#666666;strokeWidth=1;fontSize=11;fillColor=#f5f5f5;size=16;fontColor=#1B1F24;\" value=\"[F0-ART-20] RL&#10;(Roles / RBAC)\" vertex=\"1\"><mxGeometry height=\"65\" width=\"140\" x=\"25\" y=\"225\" as=\"geometry\"/></mxCell><mxCell id=\"f00-lc\" parent=\"f00-seg\" style=\"shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;strokeColor=#666666;strokeWidth=1;fontSize=11;fillColor=#f5f5f5;size=16;fontColor=#1B1F24;\" value=\"[F0-ART-21] Límites y&#10;contratos\" vertex=\"1\"><mxGeometry height=\"65\" width=\"140\" x=\"25\" y=\"315\" as=\"geometry\"/></mxCell><mxCell id=\"f00-pkv3\" parent=\"f00\" style=\"shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;strokeColor=#b85450;strokeWidth=1;fontSize=11;fillColor=#f8cecc;size=16;fontColor=#1B1F24;\" value=\"[F0-ART-22] PK - V.3&#10;(Paquete base)\" vertex=\"1\"><mxGeometry height=\"70\" width=\"105\" x=\"2405\" y=\"260\" as=\"geometry\"/></mxCell><mxCell id=\"f00-e1\" edge=\"1\" parent=\"f00\" source=\"f00-idea\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#1B1F24;endArrow=blockThin;endFill=1;endSize=7;\" target=\"f00-g0\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"f00-e2\" edge=\"1\" parent=\"f00\" source=\"f00-g0\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#1B1F24;endArrow=blockThin;endFill=1;endSize=7;\" target=\"f00-busq\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"f00-e3\" edge=\"1\" parent=\"f00\" source=\"f00-busq\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#1B1F24;endArrow=blockThin;endFill=1;endSize=7;\" target=\"f00-sub\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"f00-e4\" edge=\"1\" parent=\"f00\" source=\"f00-sub\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#1B1F24;endArrow=blockThin;endFill=1;endSize=7;\" target=\"f00-unif\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"f00-e5\" edge=\"1\" parent=\"f00\" source=\"f00-unif\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#1B1F24;endArrow=blockThin;endFill=1;endSize=7;\" target=\"f00-v1\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"f00-e6\" edge=\"1\" parent=\"f00\" source=\"f00-v1\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#1B1F24;endArrow=blockThin;endFill=1;endSize=7;\" target=\"f00-g1\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"f00-e7\" edge=\"1\" parent=\"f00\" source=\"f00-g1\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#1B1F24;endArrow=blockThin;endFill=1;endSize=7;\" target=\"f00-ref\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"f00-r2a\" edge=\"1\" parent=\"f00\" source=\"f00-ref\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;strokeColor=#b85450;strokeWidth=1.25;fontSize=11;fontColor=#b85450;endArrow=blockThin;endFill=1;endSize=7;\" target=\"f00-v2\" value=\"Bucle R2\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"f00-r2b\" edge=\"1\" parent=\"f00\" source=\"f00-v2\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;strokeColor=#b85450;strokeWidth=1.25;fontSize=11;fontColor=#b85450;endArrow=blockThin;endFill=1;endSize=7;\" target=\"f00-ref\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"f00-e8\" edge=\"1\" parent=\"f00\" source=\"f00-ref\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#1B1F24;endArrow=blockThin;endFill=1;endSize=7;\" target=\"f00-g2\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"f00-e9\" edge=\"1\" parent=\"f00\" source=\"f00-g2\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#1B1F24;endArrow=blockThin;endFill=1;endSize=7;\" target=\"f00-v3\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"f00-e10\" edge=\"1\" parent=\"f00\" source=\"f00-v3\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#1B1F24;endArrow=blockThin;endFill=1;endSize=7;\" target=\"f00-n2\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"f00-e11\" edge=\"1\" parent=\"f00\" source=\"f00-n2\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#1B1F24;endArrow=blockThin;endFill=1;endSize=7;\" target=\"f00-seg\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"f00-e12\" edge=\"1\" parent=\"f00\" source=\"f00-seg\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#1B1F24;endArrow=blockThin;endFill=1;endSize=7;\" target=\"f00-pkv3\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"f01\" parent=\"1\" style=\"swimlane;swimlaneCorners=1;whiteSpace=wrap;html=1;strokeColor=#D5DAE1;strokeWidth=1;fontSize=13;fontStyle=1;fontColor=#1B1F24;fillColor=#F7F8FA;\" value=\"[F0-SUB-05] Fase 0.1 — Roles, Auditoría de Necesidades y Cierre Documental\" vertex=\"1\"><mxGeometry height=\"420\" width=\"2120\" x=\"20\" y=\"620\" as=\"geometry\"/></mxCell><mxCell id=\"f01-pkv3\" parent=\"f01\" style=\"shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;strokeColor=#b85450;strokeWidth=1;fontSize=11;fillColor=#f8cecc;size=16;fontColor=#1B1F24;\" value=\"[F0-ART-23] PK - V.3&#10;(Paquete base)\" vertex=\"1\"><mxGeometry height=\"70\" width=\"100\" x=\"40\" y=\"185\" as=\"geometry\"/></mxCell><mxCell id=\"f01-desc\" parent=\"f01\" style=\"rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1;fontSize=12;fontColor=#1B1F24;\" value=\"[F0-PRO-16] F6: Descomposición&#10;de roles\" vertex=\"1\"><mxGeometry height=\"60\" width=\"150\" x=\"190\" y=\"190\" as=\"geometry\"/></mxCell><mxCell id=\"f01-pov\" parent=\"f01\" style=\"swimlane;swimlaneCorners=1;whiteSpace=wrap;html=1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=12;fontStyle=1;fontColor=#1B1F24;fillColor=#F0F4FF;\" value=\"[F0-SUB-06] POV - roles\" vertex=\"1\"><mxGeometry height=\"250\" width=\"340\" x=\"390\" y=\"90\" as=\"geometry\"/></mxCell><mxCell id=\"f01-loop\" parent=\"f01-pov\" style=\"rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1;fontSize=12;fontColor=#1B1F24;\" value=\"[F0-LOP-04] Loop: necesidades y&#10;puntos de vista por&#10;rol × artefacto\" vertex=\"1\"><mxGeometry height=\"130\" width=\"145\" x=\"25\" y=\"65\" as=\"geometry\"/></mxCell><mxCell id=\"f01-pkpov\" parent=\"f01-pov\" style=\"shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;strokeColor=#6c8ebf;strokeWidth=1;fontSize=11;fillColor=#dae8fc;size=16;fontColor=#1B1F24;\" value=\"[F0-ART-24] PK - POV - RL\" vertex=\"1\"><mxGeometry height=\"70\" width=\"100\" x=\"210\" y=\"95\" as=\"geometry\"/></mxCell><mxCell id=\"f01-pe1\" edge=\"1\" parent=\"f01-pov\" source=\"f01-loop\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#1B1F24;endArrow=blockThin;endFill=1;endSize=7;\" target=\"f01-pkpov\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"f01-aud\" parent=\"f01\" style=\"swimlane;swimlaneCorners=1;whiteSpace=wrap;html=1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=12;fontStyle=1;fontColor=#1B1F24;fillColor=#F0F4FF;\" value=\"[F0-SUB-07] Auditoría de necesidades\" vertex=\"1\"><mxGeometry height=\"295\" width=\"560\" x=\"790\" y=\"70\" as=\"geometry\"/></mxCell><mxCell id=\"f01-apov\" parent=\"f01-aud\" style=\"shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;strokeColor=#6c8ebf;strokeWidth=1;fontSize=11;fillColor=#dae8fc;size=16;fontColor=#1B1F24;\" value=\"[F0-ART-25] PK - POV - RL\" vertex=\"1\"><mxGeometry height=\"65\" width=\"100\" x=\"30\" y=\"55\" as=\"geometry\"/></mxCell><mxCell id=\"f01-av3\" parent=\"f01-aud\" style=\"shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;strokeColor=#b85450;strokeWidth=1;fontSize=11;fillColor=#f8cecc;size=16;fontColor=#1B1F24;\" value=\"[F0-ART-26] PK - V.3\" vertex=\"1\"><mxGeometry height=\"65\" width=\"100\" x=\"30\" y=\"165\" as=\"geometry\"/></mxCell><mxCell id=\"f01-comp\" parent=\"f01-aud\" style=\"rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1;fontSize=12;fontColor=#1B1F24;\" value=\"[F0-PRO-17] Comparación, agregación&#10;y Mesa de contradicción\" vertex=\"1\"><mxGeometry height=\"75\" width=\"180\" x=\"180\" y=\"105\" as=\"geometry\"/></mxCell><mxCell id=\"f01-res\" parent=\"f01-aud\" style=\"rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;dashed=1;fontSize=11;fontColor=#1B1F24;\" value=\"[F0-LOP-05] Bucle R3: CONF-###&#10;Endurecimiento / partición\" vertex=\"1\"><mxGeometry height=\"60\" width=\"180\" x=\"180\" y=\"210\" as=\"geometry\"/></mxCell><mxCell id=\"f01-pkv4\" parent=\"f01-aud\" style=\"shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;strokeColor=#d6b656;strokeWidth=1;fontSize=11;fillColor=#fff2cc;size=16;fontColor=#1B1F24;\" value=\"[F0-ART-27] PK - V.4\" vertex=\"1\"><mxGeometry height=\"70\" width=\"95\" x=\"415\" y=\"108\" as=\"geometry\"/></mxCell><mxCell id=\"f01-ae1\" edge=\"1\" parent=\"f01-aud\" source=\"f01-apov\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#1B1F24;endArrow=blockThin;endFill=1;endSize=7;\" target=\"f01-comp\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"f01-ae2\" edge=\"1\" parent=\"f01-aud\" source=\"f01-av3\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#1B1F24;endArrow=blockThin;endFill=1;endSize=7;\" target=\"f01-comp\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"f01-ae3\" edge=\"1\" parent=\"f01-aud\" source=\"f01-comp\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;strokeColor=#b85450;strokeWidth=1.25;fontSize=11;fontColor=#b85450;endArrow=blockThin;endFill=1;endSize=7;\" target=\"f01-res\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"f01-ae4\" edge=\"1\" parent=\"f01-aud\" source=\"f01-res\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;strokeColor=#b85450;strokeWidth=1.25;fontSize=11;fontColor=#b85450;endArrow=blockThin;endFill=1;endSize=7;\" target=\"f01-comp\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"f01-ae5\" edge=\"1\" parent=\"f01-aud\" source=\"f01-comp\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#1B1F24;endArrow=blockThin;endFill=1;endSize=7;\" target=\"f01-pkv4\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"f01-g3\" parent=\"f01\" style=\"rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=1.5;fontSize=11;fontColor=#1B1F24;\" value=\"[F0-GAT-09] G3: Conflictos&#10;resueltos\" vertex=\"1\"><mxGeometry height=\"90\" width=\"130\" x=\"1400\" y=\"175\" as=\"geometry\"/></mxCell><mxCell id=\"f01-uni\" parent=\"f01\" style=\"rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1;fontSize=12;fontColor=#1B1F24;\" value=\"[F0-PRO-18] F8: Proceso Unicornio&#10;(delta post-V4)\" vertex=\"1\"><mxGeometry height=\"60\" width=\"150\" x=\"1570\" y=\"190\" as=\"geometry\"/></mxCell><mxCell id=\"f01-norm\" parent=\"f01\" style=\"rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1;fontSize=12;fontColor=#1B1F24;\" value=\"[F0-PRO-19] Normalización e&#10;incoherencias\" vertex=\"1\"><mxGeometry height=\"60\" width=\"130\" x=\"1760\" y=\"190\" as=\"geometry\"/></mxCell><mxCell id=\"f01-g4\" parent=\"f01\" style=\"rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=1.5;fontSize=11;fontColor=#1B1F24;\" value=\"[F0-GAT-10] G4: Baseline DDS\" vertex=\"1\"><mxGeometry height=\"90\" width=\"115\" x=\"1920\" y=\"175\" as=\"geometry\"/></mxCell><mxCell id=\"f01-end\" parent=\"f01\" style=\"ellipse;whiteSpace=wrap;html=1;aspect=fixed;strokeColor=#b85450;strokeWidth=1.5;fontSize=12;fontStyle=1;fillColor=#f8cecc;fontColor=#1B1F24;\" value=\"[F0-FIN-01] Creación&#10;documentaria&#10;(DDS listo SDD)\" vertex=\"1\"><mxGeometry height=\"110\" width=\"110\" x=\"1925\" y=\"290\" as=\"geometry\"/></mxCell><mxCell id=\"f01-e1\" edge=\"1\" parent=\"f01\" source=\"f01-pkv3\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#1B1F24;endArrow=blockThin;endFill=1;endSize=7;\" target=\"f01-desc\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"f01-e2\" edge=\"1\" parent=\"f01\" source=\"f01-desc\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#1B1F24;endArrow=blockThin;endFill=1;endSize=7;\" target=\"f01-pov\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"f01-e3\" edge=\"1\" parent=\"f01\" source=\"f01-pov\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#1B1F24;endArrow=blockThin;endFill=1;endSize=7;\" target=\"f01-aud\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"f01-e4\" edge=\"1\" parent=\"f01\" source=\"f01-pkv3\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#1B1F24;endArrow=blockThin;endFill=1;endSize=7;\" target=\"f01-aud\" value=\"Trazabilidad directa\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"f01-e5\" edge=\"1\" parent=\"f01\" source=\"f01-aud\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#1B1F24;endArrow=blockThin;endFill=1;endSize=7;\" target=\"f01-g3\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"f01-e6\" edge=\"1\" parent=\"f01\" source=\"f01-g3\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#1B1F24;endArrow=blockThin;endFill=1;endSize=7;\" target=\"f01-uni\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"f01-e7\" edge=\"1\" parent=\"f01\" source=\"f01-uni\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#1B1F24;endArrow=blockThin;endFill=1;endSize=7;\" target=\"f01-norm\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"f01-e8\" edge=\"1\" parent=\"f01\" source=\"f01-norm\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#1B1F24;endArrow=blockThin;endFill=1;endSize=7;\" target=\"f01-g4\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"f01-e9\" edge=\"1\" parent=\"f01\" source=\"f01-g4\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#1B1F24;endArrow=blockThin;endFill=1;endSize=7;\" target=\"f01-end\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell></root></mxGraphModel></diagram></mxfile>",
+  "pages": [
+    {
+      "id": "flujo-integral-f1-f8",
+      "name": "Flujo Integral (F1-F8)",
+      "cells": [
+        {
+          "id": "1",
+          "type": "layer"
+        },
+        {
+          "id": "p1-1",
+          "type": "node",
+          "parent": "1",
+          "label": "[F0-INI-01] IDEA"
+        },
+        {
+          "id": "p1-2",
+          "type": "node",
+          "parent": "1",
+          "label": "[F0-GAT-01] G0: Alcance, semillas y reglas de repo"
+        },
+        {
+          "id": "p1-3",
+          "type": "node",
+          "parent": "1",
+          "label": "[F0-PRO-01] F1: Descubrimiento paralelo por subagentes"
+        },
+        {
+          "id": "p1-4",
+          "type": "node",
+          "parent": "1",
+          "label": "[F0-ART-01] Rama Foros / Usuarios\n01_evidencia_foros.md"
+        },
+        {
+          "id": "p1-5",
+          "type": "node",
+          "parent": "1",
+          "label": "[F0-ART-02] Rama Softwares\n02_evidencia_softwares.md"
+        },
+        {
+          "id": "p1-6",
+          "type": "node",
+          "parent": "1",
+          "label": "[F0-ART-03] Rama Encuestas\n03_evidencia_encuestas.md"
+        },
+        {
+          "id": "p1-7",
+          "type": "node",
+          "parent": "1",
+          "label": "[F0-ART-04] Rama Documentos / Papers\n04_evidencia_docs.md"
+        },
+        {
+          "id": "p1-8",
+          "type": "node",
+          "parent": "1",
+          "label": "[F0-PRO-02] F2: Consolidación y limpieza (Req. V1)"
+        },
+        {
+          "id": "p1-9",
+          "type": "node",
+          "parent": "1",
+          "label": "[F0-LOP-01] Bucle R1: deduplicación, ambigüedad, evidencia"
+        },
+        {
+          "id": "p1-10",
+          "type": "node",
+          "parent": "1",
+          "label": "[F0-GAT-02] G1: Req. V1 atómicos y trazables"
+        },
+        {
+          "id": "p1-11",
+          "type": "node",
+          "parent": "1",
+          "label": "[F0-ART-05] F3: Benchmarking adversarial\nbench_software.md + CSV"
+        },
+        {
+          "id": "p1-12",
+          "type": "node",
+          "parent": "1",
+          "label": "[F0-PRO-03] F4: Matriz de síntesis y plan de mitigación (Req. V2)"
+        },
+        {
+          "id": "p1-13",
+          "type": "node",
+          "parent": "1",
+          "label": "[F0-LOP-02] Bucle R2: ventajas y cierre de desventajas"
+        },
+        {
+          "id": "p1-14",
+          "type": "node",
+          "parent": "1",
+          "label": "[F0-GAT-03] G2: Mitigaciones con métrica o criterio de cierre"
+        },
+        {
+          "id": "p1-15",
+          "type": "node",
+          "parent": "1",
+          "label": "[F0-PRO-04] F5: Consolidación pre-entrega (V3)\nPaquete base DDS + manifiesto"
+        },
+        {
+          "id": "p1-16",
+          "type": "node",
+          "parent": "1",
+          "label": "[F0-PRO-05] F6: Multiplicación por roles y tensión dialéctica"
+        },
+        {
+          "id": "p1-17",
+          "type": "node",
+          "parent": "1",
+          "label": "[F0-ART-06] Subagentes por rol × artefacto\nrol_nombre_necesidades.md"
+        },
+        {
+          "id": "p1-18",
+          "type": "node",
+          "parent": "1",
+          "label": "[F0-PRO-06] Mesa de contradicción"
+        },
+        {
+          "id": "p1-19",
+          "type": "node",
+          "parent": "1",
+          "label": "[F0-LOP-03] Bucle R3: CONF-### → endurecimiento, partición o compensación"
+        },
+        {
+          "id": "p1-20",
+          "type": "node",
+          "parent": "1",
+          "label": "[F0-GAT-04] G3: Conflictos resueltos sin empates vacíos"
+        },
+        {
+          "id": "p1-21",
+          "type": "node",
+          "parent": "1",
+          "label": "[F0-PRO-07] F7: Segregación arquitectónica (V4)"
+        },
+        {
+          "id": "p1-22",
+          "type": "node",
+          "parent": "1",
+          "label": "[F0-ART-07] Requisitos\n.md + .csv"
+        },
+        {
+          "id": "p1-23",
+          "type": "node",
+          "parent": "1",
+          "label": "[F0-ART-08] Casos de uso\n.md + .feature"
+        },
+        {
+          "id": "p1-24",
+          "type": "node",
+          "parent": "1",
+          "label": "[F0-ART-09] Roles / RBAC\n.md + .yaml/.csv"
+        },
+        {
+          "id": "p1-25",
+          "type": "node",
+          "parent": "1",
+          "label": "[F0-ART-10] Límites y contratos\n.md + OpenAPI/JSON Schema/SQL/TS/.mmd"
+        },
+        {
+          "id": "p1-26",
+          "type": "node",
+          "parent": "1",
+          "label": "[F0-PRO-08] F8: Proceso Unicornio\n(delta post-V4 + incoherencias)"
+        },
+        {
+          "id": "p1-27",
+          "type": "node",
+          "parent": "1",
+          "label": "[F0-GAT-05] G4: Aprobación de baseline DDS"
+        },
+        {
+          "id": "p1-28",
+          "type": "node",
+          "parent": "1",
+          "label": "[F0-PRO-09] DDS endurecido / listo para\nSpec-Driven Development"
+        },
+        {
+          "id": "p1-e1",
+          "type": "edge",
+          "parent": "1",
+          "source": "p1-1",
+          "target": "p1-2"
+        },
+        {
+          "id": "p1-e2",
+          "type": "edge",
+          "parent": "1",
+          "source": "p1-2",
+          "target": "p1-3"
+        },
+        {
+          "id": "p1-e3",
+          "type": "edge",
+          "parent": "1",
+          "source": "p1-3",
+          "target": "p1-4"
+        },
+        {
+          "id": "p1-e4",
+          "type": "edge",
+          "parent": "1",
+          "source": "p1-3",
+          "target": "p1-5"
+        },
+        {
+          "id": "p1-e5",
+          "type": "edge",
+          "parent": "1",
+          "source": "p1-3",
+          "target": "p1-6"
+        },
+        {
+          "id": "p1-e6",
+          "type": "edge",
+          "parent": "1",
+          "source": "p1-3",
+          "target": "p1-7"
+        },
+        {
+          "id": "p1-e7",
+          "type": "edge",
+          "parent": "1",
+          "source": "p1-4",
+          "target": "p1-8"
+        },
+        {
+          "id": "p1-e8",
+          "type": "edge",
+          "parent": "1",
+          "source": "p1-5",
+          "target": "p1-8"
+        },
+        {
+          "id": "p1-e9",
+          "type": "edge",
+          "parent": "1",
+          "source": "p1-6",
+          "target": "p1-8"
+        },
+        {
+          "id": "p1-e10",
+          "type": "edge",
+          "parent": "1",
+          "source": "p1-7",
+          "target": "p1-8"
+        },
+        {
+          "id": "p1-e11",
+          "type": "edge",
+          "parent": "1",
+          "source": "p1-8",
+          "target": "p1-10"
+        },
+        {
+          "id": "p1-e12",
+          "type": "edge",
+          "parent": "1",
+          "source": "p1-10",
+          "target": "p1-11"
+        },
+        {
+          "id": "p1-e13",
+          "type": "edge",
+          "parent": "1",
+          "source": "p1-11",
+          "target": "p1-12"
+        },
+        {
+          "id": "p1-e14",
+          "type": "edge",
+          "parent": "1",
+          "source": "p1-12",
+          "target": "p1-14"
+        },
+        {
+          "id": "p1-e15",
+          "type": "edge",
+          "parent": "1",
+          "source": "p1-14",
+          "target": "p1-15"
+        },
+        {
+          "id": "p1-e16",
+          "type": "edge",
+          "parent": "1",
+          "source": "p1-15",
+          "target": "p1-16"
+        },
+        {
+          "id": "p1-e17",
+          "type": "edge",
+          "parent": "1",
+          "source": "p1-16",
+          "target": "p1-17"
+        },
+        {
+          "id": "p1-e18",
+          "type": "edge",
+          "parent": "1",
+          "source": "p1-16",
+          "target": "p1-18"
+        },
+        {
+          "id": "p1-e19",
+          "type": "edge",
+          "parent": "1",
+          "source": "p1-17",
+          "target": "p1-18"
+        },
+        {
+          "id": "p1-e20",
+          "type": "edge",
+          "parent": "1",
+          "source": "p1-18",
+          "target": "p1-20"
+        },
+        {
+          "id": "p1-e21",
+          "type": "edge",
+          "parent": "1",
+          "source": "p1-20",
+          "target": "p1-21"
+        },
+        {
+          "id": "p1-e22",
+          "type": "edge",
+          "parent": "1",
+          "source": "p1-21",
+          "target": "p1-22"
+        },
+        {
+          "id": "p1-e23",
+          "type": "edge",
+          "parent": "1",
+          "source": "p1-21",
+          "target": "p1-23"
+        },
+        {
+          "id": "p1-e24",
+          "type": "edge",
+          "parent": "1",
+          "source": "p1-21",
+          "target": "p1-24"
+        },
+        {
+          "id": "p1-e25",
+          "type": "edge",
+          "parent": "1",
+          "source": "p1-21",
+          "target": "p1-25"
+        },
+        {
+          "id": "p1-e26",
+          "type": "edge",
+          "parent": "1",
+          "source": "p1-22",
+          "target": "p1-26"
+        },
+        {
+          "id": "p1-e27",
+          "type": "edge",
+          "parent": "1",
+          "source": "p1-23",
+          "target": "p1-26"
+        },
+        {
+          "id": "p1-e28",
+          "type": "edge",
+          "parent": "1",
+          "source": "p1-24",
+          "target": "p1-26"
+        },
+        {
+          "id": "p1-e29",
+          "type": "edge",
+          "parent": "1",
+          "source": "p1-25",
+          "target": "p1-26"
+        },
+        {
+          "id": "p1-e30",
+          "type": "edge",
+          "parent": "1",
+          "source": "p1-26",
+          "target": "p1-27"
+        },
+        {
+          "id": "p1-e31",
+          "type": "edge",
+          "parent": "1",
+          "source": "p1-27",
+          "target": "p1-28"
+        },
+        {
+          "id": "p1-r1a",
+          "type": "edge",
+          "parent": "1",
+          "source": "p1-8",
+          "target": "p1-9"
+        },
+        {
+          "id": "p1-r1b",
+          "type": "edge",
+          "parent": "1",
+          "source": "p1-9",
+          "target": "p1-8"
+        },
+        {
+          "id": "p1-r2a",
+          "type": "edge",
+          "parent": "1",
+          "source": "p1-12",
+          "target": "p1-13"
+        },
+        {
+          "id": "p1-r2b",
+          "type": "edge",
+          "parent": "1",
+          "source": "p1-13",
+          "target": "p1-12"
+        },
+        {
+          "id": "p1-r3a",
+          "type": "edge",
+          "parent": "1",
+          "source": "p1-18",
+          "target": "p1-19"
+        },
+        {
+          "id": "p1-r3b",
+          "type": "edge",
+          "parent": "1",
+          "source": "p1-19",
+          "target": "p1-18"
+        }
+      ]
+    },
+    {
+      "id": "fase-0-0-y-0-1",
+      "name": "Fase 0.0 y 0.1",
+      "cells": [
+        {
+          "id": "1",
+          "type": "layer"
+        },
+        {
+          "id": "f00",
+          "type": "node",
+          "parent": "1",
+          "label": "[F0-SUB-01] Fase 0.0 — Descubrimiento, Refinamiento y Empaquetado Base (PK - V.3)"
+        },
+        {
+          "id": "f00-idea",
+          "type": "node",
+          "parent": "f00",
+          "label": "[F0-INI-02] IDEA"
+        },
+        {
+          "id": "f00-g0",
+          "type": "node",
+          "parent": "f00",
+          "label": "[F0-GAT-06] G0: Alcance,\nsemillas y reglas"
+        },
+        {
+          "id": "f00-busq",
+          "type": "node",
+          "parent": "f00",
+          "label": "[F0-PRO-10] F1: Búsqueda de\nrequerimientos"
+        },
+        {
+          "id": "f00-sub",
+          "type": "node",
+          "parent": "f00",
+          "label": "[F0-SUB-02] SUBAGENTES (paralelo)"
+        },
+        {
+          "id": "f00-opu",
+          "type": "node",
+          "parent": "f00-sub",
+          "label": "[F0-AGT-01] op - usuarios"
+        },
+        {
+          "id": "f00-docu",
+          "type": "node",
+          "parent": "f00-sub",
+          "label": "[F0-ART-11] 01_evidencia_foros.md"
+        },
+        {
+          "id": "f00-ops",
+          "type": "node",
+          "parent": "f00-sub",
+          "label": "[F0-AGT-02] op - softwares"
+        },
+        {
+          "id": "f00-docs",
+          "type": "node",
+          "parent": "f00-sub",
+          "label": "[F0-ART-12] 02_evidencia_softwares.md"
+        },
+        {
+          "id": "f00-ope",
+          "type": "node",
+          "parent": "f00-sub",
+          "label": "[F0-AGT-03] op - encuestas"
+        },
+        {
+          "id": "f00-doce",
+          "type": "node",
+          "parent": "f00-sub",
+          "label": "[F0-ART-13] 03_evidencia_encuestas.md"
+        },
+        {
+          "id": "f00-opp",
+          "type": "node",
+          "parent": "f00-sub",
+          "label": "[F0-AGT-04] op - papers"
+        },
+        {
+          "id": "f00-docp",
+          "type": "node",
+          "parent": "f00-sub",
+          "label": "[F0-ART-14] 04_evidencia_docs.md"
+        },
+        {
+          "id": "f00-se1",
+          "type": "edge",
+          "parent": "f00-sub",
+          "source": "f00-opu",
+          "target": "f00-docu"
+        },
+        {
+          "id": "f00-se2",
+          "type": "edge",
+          "parent": "f00-sub",
+          "source": "f00-ops",
+          "target": "f00-docs"
+        },
+        {
+          "id": "f00-se3",
+          "type": "edge",
+          "parent": "f00-sub",
+          "source": "f00-ope",
+          "target": "f00-doce"
+        },
+        {
+          "id": "f00-se4",
+          "type": "edge",
+          "parent": "f00-sub",
+          "source": "f00-opp",
+          "target": "f00-docp"
+        },
+        {
+          "id": "f00-unif",
+          "type": "node",
+          "parent": "f00",
+          "label": "[F0-PRO-11] F2: Unificación y\nconsolidación"
+        },
+        {
+          "id": "f00-v1",
+          "type": "node",
+          "parent": "f00",
+          "label": "[F0-ART-15] Req. V.1"
+        },
+        {
+          "id": "f00-g1",
+          "type": "node",
+          "parent": "f00",
+          "label": "[F0-GAT-07] G1: V.1 atómicos\ny trazables"
+        },
+        {
+          "id": "f00-ref",
+          "type": "node",
+          "parent": "f00",
+          "label": "[F0-SUB-03] Refinamiento y Extracción (V.2 → V.3)"
+        },
+        {
+          "id": "f00-n1",
+          "type": "node",
+          "parent": "f00-ref",
+          "label": "[F0-PRO-12] Normalización inicial\n(deduplicación y evidencia)"
+        },
+        {
+          "id": "f00-bench",
+          "type": "node",
+          "parent": "f00-ref",
+          "label": "[F0-PRO-13] F3/F4: Benchmarking adversarial\ny Matriz de síntesis"
+        },
+        {
+          "id": "f00-ext",
+          "type": "node",
+          "parent": "f00-ref",
+          "label": "[F0-PRO-14] Extracción real\nde información"
+        },
+        {
+          "id": "f00-re1",
+          "type": "edge",
+          "parent": "f00-ref",
+          "source": "f00-n1",
+          "target": "f00-bench"
+        },
+        {
+          "id": "f00-re2",
+          "type": "edge",
+          "parent": "f00-ref",
+          "source": "f00-bench",
+          "target": "f00-ext"
+        },
+        {
+          "id": "f00-v2",
+          "type": "node",
+          "parent": "f00",
+          "label": "[F0-ART-16] Req. V.2"
+        },
+        {
+          "id": "f00-g2",
+          "type": "node",
+          "parent": "f00",
+          "label": "[F0-GAT-08] G2: Mitigaciones\ncon métrica"
+        },
+        {
+          "id": "f00-v3",
+          "type": "node",
+          "parent": "f00",
+          "label": "[F0-ART-17] V.3\n(pre-empaquetado)"
+        },
+        {
+          "id": "f00-n2",
+          "type": "node",
+          "parent": "f00",
+          "label": "[F0-PRO-15] F5: Normalización\nestructural (DDS)"
+        },
+        {
+          "id": "f00-seg",
+          "type": "node",
+          "parent": "f00",
+          "label": "[F0-SUB-04] Segregación de Artefactos Base"
+        },
+        {
+          "id": "f00-rf",
+          "type": "node",
+          "parent": "f00-seg",
+          "label": "[F0-ART-18] RF\n(Requisitos)"
+        },
+        {
+          "id": "f00-cu",
+          "type": "node",
+          "parent": "f00-seg",
+          "label": "[F0-ART-19] CU\n(Casos de uso)"
+        },
+        {
+          "id": "f00-rl",
+          "type": "node",
+          "parent": "f00-seg",
+          "label": "[F0-ART-20] RL\n(Roles / RBAC)"
+        },
+        {
+          "id": "f00-lc",
+          "type": "node",
+          "parent": "f00-seg",
+          "label": "[F0-ART-21] Límites y\ncontratos"
+        },
+        {
+          "id": "f00-pkv3",
+          "type": "node",
+          "parent": "f00",
+          "label": "[F0-ART-22] PK - V.3\n(Paquete base)"
+        },
+        {
+          "id": "f00-e1",
+          "type": "edge",
+          "parent": "f00",
+          "source": "f00-idea",
+          "target": "f00-g0"
+        },
+        {
+          "id": "f00-e2",
+          "type": "edge",
+          "parent": "f00",
+          "source": "f00-g0",
+          "target": "f00-busq"
+        },
+        {
+          "id": "f00-e3",
+          "type": "edge",
+          "parent": "f00",
+          "source": "f00-busq",
+          "target": "f00-sub"
+        },
+        {
+          "id": "f00-e4",
+          "type": "edge",
+          "parent": "f00",
+          "source": "f00-sub",
+          "target": "f00-unif"
+        },
+        {
+          "id": "f00-e5",
+          "type": "edge",
+          "parent": "f00",
+          "source": "f00-unif",
+          "target": "f00-v1"
+        },
+        {
+          "id": "f00-e6",
+          "type": "edge",
+          "parent": "f00",
+          "source": "f00-v1",
+          "target": "f00-g1"
+        },
+        {
+          "id": "f00-e7",
+          "type": "edge",
+          "parent": "f00",
+          "source": "f00-g1",
+          "target": "f00-ref"
+        },
+        {
+          "id": "f00-r2a",
+          "type": "edge",
+          "parent": "f00",
+          "source": "f00-ref",
+          "target": "f00-v2",
+          "label": "Bucle R2"
+        },
+        {
+          "id": "f00-r2b",
+          "type": "edge",
+          "parent": "f00",
+          "source": "f00-v2",
+          "target": "f00-ref"
+        },
+        {
+          "id": "f00-e8",
+          "type": "edge",
+          "parent": "f00",
+          "source": "f00-ref",
+          "target": "f00-g2"
+        },
+        {
+          "id": "f00-e9",
+          "type": "edge",
+          "parent": "f00",
+          "source": "f00-g2",
+          "target": "f00-v3"
+        },
+        {
+          "id": "f00-e10",
+          "type": "edge",
+          "parent": "f00",
+          "source": "f00-v3",
+          "target": "f00-n2"
+        },
+        {
+          "id": "f00-e11",
+          "type": "edge",
+          "parent": "f00",
+          "source": "f00-n2",
+          "target": "f00-seg"
+        },
+        {
+          "id": "f00-e12",
+          "type": "edge",
+          "parent": "f00",
+          "source": "f00-seg",
+          "target": "f00-pkv3"
+        },
+        {
+          "id": "f01",
+          "type": "node",
+          "parent": "1",
+          "label": "[F0-SUB-05] Fase 0.1 — Roles, Auditoría de Necesidades y Cierre Documental"
+        },
+        {
+          "id": "f01-pkv3",
+          "type": "node",
+          "parent": "f01",
+          "label": "[F0-ART-23] PK - V.3\n(Paquete base)"
+        },
+        {
+          "id": "f01-desc",
+          "type": "node",
+          "parent": "f01",
+          "label": "[F0-PRO-16] F6: Descomposición\nde roles"
+        },
+        {
+          "id": "f01-pov",
+          "type": "node",
+          "parent": "f01",
+          "label": "[F0-SUB-06] POV - roles"
+        },
+        {
+          "id": "f01-loop",
+          "type": "node",
+          "parent": "f01-pov",
+          "label": "[F0-LOP-04] Loop: necesidades y\npuntos de vista por\nrol × artefacto"
+        },
+        {
+          "id": "f01-pkpov",
+          "type": "node",
+          "parent": "f01-pov",
+          "label": "[F0-ART-24] PK - POV - RL"
+        },
+        {
+          "id": "f01-pe1",
+          "type": "edge",
+          "parent": "f01-pov",
+          "source": "f01-loop",
+          "target": "f01-pkpov"
+        },
+        {
+          "id": "f01-aud",
+          "type": "node",
+          "parent": "f01",
+          "label": "[F0-SUB-07] Auditoría de necesidades"
+        },
+        {
+          "id": "f01-apov",
+          "type": "node",
+          "parent": "f01-aud",
+          "label": "[F0-ART-25] PK - POV - RL"
+        },
+        {
+          "id": "f01-av3",
+          "type": "node",
+          "parent": "f01-aud",
+          "label": "[F0-ART-26] PK - V.3"
+        },
+        {
+          "id": "f01-comp",
+          "type": "node",
+          "parent": "f01-aud",
+          "label": "[F0-PRO-17] Comparación, agregación\ny Mesa de contradicción"
+        },
+        {
+          "id": "f01-res",
+          "type": "node",
+          "parent": "f01-aud",
+          "label": "[F0-LOP-05] Bucle R3: CONF-###\nEndurecimiento / partición"
+        },
+        {
+          "id": "f01-pkv4",
+          "type": "node",
+          "parent": "f01-aud",
+          "label": "[F0-ART-27] PK - V.4"
+        },
+        {
+          "id": "f01-ae1",
+          "type": "edge",
+          "parent": "f01-aud",
+          "source": "f01-apov",
+          "target": "f01-comp"
+        },
+        {
+          "id": "f01-ae2",
+          "type": "edge",
+          "parent": "f01-aud",
+          "source": "f01-av3",
+          "target": "f01-comp"
+        },
+        {
+          "id": "f01-ae3",
+          "type": "edge",
+          "parent": "f01-aud",
+          "source": "f01-comp",
+          "target": "f01-res"
+        },
+        {
+          "id": "f01-ae4",
+          "type": "edge",
+          "parent": "f01-aud",
+          "source": "f01-res",
+          "target": "f01-comp"
+        },
+        {
+          "id": "f01-ae5",
+          "type": "edge",
+          "parent": "f01-aud",
+          "source": "f01-comp",
+          "target": "f01-pkv4"
+        },
+        {
+          "id": "f01-g3",
+          "type": "node",
+          "parent": "f01",
+          "label": "[F0-GAT-09] G3: Conflictos\nresueltos"
+        },
+        {
+          "id": "f01-uni",
+          "type": "node",
+          "parent": "f01",
+          "label": "[F0-PRO-18] F8: Proceso Unicornio\n(delta post-V4)"
+        },
+        {
+          "id": "f01-norm",
+          "type": "node",
+          "parent": "f01",
+          "label": "[F0-PRO-19] Normalización e\nincoherencias"
+        },
+        {
+          "id": "f01-g4",
+          "type": "node",
+          "parent": "f01",
+          "label": "[F0-GAT-10] G4: Baseline DDS"
+        },
+        {
+          "id": "f01-end",
+          "type": "node",
+          "parent": "f01",
+          "label": "[F0-FIN-01] Creación\ndocumentaria\n(DDS listo SDD)"
+        },
+        {
+          "id": "f01-e1",
+          "type": "edge",
+          "parent": "f01",
+          "source": "f01-pkv3",
+          "target": "f01-desc"
+        },
+        {
+          "id": "f01-e2",
+          "type": "edge",
+          "parent": "f01",
+          "source": "f01-desc",
+          "target": "f01-pov"
+        },
+        {
+          "id": "f01-e3",
+          "type": "edge",
+          "parent": "f01",
+          "source": "f01-pov",
+          "target": "f01-aud"
+        },
+        {
+          "id": "f01-e4",
+          "type": "edge",
+          "parent": "f01",
+          "source": "f01-pkv3",
+          "target": "f01-aud",
+          "label": "Trazabilidad directa"
+        },
+        {
+          "id": "f01-e5",
+          "type": "edge",
+          "parent": "f01",
+          "source": "f01-aud",
+          "target": "f01-g3"
+        },
+        {
+          "id": "f01-e6",
+          "type": "edge",
+          "parent": "f01",
+          "source": "f01-g3",
+          "target": "f01-uni"
+        },
+        {
+          "id": "f01-e7",
+          "type": "edge",
+          "parent": "f01",
+          "source": "f01-uni",
+          "target": "f01-norm"
+        },
+        {
+          "id": "f01-e8",
+          "type": "edge",
+          "parent": "f01",
+          "source": "f01-norm",
+          "target": "f01-g4"
+        },
+        {
+          "id": "f01-e9",
+          "type": "edge",
+          "parent": "f01",
+          "source": "f01-g4",
+          "target": "f01-end"
+        }
+      ]
+    }
+  ]
+}

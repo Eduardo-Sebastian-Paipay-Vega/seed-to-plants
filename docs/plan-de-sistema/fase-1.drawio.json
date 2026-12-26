@@ -1,0 +1,302 @@
+{
+  "version": "33.0.9",
+  "data": "<mxGraphModel dx=\"4842\" dy=\"4655\" grid=\"0\" gridSize=\"10\" guides=\"1\" tooltips=\"1\" connect=\"1\" arrows=\"1\" fold=\"1\" page=\"0\" pageScale=\"1\" pageWidth=\"827\" pageHeight=\"1169\" math=\"0\" shadow=\"0\"><root><mxCell id=\"0\"/><mxCell id=\"1\" parent=\"0\"/><mxCell id=\"2\" parent=\"1\" style=\"swimlane;swimlaneCorners=1;whiteSpace=wrap;html=1;strokeColor=#D5DAE1;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#F7F8FA;\" value=\"[F1-SUB-01] Documentación y planeación BACKEND\" vertex=\"1\"><mxGeometry height=\"638\" width=\"1634\" x=\"-199\" y=\"-1689\" as=\"geometry\"/></mxCell><mxCell id=\"3\" edge=\"1\" parent=\"2\" source=\"4\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;libavoidRouting=1;libavoidLanes=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=blockThin;endFill=1;endSize=7;\" target=\"5\" value=\"F1-E-01 (via F1-GATE-00 | R-PLAN-ONLY)\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"4\" parent=\"2\" style=\"ellipse;whiteSpace=wrap;html=1;shapeInside=1;aspect=fixed;strokeColor=#b85450;strokeWidth=1;fontSize=13;fillColor=#f8cecc;gradientColor=#ea6b66;\" value=\"[F1-INI-01] Creación documentaria (desde Fase 0)\" vertex=\"1\"><mxGeometry height=\"80\" width=\"80\" x=\"49\" y=\"273.4999999999999\" as=\"geometry\"/></mxCell><mxCell id=\"5\" parent=\"2\" style=\"rounded=0;whiteSpace=wrap;html=1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;\" value=\"[F1-PRO-01] Descomposición de RFs\" vertex=\"1\"><mxGeometry height=\"60\" width=\"120\" x=\"170\" y=\"283.5000000000001\" as=\"geometry\"/></mxCell><mxCell id=\"6\" edge=\"1\" parent=\"2\" source=\"7\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;libavoidRouting=1;libavoidLanes=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=blockThin;endFill=1;endSize=7;\" target=\"10\" value=\"F1-E-02 (domain-manifest.yaml congelado | LT_V4_SCHEMA_ERROR | GLOSSARY_DRIFT)\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"7\" parent=\"2\" style=\"shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;strokeColor=#FFFFFF;strokeWidth=1;fontSize=12;fillColor=#66FF66;size=16;gradientColor=#FFFFFF;gradientDirection=north;\" value=\"[F1-ART-01] Lt - V.4 (salida)\" vertex=\"1\"><mxGeometry height=\"60\" width=\"46\" x=\"323\" y=\"283.5000000000001\" as=\"geometry\"/></mxCell><mxCell id=\"8\" edge=\"1\" parent=\"2\" source=\"5\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;libavoidRouting=1;libavoidLanes=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=blockThin;endFill=1;endSize=7;\" target=\"7\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"9\" edge=\"1\" parent=\"2\" source=\"10\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;libavoidRouting=1;libavoidLanes=1;entryX=0;entryY=0.75;entryDx=0;entryDy=0;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=blockThin;endFill=1;endSize=7;exitX=1;exitY=0.5;exitDx=0;exitDy=0;\" target=\"27\"><mxGeometry relative=\"1\" as=\"geometry\"><Array as=\"points\"><mxPoint x=\"761\" y=\"314\"/><mxPoint x=\"761\" y=\"313\"/></Array></mxGeometry></mxCell><mxCell id=\"10\" parent=\"2\" style=\"swimlane;swimlaneCorners=1;whiteSpace=wrap;html=1;strokeColor=#D5DAE1;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#F7F8FA;\" value=\"[F1-SUB-02] Proceso de especificación\" vertex=\"1\"><mxGeometry height=\"543\" width=\"336\" x=\"417\" y=\"42\" as=\"geometry\"/></mxCell><mxCell id=\"11\" edge=\"1\" parent=\"10\" source=\"13\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;libavoidRouting=1;libavoidLanes=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=blockThin;endFill=1;endSize=7;\" target=\"15\"><mxGeometry relative=\"1\" as=\"geometry\"><Array as=\"points\"><mxPoint x=\"100\" y=\"65\"/></Array></mxGeometry></mxCell><mxCell id=\"12\" edge=\"1\" parent=\"10\" source=\"13\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;libavoidRouting=1;libavoidLanes=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=blockThin;endFill=1;endSize=7;\" target=\"18\"><mxGeometry relative=\"1\" as=\"geometry\"><Array as=\"points\"><mxPoint x=\"252\" y=\"65\"/></Array></mxGeometry></mxCell><mxCell id=\"13\" parent=\"10\" style=\"shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;strokeColor=#FFFFFF;strokeWidth=1;fontSize=12;fillColor=#66FF66;size=16;gradientColor=#FFFFFF;gradientDirection=north;\" value=\"[F1-ART-02] Lt - V.4 (entrada)\" vertex=\"1\"><mxGeometry height=\"60\" width=\"46\" x=\"153\" y=\"34.5\" as=\"geometry\"/></mxCell><mxCell id=\"14\" edge=\"1\" parent=\"10\" source=\"15\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;libavoidRouting=1;libavoidLanes=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=blockThin;endFill=1;endSize=7;\" target=\"16\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"15\" parent=\"10\" style=\"rounded=0;whiteSpace=wrap;html=1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;\" value=\"[F1-PRO-02] Generación individual de especificaciones (RF)\" vertex=\"1\"><mxGeometry height=\"60\" width=\"120\" x=\"40\" y=\"130\" as=\"geometry\"/></mxCell><mxCell id=\"16\" parent=\"10\" style=\"rounded=0;whiteSpace=wrap;html=1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;\" value=\"[F1-PRO-03] Auditoría de especificaciones (RF)\" vertex=\"1\"><mxGeometry height=\"60\" width=\"120\" x=\"40\" y=\"226\" as=\"geometry\"/></mxCell><mxCell id=\"17\" edge=\"1\" parent=\"10\" source=\"18\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;libavoidRouting=1;libavoidLanes=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=blockThin;endFill=1;endSize=7;\" target=\"19\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"18\" parent=\"10\" style=\"rounded=0;whiteSpace=wrap;html=1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#B5739D;\" value=\"[F1-PRO-04] Modulación de Casos de uso (CU)\" vertex=\"1\"><mxGeometry height=\"60\" width=\"120\" x=\"192\" y=\"130\" as=\"geometry\"/></mxCell><mxCell id=\"19\" parent=\"10\" style=\"rounded=0;whiteSpace=wrap;html=1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#B5739D;\" value=\"[F1-PRO-05] Auditoría de especificaciones de Casos de uso (CU)\" vertex=\"1\"><mxGeometry height=\"60\" width=\"120\" x=\"192\" y=\"226\" as=\"geometry\"/></mxCell><mxCell id=\"20\" edge=\"1\" parent=\"10\" source=\"21\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;libavoidRouting=1;libavoidLanes=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=blockThin;endFill=1;endSize=7;\" target=\"26\"><mxGeometry relative=\"1\" as=\"geometry\"><Array as=\"points\"><mxPoint x=\"176\" y=\"359\"/></Array></mxGeometry></mxCell><mxCell id=\"21\" parent=\"10\" style=\"shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;strokeColor=#FFFFFF;strokeWidth=1;fontSize=12;fillColor=#FF3333;size=16;gradientColor=#FFFFFF;gradientDirection=north;\" value=\"[F1-ART-03] PK - V5\" vertex=\"1\"><mxGeometry height=\"60\" width=\"46\" x=\"77\" y=\"329\" as=\"geometry\"/></mxCell><mxCell id=\"22\" edge=\"1\" parent=\"10\" source=\"16\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;libavoidRouting=1;libavoidLanes=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=blockThin;endFill=1;endSize=7;\" target=\"21\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"23\" edge=\"1\" parent=\"10\" source=\"24\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;libavoidRouting=1;libavoidLanes=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=blockThin;endFill=1;endSize=7;\" target=\"26\"><mxGeometry relative=\"1\" as=\"geometry\"><Array as=\"points\"><mxPoint x=\"190\" y=\"356\"/></Array></mxGeometry></mxCell><mxCell id=\"24\" parent=\"10\" style=\"shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;strokeColor=#FFFFFF;strokeWidth=1;fontSize=12;fillColor=#FF3333;size=16;gradientColor=#FFFFFF;gradientDirection=north;\" value=\"[F1-ART-04] Lt - V5\" vertex=\"1\"><mxGeometry height=\"60\" width=\"46\" x=\"229\" y=\"326\" as=\"geometry\"/></mxCell><mxCell id=\"25\" edge=\"1\" parent=\"10\" source=\"19\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;libavoidRouting=1;libavoidLanes=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=blockThin;endFill=1;endSize=7;\" target=\"24\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"26\" parent=\"10\" style=\"rounded=0;whiteSpace=wrap;html=1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;\" value=\"[F1-PRO-06] Auditoría y verificación de integridad y uso\" vertex=\"1\"><mxGeometry height=\"60\" width=\"120\" x=\"123\" y=\"452\" as=\"geometry\"/></mxCell><mxCell id=\"27\" parent=\"2\" style=\"swimlane;swimlaneCorners=1;whiteSpace=wrap;html=1;strokeColor=#D5DAE1;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#F7F8FA;\" value=\"[F1-SUB-03] INDIVIDUAL - Generación de cada una\" vertex=\"1\"><mxGeometry height=\"247\" width=\"803\" x=\"791\" y=\"128\" as=\"geometry\"/></mxCell><mxCell id=\"28\" parent=\"27\" style=\"rounded=0;whiteSpace=wrap;html=1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;\" value=\"[F1-PRO-07] Distinción Go, Rust y Python · GO FIRST · verificación (.md por cada uno)\" vertex=\"1\"><mxGeometry height=\"144\" width=\"215\" x=\"44\" y=\"56\" as=\"geometry\"/></mxCell><mxCell id=\"29\" parent=\"27\" style=\"rounded=0;whiteSpace=wrap;html=1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;\" value=\"[F1-PRO-08] ¿Cómo implementar? · Desafíos · Plan por módulo/submódulo\" vertex=\"1\"><mxGeometry height=\"144\" width=\"215\" x=\"296\" y=\"56\" as=\"geometry\"/></mxCell><mxCell id=\"30\" edge=\"1\" parent=\"27\" source=\"28\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;libavoidRouting=1;libavoidLanes=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=blockThin;endFill=1;endSize=7;\" target=\"29\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"31\" parent=\"27\" style=\"rounded=0;whiteSpace=wrap;html=1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;\" value=\"[F1-PRO-09] Arquitectura completa prevista a futuro y actual · Arquitectura por parte\" vertex=\"1\"><mxGeometry height=\"144\" width=\"215\" x=\"553\" y=\"56\" as=\"geometry\"/></mxCell><mxCell id=\"32\" edge=\"1\" parent=\"27\" source=\"29\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;libavoidRouting=1;libavoidLanes=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=blockThin;endFill=1;endSize=7;\" target=\"31\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"33\" parent=\"2\" style=\"shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;strokeColor=#FFFFFF;strokeWidth=1;fontSize=12;fillColor=#FF3333;size=16;gradientColor=#FFFFFF;gradientDirection=north;\" value=\"[F1-ART-05] PK - implementación -- RF\" vertex=\"1\"><mxGeometry height=\"60\" width=\"163.5\" x=\"1110.75\" y=\"404\" as=\"geometry\"/></mxCell><mxCell id=\"34\" parent=\"2\" style=\"shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;strokeColor=#FFFFFF;strokeWidth=1;fontSize=12;fillColor=#FF3333;size=16;gradientColor=#FFFFFF;gradientDirection=north;\" value=\"[F1-ART-06] PK - implementación -- CU\" vertex=\"1\"><mxGeometry height=\"60\" width=\"163.5\" x=\"1110.75\" y=\"501\" as=\"geometry\"/></mxCell><mxCell id=\"35\" edge=\"1\" parent=\"2\" source=\"27\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;libavoidRouting=1;libavoidLanes=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=blockThin;endFill=1;endSize=7;\" target=\"33\" value=\"F1-E-15 (via F1-GATE-EXIT -> READY_FOR_PHASE_2 | PHASE1_EXIT_BLOCKED)\"><mxGeometry relative=\"1\" as=\"geometry\"><Array as=\"points\"><mxPoint x=\"1193\" y=\"366\"/><mxPoint x=\"1091\" y=\"366\"/><mxPoint x=\"1091\" y=\"434\"/></Array></mxGeometry></mxCell><mxCell id=\"36\" edge=\"1\" parent=\"2\" source=\"27\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;libavoidRouting=1;libavoidLanes=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=blockThin;endFill=1;endSize=7;exitX=0.25;exitY=1;exitDx=0;exitDy=0;\" target=\"34\" value=\"F1-E-16 (via F1-GATE-EXIT -> READY_FOR_PHASE_2 | PHASE1_EXIT_BLOCKED)\"><mxGeometry relative=\"1\" as=\"geometry\"><Array as=\"points\"><mxPoint x=\"991.8\" y=\"531\"/></Array></mxGeometry></mxCell><mxCell id=\"37\" edge=\"1\" parent=\"1\" source=\"38\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;libavoidRouting=1;libavoidLanes=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=blockThin;endFill=1;endSize=7;\" target=\"2\" value=\"F1-E-17: Inyección FAS-002-INJ -> Gates F1-PRO-03/05/06, F1-PRO-07, F1-PRO-09 (ARCH_VIOLATION)\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"38\" parent=\"1\" style=\"swimlane;swimlaneCorners=1;whiteSpace=wrap;html=1;strokeColor=#D5DAE1;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#F7F8FA;\" value=\"[F1-SUB-04] Implementador de Arquitectura (FAS-002)\" vertex=\"1\"><mxGeometry height=\"846\" width=\"465\" x=\"-832\" y=\"-1721\" as=\"geometry\"/></mxCell><mxCell id=\"39\" parent=\"38\" style=\"swimlane;swimlaneCorners=1;whiteSpace=wrap;html=1;strokeColor=#D5DAE1;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#F7F8FA;\" value=\"[F1-SUB-05] First GO\" vertex=\"1\"><mxGeometry height=\"258.5\" width=\"378\" x=\"43.5\" y=\"54\" as=\"geometry\"/></mxCell><mxCell id=\"40\" parent=\"39\" style=\"shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.05;darkOpacity2=0.1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;\" value=\"[F1-PRO-10] GO (núcleo por defecto)\" vertex=\"1\"><mxGeometry height=\"80\" width=\"120\" x=\"27\" y=\"89.25\" as=\"geometry\"/></mxCell><mxCell id=\"41\" parent=\"39\" style=\"shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.05;darkOpacity2=0.1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;\" value=\"[F1-PRO-11] RUST (satélite + ADR)\" vertex=\"1\"><mxGeometry height=\"80\" width=\"120\" x=\"188\" y=\"43\" as=\"geometry\"/></mxCell><mxCell id=\"42\" parent=\"39\" style=\"shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.05;darkOpacity2=0.1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;\" value=\"[F1-PRO-12] PYTHON (satélite + ADR)\" vertex=\"1\"><mxGeometry height=\"80\" width=\"120\" x=\"188\" y=\"150\" as=\"geometry\"/></mxCell><mxCell id=\"43\" parent=\"38\" style=\"swimlane;swimlaneCorners=1;whiteSpace=wrap;html=1;strokeColor=#D5DAE1;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#F7F8FA;\" value=\"[F1-SUB-06] MONOLITO (L2 Extraction-Ready)\" vertex=\"1\"><mxGeometry height=\"325\" width=\"373.5\" x=\"43.5\" y=\"336\" as=\"geometry\"/></mxCell><mxCell id=\"44\" parent=\"43\" style=\"shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.05;darkOpacity2=0.1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;\" value=\"[F1-PRO-13] MÓDULO (public/domain/app/adapters)\" vertex=\"1\"><mxGeometry height=\"80\" width=\"120\" x=\"42.5\" y=\"129\" as=\"geometry\"/></mxCell><mxCell id=\"45\" parent=\"43\" style=\"shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.05;darkOpacity2=0.1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;\" value=\"[F1-PRO-14] HEXAGONAL (FAS-002 R-01..R-12)\" vertex=\"1\"><mxGeometry height=\"183\" width=\"120\" x=\"218.5\" y=\"80\" as=\"geometry\"/></mxCell><mxCell id=\"46\" edge=\"1\" parent=\"43\" source=\"44\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;libavoidRouting=1;libavoidLanes=1;entryX=0;entryY=0.486;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=blockThin;endFill=1;endSize=7;\" target=\"45\"><mxGeometry relative=\"1\" as=\"geometry\"><Array as=\"points\"><mxPoint x=\"190.50000000000023\" y=\"169\"/><mxPoint x=\"190.50000000000023\" y=\"169\"/></Array></mxGeometry></mxCell><mxCell id=\"47\" edge=\"1\" parent=\"39\" source=\"40\" target=\"41\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;endArrow=blockThin;endFill=1;endSize=7;\" value=\"satélite + ADR\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"48\" edge=\"1\" parent=\"39\" source=\"40\" target=\"42\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;endArrow=blockThin;endFill=1;endSize=7;\" value=\"satélite + ADR\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"49\" parent=\"38\" style=\"rounded=0;whiteSpace=wrap;html=1;strokeColor=#58a6ff;strokeWidth=1;fontSize=12;fontColor=#1B1F24;fillColor=#EEF4FF;\" value=\"[F1-PRO-15] Aislamiento de Datos (db_schema == module_id, sin public/shared/common, migraciones propias, 0 SQL cruzado)\" vertex=\"1\"><mxGeometry height=\"64\" width=\"180\" x=\"43.5\" y=\"680\" as=\"geometry\"/></mxCell><mxCell id=\"50\" parent=\"38\" style=\"rounded=0;whiteSpace=wrap;html=1;strokeColor=#58a6ff;strokeWidth=1;fontSize=12;fontColor=#1B1F24;fillColor=#EEF4FF;\" value=\"[F1-PRO-16] Contratos, Outbox y Resiliencia (v1+, context.Context, timeout 100..30000, DTOs sin db/gorm/sql, DLQ)\" vertex=\"1\"><mxGeometry height=\"64\" width=\"180\" x=\"240\" y=\"680\" as=\"geometry\"/></mxCell><mxCell id=\"51\" parent=\"38\" style=\"rounded=0;whiteSpace=wrap;html=1;strokeColor=#58a6ff;strokeWidth=1;fontSize=12;fontColor=#1B1F24;fillColor=#EEF4FF;\" value=\"[F1-PRO-17] Estándar Documental DDS (R-DOC-FAS002 + /dds-skill-auditor)\" vertex=\"1\"><mxGeometry height=\"64\" width=\"180\" x=\"43.5\" y=\"760\" as=\"geometry\"/></mxCell><mxCell id=\"52\" parent=\"38\" style=\"rounded=0;whiteSpace=wrap;html=1;strokeColor=#58a6ff;strokeWidth=1;fontSize=12;fontColor=#1B1F24;fillColor=#EEF4FF;\" value=\"[F1-PRO-18] Gobernanza ADR-XXX y Evolución L2 -&gt; L3 (net/http fallback, broker, &gt;3x CPU/mem)\" vertex=\"1\"><mxGeometry height=\"64\" width=\"180\" x=\"240\" y=\"760\" as=\"geometry\"/></mxCell><mxCell id=\"53\" edge=\"1\" parent=\"38\" source=\"41\" target=\"45\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;endArrow=blockThin;endFill=1;endSize=7;\" value=\"adapters/outbound/\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"54\" edge=\"1\" parent=\"38\" source=\"42\" target=\"45\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;endArrow=blockThin;endFill=1;endSize=7;\" value=\"adapters/outbound/\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"55\" edge=\"1\" parent=\"38\" source=\"44\" target=\"49\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;endArrow=blockThin;endFill=1;endSize=7;\" value=\"R-04 / R-06\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"56\" edge=\"1\" parent=\"38\" source=\"45\" target=\"50\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;endArrow=blockThin;endFill=1;endSize=7;\" value=\"R-03 / R-10 / R-11\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"57\" edge=\"1\" parent=\"38\" source=\"49\" target=\"51\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;endArrow=blockThin;endFill=1;endSize=7;\" value=\"R-DOC-FAS002\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"58\" edge=\"1\" parent=\"38\" source=\"50\" target=\"52\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;endArrow=blockThin;endFill=1;endSize=7;\" value=\"ADR-XXX\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"59\" parent=\"2\" style=\"rhombus;whiteSpace=wrap;html=1;strokeColor=#d29922;strokeWidth=1.5;fontSize=11;fontColor=#1B1F24;fillColor=#FFF8E6;\" value=\"[F1-GAT-01] F1-GATE-00 (PHASE0_INPUT_INCOMPLETE)\" vertex=\"1\"><mxGeometry height=\"68\" width=\"120\" x=\"108\" y=\"388\" as=\"geometry\"/></mxCell><mxCell id=\"60\" parent=\"2\" style=\"rhombus;whiteSpace=wrap;html=1;strokeColor=#d29922;strokeWidth=1.5;fontSize=11;fontColor=#1B1F24;fillColor=#FFF8E6;\" value=\"[F1-GAT-02] F1-GATE-EXIT (READY_FOR_PHASE_2 / PHASE1_EXIT_BLOCKED)\" vertex=\"1\"><mxGeometry height=\"72\" width=\"150\" x=\"900\" y=\"420\" as=\"geometry\"/></mxCell><mxCell id=\"61\" parent=\"10\" style=\"rounded=1;whiteSpace=wrap;html=1;strokeColor=#f85149;strokeWidth=1.5;fontSize=11;fontColor=#1B1F24;fillColor=#FFEBE9;\" value=\"[F1-PRO-19] ESCALATE_HUMAN (AUDIT_LOOP_EXCEEDED &gt; 2 ciclos)\" vertex=\"1\"><mxGeometry height=\"52\" width=\"150\" x=\"95\" y=\"545\" as=\"geometry\"/></mxCell><mxCell id=\"62\" edge=\"1\" parent=\"2\" source=\"4\" target=\"59\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;dashed=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#d29922;strokeWidth=1.25;fontSize=10;fontColor=#5A626E;endArrow=blockThin;endFill=1;endSize=7;\" value=\"check Fase 0\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"63\" edge=\"1\" parent=\"2\" source=\"59\" target=\"5\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;dashed=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#d29922;strokeWidth=1.25;fontSize=10;fontColor=#5A626E;endArrow=blockThin;endFill=1;endSize=7;\" value=\"PASS\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"64\" edge=\"1\" parent=\"10\" source=\"16\" target=\"15\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;dashed=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#d29922;strokeWidth=1.25;fontSize=10;fontColor=#5A626E;endArrow=blockThin;endFill=1;endSize=7;\" value=\"FAIL -&gt; REMEDIATE (&lt;=2 ciclos)\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"65\" edge=\"1\" parent=\"10\" source=\"19\" target=\"18\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;dashed=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#d29922;strokeWidth=1.25;fontSize=10;fontColor=#5A626E;endArrow=blockThin;endFill=1;endSize=7;\" value=\"FAIL -&gt; REMEDIATE (&lt;=2 ciclos)\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"66\" edge=\"1\" parent=\"10\" source=\"26\" target=\"15\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;dashed=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#d29922;strokeWidth=1.25;fontSize=10;fontColor=#5A626E;endArrow=blockThin;endFill=1;endSize=7;\" value=\"MISMATCH RF (&lt;=2)\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"67\" edge=\"1\" parent=\"10\" source=\"26\" target=\"18\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;dashed=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#d29922;strokeWidth=1.25;fontSize=10;fontColor=#5A626E;endArrow=blockThin;endFill=1;endSize=7;\" value=\"MISMATCH CU (&lt;=2)\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"68\" edge=\"1\" parent=\"10\" source=\"26\" target=\"61\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;dashed=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#f85149;strokeWidth=1.25;fontSize=10;fontColor=#5A626E;endArrow=blockThin;endFill=1;endSize=7;\" value=\"AUDIT_LOOP_EXCEEDED (&gt;2)\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"69\" edge=\"1\" parent=\"2\" source=\"27\" target=\"60\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;dashed=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#d29922;strokeWidth=1.25;fontSize=10;fontColor=#5A626E;endArrow=blockThin;endFill=1;endSize=7;\" value=\"DoR Fase 2\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"70\" edge=\"1\" parent=\"2\" source=\"60\" target=\"33\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;dashed=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#d29922;strokeWidth=1.25;fontSize=10;fontColor=#5A626E;endArrow=blockThin;endFill=1;endSize=7;\" value=\"READY_FOR_PHASE_2\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"71\" edge=\"1\" parent=\"2\" source=\"60\" target=\"34\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;dashed=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#d29922;strokeWidth=1.25;fontSize=10;fontColor=#5A626E;endArrow=blockThin;endFill=1;endSize=7;\" value=\"READY_FOR_PHASE_2\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell></root></mxGraphModel>",
+  "pages": [
+    {
+      "id": "f-vGHO3axJZDyDAqhvbP",
+      "name": "Fase 1",
+      "cells": [
+        {
+          "id": "VT3RVwgKIdvAFPTQoLGc-36",
+          "type": "node",
+          "parent": "1",
+          "label": "Documentaci´n y planeación BACKEND"
+        },
+        {
+          "id": "wPBG3qdCxTzmE0iWeh47-2",
+          "type": "edge",
+          "parent": "VT3RVwgKIdvAFPTQoLGc-36",
+          "source": "tXLgkYrMDge1Vf940ogb-1",
+          "target": "wPBG3qdCxTzmE0iWeh47-1"
+        },
+        {
+          "id": "tXLgkYrMDge1Vf940ogb-1",
+          "type": "node",
+          "parent": "VT3RVwgKIdvAFPTQoLGc-36",
+          "label": "Creación documenaria"
+        },
+        {
+          "id": "wPBG3qdCxTzmE0iWeh47-1",
+          "type": "node",
+          "parent": "VT3RVwgKIdvAFPTQoLGc-36",
+          "label": "Descomposición de RFs&nbsp;"
+        },
+        {
+          "id": "VT3RVwgKIdvAFPTQoLGc-4",
+          "type": "edge",
+          "parent": "VT3RVwgKIdvAFPTQoLGc-36",
+          "source": "VT3RVwgKIdvAFPTQoLGc-1",
+          "target": "VT3RVwgKIdvAFPTQoLGc-3"
+        },
+        {
+          "id": "VT3RVwgKIdvAFPTQoLGc-1",
+          "type": "node",
+          "parent": "VT3RVwgKIdvAFPTQoLGc-36",
+          "label": "Lt - V.4"
+        },
+        {
+          "id": "VT3RVwgKIdvAFPTQoLGc-2",
+          "type": "edge",
+          "parent": "VT3RVwgKIdvAFPTQoLGc-36",
+          "source": "wPBG3qdCxTzmE0iWeh47-1",
+          "target": "VT3RVwgKIdvAFPTQoLGc-1"
+        },
+        {
+          "id": "VT3RVwgKIdvAFPTQoLGc-40",
+          "type": "edge",
+          "parent": "VT3RVwgKIdvAFPTQoLGc-36",
+          "source": "VT3RVwgKIdvAFPTQoLGc-3",
+          "target": "VT3RVwgKIdvAFPTQoLGc-35"
+        },
+        {
+          "id": "VT3RVwgKIdvAFPTQoLGc-3",
+          "type": "node",
+          "parent": "VT3RVwgKIdvAFPTQoLGc-36",
+          "label": "Proceso de especifícación"
+        },
+        {
+          "id": "VT3RVwgKIdvAFPTQoLGc-8",
+          "type": "edge",
+          "parent": "VT3RVwgKIdvAFPTQoLGc-3",
+          "source": "VT3RVwgKIdvAFPTQoLGc-5",
+          "target": "VT3RVwgKIdvAFPTQoLGc-7"
+        },
+        {
+          "id": "VT3RVwgKIdvAFPTQoLGc-14",
+          "type": "edge",
+          "parent": "VT3RVwgKIdvAFPTQoLGc-3",
+          "source": "VT3RVwgKIdvAFPTQoLGc-5"
+        },
+        {
+          "id": "VT3RVwgKIdvAFPTQoLGc-5",
+          "type": "node",
+          "parent": "VT3RVwgKIdvAFPTQoLGc-3",
+          "label": "Lt - V.4"
+        },
+        {
+          "id": "VT3RVwgKIdvAFPTQoLGc-11",
+          "type": "edge",
+          "parent": "VT3RVwgKIdvAFPTQoLGc-3",
+          "source": "VT3RVwgKIdvAFPTQoLGc-7",
+          "target": "VT3RVwgKIdvAFPTQoLGc-9"
+        },
+        {
+          "id": "VT3RVwgKIdvAFPTQoLGc-7",
+          "type": "node",
+          "parent": "VT3RVwgKIdvAFPTQoLGc-3",
+          "label": "Generación individual de cada una."
+        },
+        {
+          "id": "VT3RVwgKIdvAFPTQoLGc-9",
+          "type": "node",
+          "parent": "VT3RVwgKIdvAFPTQoLGc-3",
+          "label": "Auditoria de especifícaciones"
+        },
+        {
+          "id": "VT3RVwgKIdvAFPTQoLGc-16",
+          "type": "edge",
+          "parent": "VT3RVwgKIdvAFPTQoLGc-3",
+          "source": "VT3RVwgKIdvAFPTQoLGc-13",
+          "target": "VT3RVwgKIdvAFPTQoLGc-15"
+        },
+        {
+          "id": "VT3RVwgKIdvAFPTQoLGc-13",
+          "type": "node",
+          "parent": "VT3RVwgKIdvAFPTQoLGc-3",
+          "label": "Modulación de Casos de uso"
+        },
+        {
+          "id": "VT3RVwgKIdvAFPTQoLGc-15",
+          "type": "node",
+          "parent": "VT3RVwgKIdvAFPTQoLGc-3",
+          "label": "Auditoria de especifícaciones de casos de uso"
+        },
+        {
+          "id": "VT3RVwgKIdvAFPTQoLGc-26",
+          "type": "edge",
+          "parent": "VT3RVwgKIdvAFPTQoLGc-3",
+          "source": "VT3RVwgKIdvAFPTQoLGc-18",
+          "target": "VT3RVwgKIdvAFPTQoLGc-25"
+        },
+        {
+          "id": "VT3RVwgKIdvAFPTQoLGc-18",
+          "type": "node",
+          "parent": "VT3RVwgKIdvAFPTQoLGc-3",
+          "label": "PK - V5"
+        },
+        {
+          "id": "VT3RVwgKIdvAFPTQoLGc-20",
+          "type": "edge",
+          "parent": "VT3RVwgKIdvAFPTQoLGc-3",
+          "source": "VT3RVwgKIdvAFPTQoLGc-9",
+          "target": "VT3RVwgKIdvAFPTQoLGc-18"
+        },
+        {
+          "id": "VT3RVwgKIdvAFPTQoLGc-27",
+          "type": "edge",
+          "parent": "VT3RVwgKIdvAFPTQoLGc-3",
+          "source": "VT3RVwgKIdvAFPTQoLGc-21",
+          "target": "VT3RVwgKIdvAFPTQoLGc-25"
+        },
+        {
+          "id": "VT3RVwgKIdvAFPTQoLGc-21",
+          "type": "node",
+          "parent": "VT3RVwgKIdvAFPTQoLGc-3",
+          "label": "Lt - V5"
+        },
+        {
+          "id": "VT3RVwgKIdvAFPTQoLGc-24",
+          "type": "edge",
+          "parent": "VT3RVwgKIdvAFPTQoLGc-3",
+          "source": "VT3RVwgKIdvAFPTQoLGc-15",
+          "target": "VT3RVwgKIdvAFPTQoLGc-21"
+        },
+        {
+          "id": "VT3RVwgKIdvAFPTQoLGc-25",
+          "type": "node",
+          "parent": "VT3RVwgKIdvAFPTQoLGc-3",
+          "label": "Auditoria y verificación DE LA INTEGRIDAD, Y USO DE TODOS."
+        },
+        {
+          "id": "VT3RVwgKIdvAFPTQoLGc-35",
+          "type": "node",
+          "parent": "VT3RVwgKIdvAFPTQoLGc-36",
+          "label": "iNDIVIDUAL - Generación de cada una"
+        },
+        {
+          "id": "VT3RVwgKIdvAFPTQoLGc-28",
+          "type": "node",
+          "parent": "VT3RVwgKIdvAFPTQoLGc-35",
+          "label": "-Implementación y distinción del uso de goo, rust  python.\n\n--GO FIRTS\n\nverifición de cada una de ellas (.md por cada una de ellas)",
+          "html": "-Implementación y distinción del uso de goo, rust&nbsp; python.<div><br></div><div>--GO FIRTS</div><div><br></div><div>verifición de cada una de ellas (.md por cada una de ellas)</div>"
+        },
+        {
+          "id": "VT3RVwgKIdvAFPTQoLGc-31",
+          "type": "node",
+          "parent": "VT3RVwgKIdvAFPTQoLGc-35",
+          "label": "#Cómo implementar?\n\n#Desafíos de la implementación\n\n#Plan de implementación por submodulo/modulo",
+          "html": "#Cómo implementar?<div><br></div><div>#Desafíos de la implementación</div><div><br></div><div>#Plan de implementación por submodulo/modulo</div>"
+        },
+        {
+          "id": "VT3RVwgKIdvAFPTQoLGc-32",
+          "type": "edge",
+          "parent": "VT3RVwgKIdvAFPTQoLGc-35",
+          "source": "VT3RVwgKIdvAFPTQoLGc-28",
+          "target": "VT3RVwgKIdvAFPTQoLGc-31"
+        },
+        {
+          "id": "VT3RVwgKIdvAFPTQoLGc-33",
+          "type": "node",
+          "parent": "VT3RVwgKIdvAFPTQoLGc-35",
+          "label": "Arquitectura completa pre vista a futuro y actual\n\n#Arquitectura por parte.",
+          "html": "Arquitectura completa pre vista a futuro y actual<div><br></div><div>#Arquitectura por parte.</div>"
+        },
+        {
+          "id": "VT3RVwgKIdvAFPTQoLGc-34",
+          "type": "edge",
+          "parent": "VT3RVwgKIdvAFPTQoLGc-35",
+          "source": "VT3RVwgKIdvAFPTQoLGc-31",
+          "target": "VT3RVwgKIdvAFPTQoLGc-33"
+        },
+        {
+          "id": "VT3RVwgKIdvAFPTQoLGc-41",
+          "type": "node",
+          "parent": "VT3RVwgKIdvAFPTQoLGc-36",
+          "label": "PK - implementación -- RF"
+        },
+        {
+          "id": "VT3RVwgKIdvAFPTQoLGc-42",
+          "type": "node",
+          "parent": "VT3RVwgKIdvAFPTQoLGc-36",
+          "label": "PK - implementación -- CU"
+        },
+        {
+          "id": "VT3RVwgKIdvAFPTQoLGc-43",
+          "type": "edge",
+          "parent": "VT3RVwgKIdvAFPTQoLGc-36",
+          "source": "VT3RVwgKIdvAFPTQoLGc-35",
+          "target": "VT3RVwgKIdvAFPTQoLGc-41"
+        },
+        {
+          "id": "VT3RVwgKIdvAFPTQoLGc-44",
+          "type": "edge",
+          "parent": "VT3RVwgKIdvAFPTQoLGc-36",
+          "source": "VT3RVwgKIdvAFPTQoLGc-35",
+          "target": "VT3RVwgKIdvAFPTQoLGc-42"
+        },
+        {
+          "id": "VT3RVwgKIdvAFPTQoLGc-48",
+          "type": "edge",
+          "parent": "1",
+          "source": "VT3RVwgKIdvAFPTQoLGc-47",
+          "target": "VT3RVwgKIdvAFPTQoLGc-36"
+        },
+        {
+          "id": "VT3RVwgKIdvAFPTQoLGc-47",
+          "type": "node",
+          "parent": "1",
+          "label": "Implementador de Arquitectura"
+        },
+        {
+          "id": "VT3RVwgKIdvAFPTQoLGc-50",
+          "type": "node",
+          "parent": "VT3RVwgKIdvAFPTQoLGc-47",
+          "label": "First GO"
+        },
+        {
+          "id": "VT3RVwgKIdvAFPTQoLGc-51",
+          "type": "node",
+          "parent": "VT3RVwgKIdvAFPTQoLGc-50",
+          "label": "GO"
+        },
+        {
+          "id": "VT3RVwgKIdvAFPTQoLGc-52",
+          "type": "node",
+          "parent": "VT3RVwgKIdvAFPTQoLGc-50",
+          "label": "RUST"
+        },
+        {
+          "id": "VT3RVwgKIdvAFPTQoLGc-53",
+          "type": "node",
+          "parent": "VT3RVwgKIdvAFPTQoLGc-50",
+          "label": "PYTHON"
+        },
+        {
+          "id": "VT3RVwgKIdvAFPTQoLGc-54",
+          "type": "node",
+          "parent": "VT3RVwgKIdvAFPTQoLGc-47",
+          "label": "MONOLITI"
+        },
+        {
+          "id": "VT3RVwgKIdvAFPTQoLGc-56",
+          "type": "node",
+          "parent": "VT3RVwgKIdvAFPTQoLGc-54",
+          "label": "MODULO"
+        },
+        {
+          "id": "VT3RVwgKIdvAFPTQoLGc-57",
+          "type": "node",
+          "parent": "VT3RVwgKIdvAFPTQoLGc-54",
+          "label": "HEXAGONAL"
+        },
+        {
+          "id": "VT3RVwgKIdvAFPTQoLGc-58",
+          "type": "edge",
+          "parent": "VT3RVwgKIdvAFPTQoLGc-54",
+          "source": "VT3RVwgKIdvAFPTQoLGc-56",
+          "target": "VT3RVwgKIdvAFPTQoLGc-57"
+        }
+      ]
+    }
+  ]
+}

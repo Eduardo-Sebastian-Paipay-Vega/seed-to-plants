@@ -1,0 +1,8 @@
+errors:
+  ERR_MISSING_META: "Falta bloque metadatos_proyecto en registro_maestro."
+  ERR_DUP_ID: "stakeholder_id o nombre_canonico duplicado en el proyecto."
+  ERR_NO_EVIDENCE: "estado_verificacion == verificado sin evidencia_ref auditable."
+  ERR_OUT_OF_RANGE: "Valor Likert fuera de [1, 5] o factor_solapamiento_pct fuera de [0, 100]."
+  ERR_OVERLAP_UNCHECKED: "Doble conteo potencial no declarado en factor_solapamiento_pct."
+  ERR_UNVERIFIED_SUM: "Intento de sumar fichas con estado_verificacion != verificado en métricas oficiales."
+  ERR_INCOMPLETE_DOC: "Ficha sin expectativas_clave o criterios_exito."

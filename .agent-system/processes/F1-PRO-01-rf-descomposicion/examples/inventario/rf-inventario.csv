@@ -1,0 +1,3 @@
+rf_id,titulo,estado,fuente_ruta,dominio,need_ids,obj_ids,fun_id,std_ids,rl_refs,actores,decision_ref,observaciones,lote
+RF-010,Control presupuestal y aprobación de solicitudes de compra,incluido,guia-descomposicion-rf#8,compras,NEED-010,,FUN-010,,,Solicitante;Gerente de Área,,,LOTE-EJEMPLO
+RF-099,Modo oscuro,excluido_wont_have,pk-v3/EXC-wont-have.yaml,ui,,,,,,,,Ejemplo de exclusión (antipatrón huérfano de la guía),

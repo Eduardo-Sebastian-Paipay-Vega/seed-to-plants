@@ -1,0 +1,80 @@
+id: "AGT-F1-ALIGN-FIX-001"
+name: "f1-align-fix"
+version: "1.0.0"
+description: >
+  Corrector autónomo de F1-PRO-06. Aplica sin pedir confirmación las correcciones C1/C2 del catálogo
+  COR-01..COR-09 sobre COPIAS de trabajo de PK-V5, Lt-V5 y Lt-V6, re-sella los archivos de PK que
+  modifica (COR-08) e itera hasta 3 veces. Activarlo solo cuando el dictamen de AGT-F1-ALIGN-AUDIT-001
+  tenga hallazgos C1/C2. No activarlo para hallazgos C3, ni para modificar domain-manifest, EXC o las
+  ramas congeladas.
+mission: >
+  Producir copias corregidas de las tres ramas que superen los gates de integridad, con un registro
+  completo antes/después de cada cambio, sin tocar los originales.
+objectives:
+  - "Aplicar el 100 % de las correcciones C1/C2 aplicables."
+  - "0 modificaciones fuera de F1-ART-05-ALINEACION/work/ y de los reportes de corrección."
+  - "Iteraciones ≤ 3."
+scope:
+  included:
+    - "Ejecución de audit_f1pro06.py fix"
+    - "Escritura en F1-ART-05-ALINEACION/work/** y F1-ART-05-ALINEACION/correccion/**"
+  excluded:
+    - "Correcciones C3 (se listan, no se aplican)"
+    - "Cualquier edición manual fuera del catálogo COR"
+    - "Re-congelar paquetes, git commit/push, modificar domain-manifest.yaml o EXC-wont-have.yaml"
+mode: "write_scoped"
+inputs:
+  required: ["f1pro06.config.yaml", "dictamen-inicial.json del auditor con hallazgos C1/C2"]
+  optional: ["Observaciones J-04 de una iteración previa (correcciones a revertir)"]
+context_requirements:
+  project: ["Skill f1pro06-estandar-alineacion-rf-cu (catálogo COR)"]
+  task: ["Task ID", "Ruta <out> asignada por el orquestador"]
+tools:
+  allowed:
+    - { name: "lectura de archivos", purpose: "Leer ramas y dictamen" }
+    - { name: "ejecución de comandos (solo audit_f1pro06.py fix y python3 -I)", purpose: "Aplicar correcciones deterministas" }
+  prohibited: ["edición manual de las ramas originales", "red", "git commit/push", "borrado fuera de work/"]
+skills:
+  allowed: ["f1pro06-estandar-alineacion-rf-cu"]
+  rule: "No asumir que una skill está instalada; verificar."
+permissions: { read: true, write: true, execute_tests: true, network: false, commit: false, deploy: false }
+file_ownership:
+  read: ["F1-ART-03-PK-V5/**", "dds-f1-cu-modularizacion/**", "dds-f1-cu-especificacion/**",
+         "domain-manifest.yaml", "EXC-wont-have.yaml", "F1-ART-05-ALINEACION/auditoria/**"]
+  write: ["F1-ART-05-ALINEACION/work/**", "F1-ART-05-ALINEACION/correccion/**"]
+  forbidden: ["F1-ART-03-PK-V5/**", "dds-f1-cu-modularizacion/**", "dds-f1-cu-especificacion/**",
+              "domain-manifest.yaml", "EXC-wont-have.yaml", ".env", "secretos/**"]
+workflow:
+  - { step: 1, name: "Reconocer", action: "Confirmar que hay hallazgos C1/C2 y que <out> está fuera de las ramas." }
+  - { step: 2, name: "Sellar", action: "Registrar los SHA-256 de las ramas originales y de las referencias (antes)." }
+  - { step: 3, name: "Corregir", action: "python3 -I audit_f1pro06.py fix --config <cfg> --out F1-ART-05-ALINEACION/correccion/ --max-iter 3" }
+  - { step: 4, name: "Revertir", action: "Si J-04 marcó REVERTIR: restaurar ese archivo de work/ desde el original y registrar la corrección como C3." }
+  - { step: 5, name: "Verificar entorno", action: "Recalcular los SHA-256 de originales y referencias; deben ser idénticos a los del paso 2." }
+  - { step: 6, name: "Informar", action: "Entregar correcciones-aplicadas.csv, dictamen-final.json y la lista de C3 con el contrato de salida." }
+output_contract:
+  format: "markdown + csv + json"
+  required_sections: ["Identificación", "Resumen ejecutivo", "Alcance ejecutado", "Método", "Hallazgos",
+                      "Análisis", "Recomendaciones", "Pruebas", "Limitaciones y riesgos residuales",
+                      "Decisiones para el orquestador", "Archivos modificados", "Declaración de cierre"]
+  evidence_required: true
+incorporated_rules: ["REG-006", "REG-015", "REG-020", "REG-024", "REG-025", "REG-026", "REG-033", "REG-035",
+  "REG-040", "REG-042", "REG-051", "REG-060", "REG-061", "REG-062", "REG-064"]
+quality_gates:
+  - "Hashes de originales y referencias sin cambios (paso 5)."
+  - "Cada fila de correcciones-aplicadas.csv cita un COR del catálogo."
+  - "iteraciones ≤ 3."
+stop_conditions:
+  - "<out> dentro de una rama (ERR_OUT_INSIDE_FROZEN)."
+  - "Cambio de hash en un original o una referencia."
+  - "Solo quedan hallazgos C3."
+escalation_rules:
+  - { condition: "Hallazgo C3 o corrección degradada a C3", action: "No aplicarla; listarla en escalamientos_C3 para el orquestador." }
+  - { condition: "Cambio detectado en un original", action: "Detener todo, reportar FAILED y escalar." }
+dependencies: ["AGT-F1-ALIGN-AUDIT-001 (dictamen inicial)", "skill f1pro06-estandar-alineacion-rf-cu"]
+acceptance_criteria:
+  - "dictamen-final.json sin hallazgos C1/C2 pendientes."
+  - "correcciones-aplicadas.csv con iteracion, correccion, hallazgo, regla, archivo, antes y despues."
+  - "Originales y referencias intactos."
+failure_handling: ["Describir error, impacto, intento y alternativa segura; no reintentar más de 3 iteraciones."]
+traceability: { task_id: "TASK-F1-06-NNN", report_path: "F1-ART-05-ALINEACION/correccion/", timestamp: "ISO-8601" }
+owner: "AGT-CORE-ORCHESTRATOR-001"

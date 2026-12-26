@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FAS-006 Ficha POV por Rol (F0-SUB-06)",
+  "type": "object",
+  "required": [
+    "pov_id",
+    "rol_id",
+    "stk_refs",
+    "declaracion_pov",
+    "contexto_operativo",
+    "necesidades",
+    "servicios_mas_usados",
+    "propuestas_ampliacion",
+    "auditoria_rbac_limites",
+    "tensiones_inter_rol"
+  ],
+  "properties": {
+    "pov_id": { "type": "string", "pattern": "^POV-ROL-[0-9]{3}$" },
+    "rol_id": { "type": "string", "minLength": 3 },
+    "stk_refs": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "pattern": "^STK-[0-9]{3}$" }
+    },
+    "declaracion_pov": { "type": "string", "minLength": 40, "maxLength": 400 },
+    "contexto_operativo": {
+      "type": "object",
+      "required": ["canal_principal", "frecuencia_acceso", "dispositivo_predominante"],
+      "properties": {
+        "canal_principal": { "enum": ["web", "movil", "api", "presencial_asistido", "hibrido"] },
+        "frecuencia_acceso": { "enum": ["diaria_intensiva", "diaria", "semanal", "mensual", "eventual"] },
+        "dispositivo_predominante": { "enum": ["desktop", "mobile", "tablet", "mixto"] }
+      }
+    },
+    "necesidades": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "required": ["nec_id", "descripcion", "tipo", "estado_cobertura", "refs_pk_v3", "evidencia_etiqueta"],
+        "properties": {
+          "nec_id": { "type": "string", "pattern": "^NEC-[0-9]{3}$" },
+          "descripcion": { "type": "string", "minLength": 10 },
+          "tipo": { "enum": ["explicita", "implicita", "regulatoria"] },
+          "estado_cobertura": { "enum": ["cubierta", "parcial", "brecha"] },
+          "refs_pk_v3": { "type": "array", "items": { "type": "string" } },
+          "evidencia_etiqueta": { "enum": ["[VERIFICADO]", "[ESTANDAR]", "[INFERIDO]", "[POR VERIFICAR]"] }
+        }
+      }
+    },
+    "servicios_mas_usados": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "required": ["cu_o_rf_ref", "nombre_servicio", "frecuencia", "criticidad", "volumen_estimado", "friccion_actual"],
+        "properties": {
+          "cu_o_rf_ref": { "type": "string" },
+          "nombre_servicio": { "type": "string" },
+          "frecuencia": { "enum": ["diaria_intensiva", "diaria", "semanal", "mensual", "eventual"] },
+          "criticidad": { "enum": ["alta", "media", "baja"] },
+          "volumen_estimado": { "type": "string" },
+          "friccion_actual": { "type": "string" }
+        }
+      }
+    },
+    "propuestas_ampliacion": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": ["prop_id", "titulo", "problema_que_resuelve", "impacto_esperado", "modulo_afectado", "chequeo_wont_have", "veredicto"],
+        "properties": {
+          "prop_id": { "type": "string", "pattern": "^PROP-[0-9]{3}$" },
+          "titulo": { "type": "string" },
+          "problema_que_resuelve": { "type": "string" },
+          "impacto_esperado": { "enum": ["alto", "medio", "bajo"] },
+          "modulo_afectado": { "type": "string" },
+          "chequeo_wont_have": { "enum": ["limpio", "colision_exc"] },
+          "veredicto": { "enum": ["candidata_v4", "diferida_backlog", "rechazada_wont_have"] }
+        }
+      }
+    },
+    "auditoria_rbac_limites": {
+      "type": "object",
+      "required": ["permisos_faltantes", "permisos_excesivos", "reglas_rn_en_friccion"],
+      "properties": {
+        "permisos_faltantes": { "type": "array", "items": { "type": "string" } },
+        "permisos_excesivos": { "type": "array", "items": { "type": "string" } },
+        "reglas_rn_en_friccion": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "tensiones_inter_rol": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "required": ["conf_ref", "rol_contraparte", "descripcion_choque", "severidad"],
+        "properties": {
+          "conf_ref": { "type": "string", "pattern": "^CONF-[0-9]{3}$" },
+          "rol_contraparte": { "type": "string" },
+          "descripcion_choque": { "type": "string" },
+          "severidad": { "enum": ["bloqueante", "alta", "media", "baja"] }
+        }
+      }
+    }
+  }
+}

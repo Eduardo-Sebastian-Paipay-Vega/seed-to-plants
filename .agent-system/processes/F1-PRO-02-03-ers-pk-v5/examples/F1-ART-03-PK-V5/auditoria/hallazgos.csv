@@ -1,0 +1,3 @@
+id,ronda,rf_codigo,dimension,severidad,descripcion,evidencia,estado,plan_correccion
+HAL-001,1,RF-AUT-USR-001,atomicidad,Mayor,"Descripción Formal compuesta (validar y otorgar acceso) en la versión de entrada","§5 del estándar: 'validar las credenciales … y otorgar acceso'",cerrado,Acceso movido a postcondición y RP-01
+HAL-002,1,RF-AUT-USR-001,completitud,Menor,"RA-01 sin variantes; confirmar si 2FA aplica en una fase posterior","Matriz de rutas, fila RA-01",abierto,Confirmar con dueño de V4-012

@@ -10,6 +10,8 @@
 ---
 
 ## 📚 Documentación Rápida
+* 📋 **[PLAN DE SISTEMA — Fases de Evolución (`Fase 0`)](docs/plan-de-sistema/README.md)**
+* 🧭 **[Mapa Maestro de Capas y Submódulos (`L0`–`L5` · 19 submódulos · 59 skills)](docs/MAPA_CAPAS_Y_SUBMODULOS.md)**
 * 🗺️ **[Arquitectura, Flujo Natural por Necesidad y Auditoría Completa de Skills](docs/ARQUITECTURA_Y_FLUJO_SKILLS.md)**
 * 📖 **[Manual de Uso para el Desarrollador (Guía paso a paso y Cheat Sheet)](docs/MANUAL_DE_USO.md)**
 * ⚙️ **[Guía de Configuración para Agentes (Claude, Cursor, Antigravity, Windsurf, Copilot)](docs/CONFIGURACION_AGENTES.md)**
@@ -18,7 +20,7 @@
 
 ## 🗺️ Ciclo de Vida Completo del Software (Flujo Natural con `/pt`, Spec Kit y OpenSpec)
 
-> De las **59 skills propias** (+ **24 externas oficiales de Cloudflare** y **2 librerías SDD read-only**: `spec-kit` + `openspec`), el núcleo operativo son **34 skills Core** organizadas en **6 dominios**.  
+> De las **59 skills propias** (+ **25 externas oficiales de Cloudflare** y **2 librerías SDD read-only**: `spec-kit` + `openspec` = **84 skills instalables**), el núcleo operativo son **34 skills Core** organizadas en **6 Capas (`L0`–`L5`) y 19 Submódulos (`L0.1`–`L5.4`)** — ver **[`docs/MAPA_CAPAS_Y_SUBMODULOS.md`](docs/MAPA_CAPAS_Y_SUBMODULOS.md)**.  
 > **`/pt`** actúa como puerta de entrada táctica para todo el ciclo de vida del software: decide si usar **`spec-kit`** (proyecto nuevo) u **`OpenSpec`** (repo existente), arma prompts de 12 parámetros sin alucinaciones y coordina tus skills Core hasta producción.  
 > Ver **esquema normativo ISO/IEC/IEEE 29148 + 15288 + 25010 (Etapas `E0–E7` y Ciclos Macro/Meso/Micro)** en **[`docs/ARQUITECTURA_Y_FLUJO_SKILLS.md`](docs/ARQUITECTURA_Y_FLUJO_SKILLS.md#00--esquema-maestro-de-derivación-progresiva-y-ciclos-isoiecieee-291482018--152882023--250102023)**, **gráficas separadas por capa** ([Entrada/SDD](docs/ARQUITECTURA_Y_FLUJO_SKILLS.md#11--capa-de-entrada-táctica-onboarding-y-sdd) · [Backend & BD](docs/ARQUITECTURA_Y_FLUJO_SKILLS.md#12--capa-de-backend-apis-y-base-de-datos) · [Frontend SDD](docs/ARQUITECTURA_Y_FLUJO_SKILLS.md#13--capa-de-frontend-sdd-identidad-visual-y-uiux) · [Landing & SEO](docs/ARQUITECTURA_Y_FLUJO_SKILLS.md#14--capa-de-sitio-público-landing-seo-y-rendimiento) · [Docs & Gobernanza](docs/ARQUITECTURA_Y_FLUJO_SKILLS.md#15--capa-de-documentación-viva-y-gobierno-de-cambios-docs) · [Cloud & DevOps](docs/ARQUITECTURA_Y_FLUJO_SKILLS.md#16--capa-de-infraestructura-cloud-devops-y-git)) y jerarquía máquina en **[`skills-hierarchy.json`](skills-hierarchy.json)**.
 
@@ -48,7 +50,7 @@ flowchart TD
 
     GATE -->|"❌ FAIL (auto-corrección · máx 3 fallos / Circuit Breaker)"| PT
     GATE -->|"✅ PASS"| CHG["📋 /change-governance (CHG-XXXX)"]
-    CHG --> DEP["☁️ Infra AS-IS/TO-BE & Deploy: /infra-as-is-to-be → /cl-flare (24 skills CF) | GCP staging"]
+    CHG --> DEP["☁️ Infra AS-IS/TO-BE & Deploy: /infra-as-is-to-be → /cl-flare (25 skills CF) | GCP staging"]
     CHG --> DOC["📚 /actualizar-contexto → guías, manuales y reporte semanal"]
 
     DEP -.->|"🔄 Siguiente iteración"| PT
@@ -305,7 +307,7 @@ Organizado por **6 dominios funcionales** separando **🟢 Core** (motor diario)
 | Comando | Nivel | Descripción |
 | :--- | :---: | :--- |
 | **`/infra-as-is-to-be`** | 🟢 Core | **Pre-Arquitectura (AS-IS) & Arquitectura Objetivo (TO-BE)** (`seed infra`): documenta infraestructura en 6 capas, jerarquía de caché de 4 niveles, distribución híbrida (Cloudflare + servicios administrados) y roadmap por fases `1..6`. |
-| **`/cl-flare`** | 🟢 Core | **Orquestador Multi-Agente Cloudflare** (`seed cf`, `#crear`, `#subida`, `#actualización`): coordina las 24 skills oficiales de Cloudflare con 5 subagentes de evaluación. |
+| **`/cl-flare`** | 🟢 Core | **Orquestador Multi-Agente Cloudflare** (`seed cf`, `#crear`, `#subida`, `#actualización`): coordina las 25 skills oficiales de Cloudflare con 5 subagentes de evaluación. |
 | **`/resolver-conflicto-merge`** | 🔵 Especialista | Resolución determinista de conflictos Git en CLI con verificación de hunks, grep de imports y tests. |
 | **`/reporte-semanal-resumen`** | 🔵 Especialista | Extrae commits de Git de la semana y redacta el informe ejecutivo de avance en lenguaje de gerencia. |
 | **`/diagnostico-staging`** | 🔵 Especialista | Diagnóstico en Google Cloud Platform: Cloud Run, Cloud SQL, sincronización de Jobs de migración y logs. |
@@ -314,11 +316,11 @@ Organizado por **6 dominios funcionales** separando **🟢 Core** (motor diario)
 </details>
 
 <details>
-<summary><b>7. ☁️ Fuentes Externas Oficiales — Read-Only (Cloudflare · 24 skills + Spec Kit & OpenSpec · 2 librerías SDD)</b></summary>
+<summary><b>7. ☁️ Fuentes Externas Oficiales — Read-Only (Cloudflare · 25 skills + Spec Kit & OpenSpec · 2 librerías SDD)</b></summary>
 
 Integradas como **submódulos oficiales inmutables** en `external/` (solo lectura — nadie las modifica manualmente):
 
-* **Skills instalables (`kind: "skills"`):** `external/cloudflare-skills` ([`cloudflare/skills`](https://github.com/cloudflare/skills), **24 skills**).
+* **Skills instalables (`kind: "skills"`):** `external/cloudflare-skills` ([`cloudflare/skills`](https://github.com/cloudflare/skills), **25 skills**).
 * **Plantillas SDD de referencia (`kind: "templates"`, consumidas por `/pt` sin inflar el menú de skills):**
   * `external/spec-kit` ([`github/spec-kit`](https://github.com/github/spec-kit)) — plantillas SDD Greenfield (`constitution`, `spec`, `plan`, `tasks`, `checklist`).
   * `external/openspec` ([`Fission-AI/OpenSpec`](https://github.com/Fission-AI/OpenSpec)) — plantillas SDD Brownfield (`proposal`, `spec` delta, `design`, `tasks`).
@@ -336,7 +338,7 @@ Integradas como **submódulos oficiales inmutables** en `external/` (solo lectur
   node scripts/install.mjs --target claude-project --include-external
   ```
 
-Incluye las **24 skills oficiales de Cloudflare**: `agents-sdk`, `artifacts`, `basin`, `cf-cli`, `cloudflare`, `cloudflare-app-bootstrap`, `cloudflare-email-service`, `cloudflare-one`, `cloudflare-one-migrations`, `durable-objects`, `flagship`, `frameworks-on-cloudflare`, `gateway-workers`, `k2`, `nextjs-on-cloudflare`, `sandbox-migrate-to-next`, `sandbox-next`, `sandbox-stable`, `turnstile-spin`, `web-perf`, `workers-best-practices`, `workers-development`, `workers-profiling` y `wrangler`.
+Incluye las **25 skills oficiales de Cloudflare**: `agents-sdk`, `artifacts`, `basin`, `cf-cli`, `cloudflare`, `cloudflare-app-bootstrap`, `cloudflare-email-service`, `cloudflare-one`, `cloudflare-one-migrations`, `durable-objects`, `flagship`, `frameworks-on-cloudflare`, `gateway-workers`, `k2`, `nextjs-on-cloudflare`, `programmable-flow-protection`, `sandbox-migrate-to-next`, `sandbox-next`, `sandbox-stable`, `turnstile-spin`, `web-perf`, `workers-best-practices`, `workers-development`, `workers-profiling` y `wrangler`.
 
 </details>
 

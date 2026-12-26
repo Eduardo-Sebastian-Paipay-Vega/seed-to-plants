@@ -1,0 +1,50 @@
+workflow_spec:
+  id: "FAS-008" # Renombrado desde FAS-001 para evitar colisión con fas-001-compuertas-calidad.md
+  integrado_en: "F0-PRO-18 (/f0-proceso-unicornio)"
+  variante: "Pipeline Hibrido de Descubrimiento Basado en Evidencia (JTBD + Kano + Benchmarking + ICE/RICE)"
+  configuracion:
+    umbral_evidencia_minima: 2      # [INFERIDO] PV-01/PV-02
+    max_candidatas_activas: 3       # [INFERIDO] PV-02 (maximo duro <= 5)
+    ratio_paridad_unicornio: "80/20" # [INFERIDO] PV-02 (maximo 30% esfuerzo unicornio)
+    umbral_puntaje_aprobacion: 35.0 # [INFERIDO] PV-01
+    umbral_puntaje_aplazar_min: 20.0
+  enums:
+    operador_creacion:
+      - ELIMINAR_PASO
+      - AUTOMATIZAR_DECISION
+      - ANTICIPAR_ERROR
+      - UNIFICAR_CONTEXTO
+      - AUTOCOMPLETAR_CON_DATOS
+      - INVERTIR_FLUJO
+    clasificacion_kano:
+      - MUST_BE
+      - PERFORMANCE
+      - ATTRACTIVE
+      - INDIFFERENT
+    estado_candidata:
+      - BORRADOR
+      - EN_EVALUACION
+      - APROBADA
+      - APLAZADA
+      - DESCARTADA
+  formula:
+    puntaje_compuesto: "round(puntaje_impacto * (puntaje_confianza / 100) * puntaje_viabilidad, 2)"
+  reglas_rfc2119:
+    R-01: "DEBE vincular cada funcion_unicornio a dolor_critico_id y >= umbral_evidencia_minima fuentes."
+    R-02: "DEBE declarar 1 o 2 operador_creacion validos e hipotesis_valor (20..240 chars) con metrica observable."
+    R-03: "DEBE aprobar solo si puntaje_compuesto >= 35.0 y clasificacion_kano == ATTRACTIVE."
+    R-04: "NO DEBE clasificar MUST_BE como funcion unicornio."
+    R-05: "NO DEBE proponer tecnologia de moda sin paso eliminado o metrica mejorada."
+    R-06: "NO DEBE superar max_candidatas_activas (3) ni 30% de esfuerzo total en unicornios."
+    R-07: "DEBERIA validar cada APROBADA con prototipo/PoC antes de arquitectura completa."
+    R-08: "PUEDE combinar 2 operador_creacion si atacan el mismo dolor_critico_id."
+  errores:
+    - ERR_SIN_EVIDENCIA
+    - ERR_MEZCLA_KANO
+    - ERR_SOLUCION_SIN_DOLOR
+    - ERR_PUNTAJE_FUERA_RANGO
+    - ERR_EXCESO_UNICORNIOS
+  por_verificar:
+    - { id: PV-01, ref: "5.1", nota: "Calibrar umbral puntaje_compuesto >= 35.0 tras primer ciclo [INFERIDO]" }
+    - { id: PV-02, ref: "5.1", nota: "Ajustar max_candidatas_activas=3 y ratio 80/20 segun equipo [INFERIDO]" }
+    - { id: PV-03, ref: "5.3", nota: "Confirmar acceso a usuarios reales vs mineria competitiva [POR VERIFICAR]" }

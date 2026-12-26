@@ -1,0 +1,32 @@
+id: "F1-ART-03"
+version_paquete: "PK-V5"
+fecha: "2026-12-26"
+origen: "Lista V4 (/pk-v4/) → F1-PRO-02 → F1-PRO-03"
+decision_gate_F1_03: "APROBADO CON OBSERVACIONES"
+linea_base_requisitos: true
+n_items_v4: 2
+n_rf_especificados: 1
+conteo_estados:
+  APROBADO_OBS: 1
+  DESCARTADO: 1
+metricas:
+  IC_V4: 100.0
+  ICE: 100.0
+  TAL_global: 0.0
+  TAL_critica_alta: 0.0
+  ICRE_transaccional: 100.0
+  ICRE_global: 100.0
+  IV: 100.0
+  DDE: 1.0
+archivos:
+  - { ruta: "00_INDICE_PK_V5.md", sha256: "bf535a27159cb4b4761e847d5763ce172143e59ff763ac206ddedc548961f93c", bytes: 1018 }
+  - { ruta: "_estado/bitacora-loop.md", sha256: "9b0cac2825504dafe01cc7f24195b8cfaad4c3f5696f984edd33bd79cfa31ac0", bytes: 386 }
+  - { ruta: "_estado/cola.csv", sha256: "274e0d715ee915427e3a34062052a83cb076ee4fe3d4b8ff7bb686c5701e7e0a", bytes: 296 }
+  - { ruta: "auditoria/DICTAMEN-F1-03.md", sha256: "e501579e41cc9d3c7150955536693d16f08b1bd7241d66346c57df7df027f67c", bytes: 938 }
+  - { ruta: "auditoria/hallazgos.csv", sha256: "4f19958f149f74b19560f63449121c2891d82b48819ba8b7b1f8a1244ecba220", bytes: 508 }
+  - { ruta: "auditoria/metricas.json", sha256: "acf3df91687b488d825ab593fee0a9ed444075ec5862a0753f5edb29d8af0ad5", bytes: 1225 }
+  - { ruta: "auditoria/metricas.md", sha256: "d5872343874c1b3355bce88a461897aa79abccc09defc7c05c3859caa9c75f63", bytes: 696 }
+  - { ruta: "auditoria/validacion-estructural.md", sha256: "cb9da2b12a5299b4f73458c95d812ac03e8550756abf417b5b2320b9ebccd03b", bytes: 232 }
+  - { ruta: "entrada/lista-v4.csv", sha256: "8bd2169998f0818d5e53304c16aa9fbeccca18f94448c7230ff8e910a23af2d5", bytes: 381 }
+  - { ruta: "especificaciones/RF-AUT-USR-001.md", sha256: "e12592d400722d07242e42aabf5859415c73c13a3a3594e912c39f3673b46b04", bytes: 4877 }
+  - { ruta: "trazabilidad/matriz-v4-rf-acc.csv", sha256: "b194b7f52ff609fb3aca6e96dad2f9ca0ae104d891d27984445f3de16b864f83", bytes: 289 }

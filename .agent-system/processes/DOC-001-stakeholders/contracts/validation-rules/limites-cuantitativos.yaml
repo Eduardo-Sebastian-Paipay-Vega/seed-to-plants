@@ -1,0 +1,59 @@
+limites_cuantitativos:
+  escalas_likert:
+    campos: [poder_influencia, interes_impacto, legitimidad, urgencia]
+    min: 1
+    recomendado: "1..5"
+    max: 5
+    unidad: "entero"
+    accion_al_exceder: "Rechazar carga (ERR_OUT_OF_RANGE)"
+    evidencia: "[ESTANDAR]"
+  factor_solapamiento_pct:
+    min: 0.0
+    recomendado: "0.0..50.0"
+    max: 100.0
+    unidad: "%"
+    accion_al_exceder: "Rechazar carga; si es 100%, cantidad_personas_neta = 0"
+    evidencia: "[INFERIDO]"
+  tasa_verificacion_pct_cierre_inicio:
+    min: 80.0
+    recomendado: 95.0
+    max: 100.0
+    unidad: "%"
+    accion_al_exceder: "Emitir alerta de compuerta; impedir cierre sin aprobacion del sponsor"
+    evidencia: "[INFERIDO] PV-02"
+  pesos_indice_prioridad_suma:
+    min: 1.00
+    recomendado: 1.00
+    max: 1.00
+    unidad: "suma_decimal"
+    accion_al_exceder: "Error de configuracion; la suma debe ser exactamente 1.00"
+    evidencia: "[ESTANDAR]"
+  expectativas_clave_por_ficha:
+    min: 1
+    recomendado: "2..5"
+    max: 10
+    unidad: "items"
+    accion_al_exceder: "Exigir consolidacion si supera 10 items"
+    evidencia: "[INFERIDO]"
+
+contratos_integracion_4_6:
+  upstream:
+    - artefacto: "Acta de Constitucion / Organigrama / Padron / /pk-v3/domains/03-rl/*"
+      obligatorio: true
+      fallo: "Bloquear paso a verificado; mantener en candidato"
+  downstream:
+    - artefacto: "Matriz de Requisitos (REQ-XXX)"
+      obligatorio: true
+      fallo: "Rechazar requisito huerfano sin stakeholder verificado"
+    - artefacto: "Plan de Comunicaciones"
+      obligatorio: false
+      fallo: "Aplicar frecuencia de comunicacion por defecto (mensual)"
+    - artefacto: "F0-SUB-06 (POV - roles)"
+      obligatorio: true
+      fallo: "Bloquear loop de roles hasta DOC001_APROBADO en handoff.yaml"
+
+reglas_ubicacion_3_3:
+  metadatos_proyecto: "Bloque 1 (1..1) -> ERR_MISSING_META si falta"
+  metricas_calculadas: "Bloque 2 (1..1) -> recalcular siempre; prohibidos valores manuales"
+  fichas_stakeholders: "Bloque 3 (1..N, ordenado por indice_prioridad desc) -> N=0 => pendiente_levantamiento"
+  bloque_beneficiario_nota: "Si categoria_beneficiario == no_beneficiario, aporta 0 a beneficiarios_totales (R-03 y Caso A: STK-001 conserva neta=1 en personas_totales_alcance)."

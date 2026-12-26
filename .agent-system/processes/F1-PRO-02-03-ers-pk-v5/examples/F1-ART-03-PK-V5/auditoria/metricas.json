@@ -1,0 +1,60 @@
+{
+  "n_rf": 1,
+  "n_v4": 2,
+  "v4_cubiertos": 2,
+  "metricas": {
+    "IC_V4": 100.0,
+    "ICE": 100.0,
+    "TAL_global": 0.0,
+    "TAL_critica_alta": 0.0,
+    "ICRE_transaccional": 100.0,
+    "ICRE_global": 100.0,
+    "IV": 100.0,
+    "DDE": 1.0
+  },
+  "umbrales": {
+    "IC_V4": {
+      "cumple": true,
+      "umbral": "= 100 %",
+      "bloqueante": true
+    },
+    "IV": {
+      "cumple": true,
+      "umbral": "= 100 %",
+      "bloqueante": true
+    },
+    "ICRE_transaccional": {
+      "cumple": true,
+      "umbral": "= 100 % (RF que alteran datos o usan sistemas externos)",
+      "bloqueante": true
+    },
+    "TAL_critica_alta": {
+      "cumple": true,
+      "umbral": "= 0 % en Crítica/Alta",
+      "bloqueante": true
+    },
+    "ICE": {
+      "cumple": true,
+      "umbral": "≥ 98 %",
+      "bloqueante": false
+    },
+    "TAL_global": {
+      "cumple": true,
+      "umbral": "≤ 2 %",
+      "bloqueante": false
+    },
+    "DDE": {
+      "cumple": false,
+      "umbral": "≤ 0.10",
+      "bloqueante": false
+    }
+  },
+  "hallazgos_abiertos": {
+    "Critico": 0,
+    "Mayor": 0,
+    "Menor": 1
+  },
+  "mayores_sin_plan": [],
+  "errores_estructurales": 0,
+  "decision_gate_F1_03": "APROBADO CON OBSERVACIONES"
+}

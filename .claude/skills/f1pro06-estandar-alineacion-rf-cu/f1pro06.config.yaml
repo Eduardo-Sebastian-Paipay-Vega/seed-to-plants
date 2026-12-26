@@ -1,0 +1,34 @@
+# Plantilla de configuracion de F1-PRO-06 (rutas relativas a este archivo).
+# Ajustar a la estructura real del repositorio DDS. Los valores comentados son los por defecto [SUP].
+rf_pk: ../F1-ART-03-PK-V5                 # Rama RF (congelada, solo lectura)
+cu_mod: ../dds-f1-cu-modularizacion       # Lt-V5 (G1, solo lectura)
+cu_spec: ../dds-f1-cu-especificacion      # Lt-V6 (G2, solo lectura)
+domain_manifest: ../domain-manifest.yaml  # Referencia comun (F1-E-02, solo lectura)
+exc: ../EXC-wont-have.yaml                # Referencia comun (solo lectura)
+
+far04:                                    # Evidencia de audit_far04.py: usar UNA de las dos
+  # cmd: ["python3", "../dds-f1-cu-modularizacion/audit_far04.py", "../dds-f1-cu-modularizacion"]
+  report: ../dds-f1-cu-modularizacion/far04.json   # {"exit_code": 0, ...}
+
+# layout:                                 # SUP-001..SUP-005
+#   rf_specs_glob: "especificaciones/RF-*.md"
+#   matrix_csv: "trazabilidad/matriz-v4-rf-acc.csv"
+#   dictamen_md: "auditoria/DICTAMEN-F1-03.md"
+#   metricas_json: "auditoria/metricas.json"
+#   hallazgos_csv: "auditoria/hallazgos.csv"
+#   validacion_md: "auditoria/validacion-estructural.md"
+#   pk_manifest: "manifest-pk-v5.yaml"
+#   pk_index: "00_INDICE_PK_V5.md"
+#   cola_csv: "_estado/cola.csv"
+#   cu_dictionary: "diccionario-cu.yaml"
+#   cu_specs_glob: "**/CU-*.md"
+# columns:
+#   matrix:    {v4: v4_id, rf: rf_id, acc: acc_id}
+#   hallazgos: {id: id, estado: estado, escalamiento: documento_escalamiento}
+#   cola:      {id: id, estado: estado}
+# regex:
+#   rf_id: '^RF-[A-Z0-9]+-[A-Z0-9]+-\d{3}$'
+#   cu_id: '^CU-[A-Z0-9]+(-[A-Z0-9]+)*-\d{3}$'
+#   acc_id: '\bACC-[A-Z0-9]+(?:-[A-Z0-9]+)*\b'
+# sections: {rf: 6, cu: 20}
+# chk_cu: 16

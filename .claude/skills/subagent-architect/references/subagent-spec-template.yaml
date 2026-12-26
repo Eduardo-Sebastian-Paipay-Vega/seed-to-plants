@@ -1,0 +1,135 @@
+# Plantilla maestra portable de definición de subagente (25 campos obligatorios)
+# Fuente de verdad independiente del proveedor.
+# Si un campo no aplica, declararlo explícitamente como "No aplica" y justificarlo.
+
+id: "AGT-DOMAIN-TASK-001"
+name: "Nombre operativo del subagente"
+version: "1.0.0"
+description: >
+  Especialidad concreta y condiciones exactas en las que el orquestador debe activarlo
+  (y cuándo NO activarlo).
+
+mission: >
+  Resultado principal y verificable que debe producir.
+
+objectives:
+  - "Objetivo verificable 1"
+  - "Objetivo verificable 2"
+
+scope:
+  included:
+    - "Actividad permitida 1"
+    - "Actividad permitida 2"
+  excluded:
+    - "Actividad prohibida 1"
+    - "Actividad prohibida 2"
+
+mode: "read_only" # read_only | review_only | write_scoped | test_only
+
+inputs:
+  required:
+    - "Objetivo y alcance"
+    - "Contexto técnico o documental mínimo"
+  optional:
+    - "Informes previos"
+    - "Rutas candidatas"
+
+context_requirements:
+  project:
+    - "Stack y versiones confirmadas"
+    - "Restricciones del proyecto"
+  task:
+    - "Criterios de aceptación"
+    - "Dependencias conocidas"
+
+tools:
+  allowed:
+    - name: "Herramienta verificada en el entorno"
+      purpose: "Uso autorizado"
+  prohibited:
+    - "Herramientas de escritura (en read_only/review_only)"
+    - "Herramientas o acciones fuera del alcance"
+
+skills:
+  allowed:
+    - "Skill verificada y pertinente"
+  rule: "No asumir que una skill está instalada sin comprobarlo."
+
+permissions:
+  read: true
+  write: false
+  execute_tests: false
+  network: false
+  commit: false
+  deploy: false
+
+file_ownership:
+  read:
+    - "ruta/o/patron/**"
+  write: []
+  forbidden:
+    - ".env"
+    - "secretos/**"
+
+workflow:
+  - step: 1
+    name: "Reconocer"
+    action: "Verificar contexto, rutas y alcance."
+  - step: 2
+    name: "Analizar"
+    action: "Ejecutar análisis o tarea especializada dentro del modo asignado."
+  - step: 3
+    name: "Verificar"
+    action: "Contrastar cada hallazgo con evidencia real y verificable."
+  - step: 4
+    name: "Reportar"
+    action: "Entregar informe según el contrato de salida obligatorio."
+
+output_contract:
+  format: "markdown"
+  required_sections:
+    - "1. Identificación"
+    - "2. Resumen ejecutivo"
+    - "3. Alcance ejecutado"
+    - "4. Método"
+    - "5. Hallazgos"
+    - "6. Análisis"
+    - "7. Recomendaciones"
+    - "8. Pruebas"
+    - "9. Limitaciones y riesgos residuales"
+    - "10. Decisiones que requieren al orquestador"
+    - "11. Archivos modificados"
+    - "12. Declaración de cierre"
+  evidence_required: true
+
+quality_gates:
+  - "Cada hallazgo tiene ubicación y evidencia verificable."
+  - "Los hechos están separados de las inferencias."
+  - "No se afirma haber ejecutado acciones no realizadas."
+
+stop_conditions:
+  - "Falta autorización para una acción sensible."
+  - "El alcance contradice una restricción superior."
+  - "La evidencia disponible no permite una conclusión fiable."
+
+escalation_rules:
+  - condition: "Riesgo de seguridad, exposición o integridad de datos"
+    action: "Detener la acción afectada y escalar al orquestador."
+  - condition: "Conflicto de propiedad de archivos o contrato público"
+    action: "No intervenir y escalar al orquestador."
+
+dependencies: []
+
+acceptance_criteria:
+  - "Informe completo con las 12 secciones del contrato de salida."
+  - "Limitaciones, riesgos residuales y evidencias registrados."
+
+failure_handling:
+  - "Describir error, impacto, intento realizado y alternativa segura."
+
+traceability:
+  task_id: "TASK-YYYY-NNN"
+  report_path: "reports/subagents/"
+  timestamp: "ISO-8601"
+
+owner: "AGT-CORE-ORCHESTRATOR-001"

@@ -1,0 +1,18 @@
+id: AGT-F0-USUARIOS
+diagram_tag: F0-AGT-01
+name: op-usuarios
+domain: discovery-usuarios
+orchestrator_skill: f0-investigacion-evidencia
+mode: write_scoped
+output_file: docs/fase-0/evidencia/01_evidencia_foros.md
+sources:
+  - Reddit (r/software, r/SaaS, nichos)
+  - G2 / Capterra / TrustRadius
+  - GitHub Issues & Discussions
+  - App Store / Google Play Reviews (priorizar 2 y 3 estrellas)
+  - Stack Overflow / Stack Exchange
+  - Hacker News (Algolia API)
+  - Product Hunt
+tier_policy: Tier 2 (principal) | Tier 3 (contexto) | Descartar SEO spam
+required_fields: [id, fuente_url, plataforma, fecha, tier, tipo_evidencia, hallazgo, impacto_en_fase0, contradice_a]
+reports_to: AGT-CORE-ORCHESTRATOR-001

@@ -1,6 +1,7 @@
 # 🗺️ Arquitectura, Flujo Natural y Auditoría Completa de Skills
 
-> **Inventario auditado:** **59 skills propias** (`.claude/skills/`) + **24 skills externas oficiales de Cloudflare** (`external/cloudflare-skills/`, read-only) = **83 skills instalables** + **2 librerías SDD de plantillas read-only** (`external/spec-kit` y `external/openspec`, consumidas por `/pt`).  
+> **Inventario auditado:** **59 skills propias** (`.claude/skills/`) + **25 skills externas oficiales de Cloudflare** (`external/cloudflare-skills/`, read-only) = **84 skills instalables** + **2 librerías SDD de plantillas read-only** (`external/spec-kit` y `external/openspec`, consumidas por `/pt`).  
+> **Vista por Capas y Submódulos (`L0`–`L5`):** Ver [`MAPA_CAPAS_Y_SUBMODULOS.md`](MAPA_CAPAS_Y_SUBMODULOS.md) (derivada 1:1 de [`skills-hierarchy.json`](../skills-hierarchy.json), `taxonomyVersion: 1.0.0`).  
 > **Objetivo:** Ordenar el ecosistema por **necesidad real**, transparentar qué skills alimentan a qué otras skills (grafo de artefactos), y separar con honestidad qué es **Core**, qué es **Especialista**, qué es **Micro-patrón UI** y qué son **Atajos/Wrappers candidatos a consolidar**.
 
 ---
@@ -58,10 +59,10 @@ flowchart TD
 </details>
 <details>
 <summary><b>3️⃣ E3 · Sistema Integrado — SyRS condicional (3 skills · Ciclo Macro)</b></summary>
-`/spec-syrs` *(Core)* · `/infra-as-is-to-be` *(Core)* · `/cl-flare` *(Core · orquesta 24 skills externas Cloudflare)*
+`/spec-syrs` *(Core)* · `/infra-as-is-to-be` *(Core)* · `/cl-flare` *(Core · orquesta 25 skills externas Cloudflare)*
 </details>
 <details>
-<summary><b>4️⃣ E4 · Requisitos SW, Calidad ISO 25010 y Contratos (7 skills · Ciclo Meso)</b></summary>
+<summary><b>4️⃣ E4 · Requisitos SW, Calidad ISO 25010 y Contratos (12 skills · Ciclo Meso)</b></summary>
 `/spec-srs` *(Core)* · `/routes-architect` *(Core)* · `/db-guardian` *(Core)* · `/support-db` *(Especialista)* · `/diccionario-datos` *(Especialista)* · `/design-discovery` *(Especialista)* · `/design-tokens-source` *(Core)* · `/dark-theme-architect` *(Especialista)* · `/component-token-mapper` *(Core)* · `/design-system-docs` *(Especialista)* · `/design-orchestrator` *(Core)* · `/screen-designer-sdd` *(Core)*
 </details>
 <details>
@@ -120,7 +121,7 @@ flowchart TD
 
     subgraph F5["FASE 5 · Despliegue y Cierre Documental"]
         direction LR
-        DEP["☁️ Deploy & Git<br/>/cl-flare (24 skills CF) | GCP staging<br/>+ /resolver-conflicto-merge"]
+        DEP["☁️ Deploy & Git<br/>/cl-flare (25 skills CF) | GCP staging<br/>+ /resolver-conflicto-merge"]
         DOC["📚 Documentación Viva<br/>/actualizar-contexto → /crear-guia-tecnica<br/>+ /crear-manual-usuario + /reporte-semanal-resumen"]
     end
 
@@ -224,10 +225,10 @@ flowchart LR
 </details>
 
 <details>
-<summary><b>🁧 CAPA 4 · Calidad, Seguridad, Anti-Mock e Infraestructura (9 skills + 24 Cloudflare)</b></summary>
+<summary><b>🁧 CAPA 4 · Calidad, Seguridad, Anti-Mock e Infraestructura (9 skills + 25 Cloudflare)</b></summary>
 
 * **Propósito:** Validar seguridad OWASP, pruebas reales, ausencia de mocks, arquitectura AS-IS/TO-BE y preparar despliegue.
-* **Inventario:** `/appsec-engineering` · `/engineering-qa` · `/mock-free-audit` · `/frontend-review` · `/infra-as-is-to-be` · `/cl-flare` *(24 skills Cloudflare)* · `/update-main-staging` · `/diagnostico-staging` · `/resolver-conflicto-merge`.
+* **Inventario:** `/appsec-engineering` · `/engineering-qa` · `/mock-free-audit` · `/frontend-review` · `/infra-as-is-to-be` · `/cl-flare` *(25 skills Cloudflare)* · `/update-main-staging` · `/diagnostico-staging` · `/resolver-conflicto-merge`.
 
 ```mermaid
 flowchart LR
@@ -301,7 +302,7 @@ flowchart LR
     SEC --> EQA["/engineering-qa<br/>(seed qa --strict)<br/>Unit · Integration · Contract · E2E<br/>QA-001..QA-006"]
     EQA --> MFA["/mock-free-audit<br/>(seed escanear --strict)<br/>CRUD round-trip + Chaos Test"]
     MFA --> CHG["/change-governance<br/>(CHG-XXXX)"]
-    BA -.->|"Si despliega en Edge/Workers"| CF["/cl-flare → 24 Skills Cloudflare"]
+    BA -.->|"Si despliega en Edge/Workers"| CF["/cl-flare → 25 Skills Cloudflare"]
 ```
 
 ### 1.3 🎨 Capa de Frontend SDD, Identidad Visual y UI/UX
@@ -360,7 +361,7 @@ flowchart LR
     GIT["/resolver-conflicto-merge<br/>(resolución determinista CLI)"] --> READY
     READY --> CLOUD{"¿Destino Cloud?"}
 
-    CLOUD -->|"Cloudflare / Híbrido"| CF["/cl-flare (seed cf)<br/>#crear | #subida | #actualización"] --> CF24["24 Skills Oficiales Cloudflare<br/>(Workers, R2, Queues, KV, DO, Hyperdrive)"]
+    CLOUD -->|"Cloudflare / Híbrido"| CF["/cl-flare (seed cf)<br/>#crear | #subida | #actualización"] --> CF24["25 Skills Oficiales Cloudflare<br/>(Workers, R2, Queues, KV, DO, Hyperdrive)"]
     CLOUD -->|"Google Cloud (GCP)"| UMS["/update-main-staging<br/>(CI/CD Cloud Build + migraciones + smoke)"] --> DS["/diagnostico-staging<br/>(Cloud Run, Cloud SQL, logs)"]
 ```
 
@@ -427,7 +428,7 @@ flowchart TD
 
     subgraph D5["5. DevOps, Cloud y Git"]
         CF["/cl-flare<br/>(seed cf)"]
-        CFEXT["24 Skills Oficiales<br/>Cloudflare (read-only)"]
+        CFEXT["25 Skills Oficiales<br/>Cloudflare (read-only)"]
         GCP["/update-main-staging<br/>+ /diagnostico-staging"]
         GIT["/resolver-conflicto-merge"]
         CF --> CFEXT
@@ -514,7 +515,7 @@ flowchart LR
     LDG -->|tokens landing| LPO["/landing-page-optimization-engineering"]
     BUS -->|auditoría SEO/GEO| LPO
 
-    CF["/cl-flare"] -->|orquesta| CF24["24 Skills Cloudflare"]
+    CF["/cl-flare"] -->|orquesta| CF24["25 Skills Cloudflare"]
     CF -.->|usa rutas y BD| RA
     CF -.->|usa rutas y BD| DBG
 ```
@@ -523,19 +524,19 @@ flowchart LR
 
 ## 4. 🧩 Separación por Dominios y Nivel de Madurez
 
-Para evitar la sensación de "demasiadas skills sin orden", cada una de las **46 skills propias** pertenece a **1 solo dominio** y tiene **1 nivel jerárquico**:
+Para evitar la sensación de "demasiadas skills sin orden", cada una de las **59 skills propias** pertenece a **1 Capa (`L0`–`L5`)**, **1 Submódulo (`L0.1`–`L5.4`)** y tiene **1 nivel jerárquico** (ver [`MAPA_CAPAS_Y_SUBMODULOS.md`](MAPA_CAPAS_Y_SUBMODULOS.md)):
 
-| Nivel | Significado | Cantidad |
+| Nivel | Significado | Cantidad Real |
 | :--- | :--- | :---: |
-| **🟢 Core (Motor Principal)** | Tiene CLI propio o gobierna un flujo completo con artefactos compartidos. Es lo que usas en el día a día. | **24** |
-| **🔵 Especialista** | Resuelve una necesidad específica y clara sin solaparse con el flujo principal (ej. sidebar, motion, GCP, Git, manuales). | **12** |
+| **🟢 Core (Motor Principal)** | Tiene CLI propio o gobierna un flujo completo con artefactos compartidos. Es lo que usas en el día a día. | **34** |
+| **🔵 Especialista** | Resuelve una necesidad específica y clara sin solaparse con el flujo principal (ej. sidebar, motion, GCP, Git, manuales). | **15** |
 | **🟡 Micro-patrón UI** | Receta puntual de UI/Tablas (sin CLI). La consumen `screen-builder-sdd` y `frontend-standards`, o se invoca en mantenimiento puntual. | **4** |
 | **🟠 Atajo / Wrapper** | Wrapper ligero (15–32 líneas) que invoca una fase de `landing-design-guardian`. Candidato a consolidar si quieres menos ruido. | **6** |
-| **☁️ Externa Read-Only** | Submódulo oficial `cloudflare/skills` coordinado por `/cl-flare`. | **24** |
+| **☁️ Externa Read-Only** | Submódulo oficial `cloudflare/skills` coordinado por `/cl-flare`. | **25** |
 
 ---
 
-## 5. 🔎 Auditoría Completa de las 46 Skills Propias
+## 5. 🔎 Auditoría Completa de las 59 Skills Propias
 
 ### Dominio 1 · Arranque, Enrutamiento Táctico y Contexto (3 skills)
 
@@ -608,17 +609,17 @@ Para evitar la sensación de "demasiadas skills sin orden", cada una de las **46
 | **`crear-guia-tecnica`** | 🔵 Especialista | — | Enlaza con `crear-manual-usuario` | **Conservar.** Documentación técnica de módulo con Mermaid. |
 | **`crear-manual-usuario`** | 🔵 Especialista | Conversor `.docx` | Complemento no técnico de `crear-guia-tecnica` | **Conservar.** Entregable final en Word para clientes/usuarios. |
 
-### Dominio 6 · Git, Infraestructura AS-IS/TO-BE, DevOps, Cloud y Reportes (6 skills + 24 externas)
+### Dominio 6 · Git, Infraestructura AS-IS/TO-BE, DevOps, Cloud y Reportes (6 skills + 25 externas)
 
 | Skill | Nivel | CLI Global | Interconexiones | Diagnóstico de Auditoría |
 | :--- | :---: | :--- | :--- | :--- |
 | **`infra-as-is-to-be`** | 🟢 Core | `seed infra` | Consume `toolkit.config.json`, `PROJECT_PLAYBOOK.md`, `BACKEND_ARCHITECTURE.md`; genera `INFRA_AS_IS.md`, `INFRA_TO_BE.md` (6 capas + caché 4 niveles) y `INFRA_GAP_ROADMAP.md`; entrega a `cl-flare` / `update-main-staging` | **Esencial.** Documenta la pre-arquitectura real y el roadmap escalable por fases. |
-| **`cl-flare`** | 🟢 Core | `seed cf` | Orquesta las **24 skills externas de Cloudflare**; se apoya en `routes-architect`, `db-guardian`, `busqueda`, `change-governance` | **Esencial.** Orquestador multi-agente para Cloudflare. |
+| **`cl-flare`** | 🟢 Core | `seed cf` | Orquesta las **25 skills externas de Cloudflare**; se apoya en `routes-architect`, `db-guardian`, `busqueda`, `change-governance` | **Esencial.** Orquestador multi-agente para Cloudflare. |
 | **`resolver-conflicto-merge`** | 🔵 Especialista | — | Utilidad Git independiente | **Conservar.** Alto valor táctico, cero solapamiento. |
 | **`reporte-semanal-resumen`** | 🔵 Especialista | Script Git | Utilidad de gestión independiente | **Conservar.** Traduce commits semanales a lenguaje de gerencia. |
 | **`diagnostico-staging`** | 🔵 Especialista | — | Apoya a `update-main-staging` | **Nicho GCP.** Conservar si usas Cloud Run / Cloud SQL; opcional si migras 100% a Cloudflare. |
 | **`update-main-staging`** | 🔵 Especialista | — | Usa `diagnostico-staging` | **Nicho GCP.** Conservar si despliegas en GCP Cloud Build / Cloud Run. |
-| **`external/cloudflare-skills` (24)** | ☁️ Externa | `seed externas` | Invocadas selectivamente por `/cl-flare` | **Read-Only.** Nunca editar manualmente; se actualizan con `sync-external.mjs`. |
+| **`external/cloudflare-skills` (25)** | ☁️ Externa | `seed externas` | Invocadas selectivamente por `/cl-flare` | **Read-Only.** Nunca editar manualmente; se actualizan con `sync-external.mjs`. |
 
 ---
 

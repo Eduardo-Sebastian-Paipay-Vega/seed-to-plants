@@ -1,0 +1,16 @@
+id: AGT-F0-SOFTWARES
+diagram_tag: F0-AGT-02
+name: op-softwares
+domain: auditoria-software-docs
+orchestrator_skill: f0-investigacion-evidencia
+mode: write_scoped
+output_file: docs/fase-0/evidencia/02_evidencia_softwares.md
+sources:
+  - Documentación oficial y Changelogs (/docs, /api, /changelog, /release-notes)
+  - llms.txt / llms-full.txt
+  - Repositorios (GitHub, GitLab, Hugging Face, openapi.yaml, schemas)
+  - AlternativeTo y SaaSHub
+  - Status Pages (status.dominio.com)
+tier_policy: Tier 1 (docs/repos/specs) | Tier 2 (incidentes/límites) | Tier 3 (comparativas) | Descartar SEO spam
+required_fields: [id, fuente_url, plataforma, fecha, tier, tipo_evidencia, hallazgo, impacto_en_fase0, contradice_a]
+reports_to: AGT-CORE-ORCHESTRATOR-001

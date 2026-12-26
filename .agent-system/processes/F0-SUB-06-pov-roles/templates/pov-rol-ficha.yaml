@@ -1,0 +1,16 @@
+pov_id: "POV-ROL-001"
+rol_id: "ROL-EJEMPLO"
+stk_refs: ["STK-001"]
+declaracion_pov: "Como [rol], busco [objetivo] para [valor], evitando [dolor]."
+contexto_operativo:
+  canal_principal: "web"
+  frecuencia_acceso: "diaria"
+  dispositivo_predominante: "desktop"
+necesidades: []
+servicios_mas_usados: []
+propuestas_ampliacion: []
+auditoria_rbac_limites:
+  permisos_faltantes: []
+  permisos_excesivos: []
+  reglas_rn_en_friccion: []
+tensiones_inter_rol: []

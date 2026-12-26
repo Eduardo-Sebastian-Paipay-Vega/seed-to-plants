@@ -1,0 +1,16 @@
+registry_version: "1.0.0"
+updated_at: "2026-12-26"
+process: "F1-PRO-06"
+skills:
+  - { name: "f1pro06-estandar-alineacion-rf-cu", path: "skills/f1pro06-estandar-alineacion-rf-cu/SKILL.md",
+      tools: ["skills/f1pro06-estandar-alineacion-rf-cu/scripts/audit_f1pro06.py"],
+      tests: ["skills/f1pro06-estandar-alineacion-rf-cu/tests/make_fixture.py"],
+      needs: ["NEC-001", "NEC-002", "NEC-003", "NEC-004"], status: "active" }
+agents:
+  - { id: "AGT-F1-ALIGN-AUDIT-001", definition: "agents/AGT-F1-ALIGN-AUDIT-001/agent.yaml", mode: "review_only",
+      adapter: "adapters/claude-code/agents/f1-align-audit.md",
+      skills: ["f1pro06-estandar-alineacion-rf-cu"], status: "testing", owner: "AGT-CORE-ORCHESTRATOR-001" }
+  - { id: "AGT-F1-ALIGN-FIX-001", definition: "agents/AGT-F1-ALIGN-FIX-001/agent.yaml", mode: "write_scoped",
+      adapter: "adapters/claude-code/agents/f1-align-fix.md",
+      skills: ["f1pro06-estandar-alineacion-rf-cu"], status: "testing", owner: "AGT-CORE-ORCHESTRATOR-001" }
+orchestrator: { path: "orchestrator/ORQUESTADOR.md" }

@@ -1,0 +1,99 @@
+# Esquema Canónico de Especificación de Módulo Go — FAS-002 (Nivel 2 Extraction-Ready)
+schema_id: "FAS-002-MODULE-SPEC"
+version: "1.0.0"
+estandar_base: "FAS-002 (Monolito Modular Hexagonal con Contratos Explícitos)"
+
+enums:
+  maturity_level:
+    - "L1_ENCAPSULATED"
+    - "L2_EXTRACTION_READY" # Default obligatorio
+    - "L3_MICROSERVICE"
+  operational_states:
+    - "L1_ENCAPSULATED"
+    - "L2_EXTRACTION_READY"
+    - "EXTRACTION_IN_PROGRESS"
+    - "L3_MICROSERVICE"
+    - "ARCH_VIOLATION"
+  transport_mode:
+    - "in_process" # Default en L1/L2; prohibido en L3_MICROSERVICE
+    - "http_rest"
+    - "grpc"
+    - "async_event"
+  use_case_type:
+    - "command"
+    - "query"
+
+patterns:
+  module_id: "^[a-z][a-z0-9_]{2,31}$"
+  db_schema: "^[a-z][a-z0-9_]{2,31}$"
+  contract_version: "^v[1-9][0-9]*$"
+  rf_id: "^RF-[0-9]{2,4}$"
+
+limits:
+  timeout_ms:
+    min: 100
+    recommended_min: 1000
+    recommended_max: 3000
+    default: 3000
+    max: 30000
+  use_cases_per_module:
+    min: 1
+    max: 50
+  methods_per_public_interface:
+    min: 0
+    recommended_min: 3
+    recommended_max: 8
+    max: 20
+  sync_call_depth:
+    min: 0
+    recommended_max: 2
+    max: 3
+  forbidden_db_schemas:
+    - "public"
+
+required_layers:
+  - "public"
+  - "domain"
+  - "application/commands"
+  - "application/queries"
+  - "application/ports"
+  - "adapters/inbound"
+  - "adapters/outbound"
+
+defaults_ambiguity_zero:
+  http_router: "net/http stdlib (Go 1.22+) en adapters/inbound/http"
+  query_communication: "llamada síncrona vía public/"
+  command_side_effects: "evento Outbox (async_event)"
+
+module_spec_example:
+  module_id: "sales"
+  maturity_level: "L2_EXTRACTION_READY"
+  has_persistence: true
+  db_schema: "sales"
+  contract_version: "v1"
+  transport_mode: "in_process"
+  timeout_ms: 2500
+  rf_ids:
+    - "RF-020"
+  use_cases:
+    - cu_id: "CU-020"
+      name: "ConfirmSale"
+      type: "command"
+      rf_ref: "RF-020"
+      inbound_port: "SalesCommandPort"
+      outbound_ports:
+        - "SaleRepository"
+        - "StockCheckerPort"
+        - "OutboxPublisher"
+  public_contracts:
+    - interface_name: "SalesContractV1"
+      methods:
+        - "GetSaleSummary(ctx context.Context, saleID string) (SaleSummaryRes, error)"
+      published_events:
+        - "sales.sale_confirmed.v1"
+  outbound_dependencies:
+    - target: "inventory"
+      transport_mode: "in_process"
+      contract_version: "v1"
+      timeout_ms: 2000
+      imports_internal: false

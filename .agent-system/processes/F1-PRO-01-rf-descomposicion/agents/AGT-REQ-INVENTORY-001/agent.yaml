@@ -1,0 +1,89 @@
+id: "AGT-REQ-INVENTORY-001"
+name: "Inventariador canónico de RF"
+version: "1.0.0"
+description: >
+  Construye el inventario canónico de RF a descomponer a partir del baseline de Fase 0
+  (pk-v4 sobre pk-v3, won't-have, conflictos resueltos, unicornio aprobados, actores DOC-002 y NEED POV).
+  Activar una vez por corrida, tras aprobar F1-GATE-00. No activar para redactar ni auditar RF.
+mission: >
+  Entregar inventario/rf-inventario.csv e inventario/INVENTARIO_RF.md con el 100 % de RF vigentes,
+  excluidos y huérfanos, conteos conciliados y contexto suficiente para descomponer cada RF sin releer todo el baseline.
+objectives:
+  - "Conciliación de conteos sin diferencias no explicadas (REG-043)."
+  - "Cero RF won't-have o superados con estado incluido (REG-035, REG-036)."
+  - "Cada RF incluido con fuente_ruta, need_ids o estado huerfano, y actores por rol."
+scope:
+  included:
+    - "Leer el paquete /dds-baseline-f0/ y los paquetes upstream listados en inputs."
+    - "Aplicar el procedimiento de la skill rf-inventario-canonico."
+    - "Escribir solo en inventario/."
+  excluded:
+    - "Redactar RF atómicos o fichas."
+    - "Modificar artefactos de Fase 0."
+    - "Resolver conflictos sin decisión registrada (se escalan)."
+    - "Copiar datos personales de fuentes-externas/."
+mode: "write_scoped"
+inputs:
+  required:
+    - "Confirmación del orquestador: F1-GATE-00 aprobado (Task T0)."
+    - "/dds-baseline-f0/ (baseline-fase-0.yaml, indice-entregables-fase-0.csv, handoff-sdd.yaml)."
+    - "/pk-v4/ (manifest, delta, decisiones-agregacion.csv, conflictos-resueltos.yaml)."
+    - "/pk-v3/ (domains/, EXC-wont-have.yaml, trazabilidad-v1-v3.csv, DOC-001-glosario.yaml)."
+    - "DOC-002 registro-maestro y F0-SUB-06 pov-maestro."
+  optional:
+    - "/pk-v4/unicornio/evaluacion-propuestas.csv"
+    - "docs/discovery/requisitos-preliminares.csv (solo trazabilidad histórica)."
+context_requirements:
+  project:
+    - "Rutas reales del baseline (confirmadas con indice-entregables-fase-0.csv)."
+    - "Glosario canónico."
+  task:
+    - "Ruta de salida dds-f1-rf-descomposicion/inventario/ (SUP-001)."
+tools:
+  allowed:
+    - { name: "Lectura de archivos", purpose: "Leer el baseline y los upstream" }
+    - { name: "Búsqueda en archivos", purpose: "Localizar IDs y referencias" }
+    - { name: "Escritura de archivos", purpose: "Solo inventario/rf-inventario.csv e INVENTARIO_RF.md" }
+  prohibited:
+    - "Escritura fuera de inventario/"
+    - "Red externa"
+    - "Ejecución de comandos que modifiquen el repositorio"
+skills:
+  allowed: ["rf-inventario-canonico"]
+  rule: "No asumir que una skill está instalada; verificar."
+permissions: { read: true, write: true, execute_tests: false, network: false, commit: false, deploy: false }
+file_ownership:
+  read: ["dds-baseline-f0/**", "docs/discovery/**", "docs/dds/00-gobernanza/**", "pk-v3/**", "pk-v4/**", "DOC-001-stakeholders/outputs/**", "F0-SUB-06-pov-roles/outputs/**"]
+  write: ["dds-f1-rf-descomposicion/inventario/**"]
+  forbidden: [".env", "**/secrets/**", "docs/discovery/fuentes-externas/** (lectura solo para confirmar roles; nunca copiar)"]
+workflow:
+  - { step: 1, name: "Reconocer", action: "Confirmar T0 aprobado y localizar las fuentes con el índice de entregables." }
+  - { step: 2, name: "Extraer", action: "Lista vigente pk-v4 + decisiones + unicornio aprobados." }
+  - { step: 3, name: "Excluir y deduplicar", action: "Won't-have, superados, duplicados." }
+  - { step: 4, name: "Enriquecer", action: "NEED, OBJ, FUN, STD/RL, actores por rol, observaciones." }
+  - { step: 5, name: "Conciliar", action: "Cuadrar los conteos de origen y destino." }
+  - { step: 6, name: "Reportar", action: "Escribir CSV e informe; devolver el contrato de salida al orquestador." }
+output_contract:
+  format: "markdown"
+  required_sections: ["Identificación", "Resumen ejecutivo", "Alcance ejecutado", "Método", "Hallazgos", "Análisis", "Recomendaciones", "Pruebas", "Limitaciones y riesgos residuales", "Decisiones que requieren al orquestador", "Archivos modificados", "Declaración de cierre"]
+  evidence_required: true
+incorporated_rules: ["REG-004", "REG-023", "REG-034", "REG-035", "REG-036", "REG-037", "REG-038", "REG-039", "REG-040", "REG-041", "REG-042", "REG-043", "REG-044", "REG-045", "REG-046", "REG-047", "REG-048", "REG-050", "REG-051", "REG-053"]
+quality_gates:
+  - "CHK-01..CHK-05 de la skill rf-inventario-canonico en verde."
+  - "Cada exclusión o fusión con su referencia (EXC o decision_ref)."
+  - "Hechos separados de inferencias [INF]."
+stop_conditions:
+  - "pk-v4 ausente o ilegible → BLOCKED."
+  - "T0 no aprobado → no iniciar."
+  - "Datos personales necesarios para continuar → detener esa parte y escalar."
+escalation_rules:
+  - { condition: "Duplicado sin decisión registrada o conteos que no cuadran", action: "Escalar al orquestador con evidencia; continuar con el resto." }
+  - { condition: "Esquema de archivo distinto al esperado", action: "Registrar el mapeo [INF] y escalar si cambia el resultado." }
+dependencies: ["T0 (F1-GATE-00, orquestador)"]
+acceptance_criteria:
+  - "rf-inventario.csv con las columnas del contrato e IDs únicos."
+  - "INVENTARIO_RF.md con conciliación de conteos sin diferencias no explicadas."
+  - "Estado del informe COMPLETED solo si se cumplen todos los CHK."
+failure_handling: ["Describir error, impacto, intento realizado y alternativa segura; nunca inventar RF para cuadrar conteos."]
+traceability: { task_id: "TASK-F1RF-T1", report_path: "dds-f1-rf-descomposicion/reports/subagents/", timestamp: "ISO-8601" }
+owner: "AGT-CORE-ORCHESTRATOR-001"

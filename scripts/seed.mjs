@@ -137,6 +137,27 @@ function cmdNewSkill(argv) {
     '2. Aplica los cambios de forma verificable.',
     '3. Ejecuta las validaciones reales del proyecto antes de reportar éxito.',
     '',
+    '## Estándar DDS Obligatorio (`/dds-skill-auditor`)',
+    '- Prioriza **calidad sobre número de documentos**: si esta skill necesita emitir múltiples artefactos de distintos formatos (`YAML`, `JSON Schema`, `CSV`, `OpenAPI`, `SQL DDL`, `TS/Zod`, `Gherkin .feature`, `Mermaid`, `handoff.yaml`) para servir mejor al resto de skills/subagentes, hazlo.',
+    '',
+    '## Contrato Entrada → Salida',
+    '- **Entrada:** *(definir rutas y formato exactos)*',
+    '- **Salida:** *(definir artefactos exactos y formatos legibles por máquina)*',
+    '- **Handoff / Continuidad:** *(skill/subagente consumidor y `handoff.yaml` o archivo de estado)*',
+    '',
+    '## Reglas Normativas (RFC 2119)',
+    '- **R-01 DEBE:** *(regla verificable)*',
+    '- **R-02 NO DEBE:** *(prohibición explícita)*',
+    '',
+    '## Tabla de Ambigüedad Cero',
+    '| Dato faltante | Suposición prohibida | Fallback exacto |',
+    '| :--- | :--- | :--- |',
+    '| *(completar)* | *(no asumir)* | *(detenerse y preguntar)* |',
+    '',
+    '## Checklist Binario',
+    '- [ ] `CHK-01`: Frontmatter válido y artefactos formales generados.',
+    '- [ ] `CHK-02`: Auditoría `/dds-skill-auditor` en estado `✅ APTO DDS`.',
+    '',
     '## Reglas',
     '- No inventes métricas ni declares pruebas no ejecutadas.',
     '- No hagas commits ni sobrescribas archivos sin autorización.',
@@ -145,7 +166,7 @@ function cmdNewSkill(argv) {
 
   fs.writeFileSync(path.join(skillDir, 'SKILL.md'), md, 'utf8');
   console.log(`✅ Skill creada: ${path.join(skillDir, 'SKILL.md')}`);
-  console.log('📌 Siguientes pasos: actualiza README/docs → `seed verify` → `seed sync-global --skip-pull`');
+  console.log(`📌 Siguientes pasos: \`node .claude/skills/dds-skill-auditor/scripts/audit-skills.mjs ${name}\` → actualiza README/docs → \`seed verify\` → \`seed sync-global --skip-pull\``);
 }
 
 /* Capa de Diseño (D0–D6) — ver docs/arquitectura/CAPA_DE_DISENO.md */

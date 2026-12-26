@@ -1,0 +1,30 @@
+id: F0-SUB-06-pov-roles
+spec_base: FAS-006
+version: "1.0.0"
+etapa_fase0: "Fase 0.1 — F0-SUB-06 (POV - roles / F0-LOP-04)"
+variante_canonica: "POV Multi-Rol con Subagentes Especialistas y Contradiccion Constructiva"
+entrada_upstream:
+  pk_v3:
+    ruta: "/pk-v3/"
+    estado_requerido: "PK_V3_CONGELADO"
+    modo: "read_only"
+  doc_001:
+    ruta: ".agent-system/processes/DOC-001-stakeholders/outputs/"
+    estado_requerido: "DOC001_APROBADO"
+    modo: "read_only"
+salidas_oficiales:
+  - "outputs/pov-maestro.yaml"
+  - "outputs/pov-maestro.md"
+  - "outputs/contradicciones-constructivas.md"
+  - "outputs/fichas/pov-rol-NNN-slug.yaml"
+  - "outputs/fichas/pov-rol-NNN-slug.md"
+  - "outputs/auditorias/informe-auditoria-f0sub06.md"
+  - "outputs/handoff.yaml"
+parametros:
+  orden_evaluacion: "indice_prioridad_desc"
+  max_servicios_por_rol: 10 # [INFERIDO] PV-02
+  max_propuestas_por_rol: 5 # [INFERIDO] PV-02
+  max_necesidades_por_rol: 20 # [INFERIDO]
+validador: "contracts/validation-rules/validate-f0sub06.mjs"
+schema: "contracts/schemas/pov-rol.schema.json"
+estado_objetivo: "F0SUB06_APROBADO"

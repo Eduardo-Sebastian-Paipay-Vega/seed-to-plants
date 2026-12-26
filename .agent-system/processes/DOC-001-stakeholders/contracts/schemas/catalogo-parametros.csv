@@ -1,0 +1,20 @@
+parametro,tipo,formato_unidad,valores_rango,por_defecto,requerido,validacion,mutabilidad,dependencias
+stakeholder_id,string,STK-NNN,"^STK-[0-9]{3,5}$",Ninguno,Si,Unico en el proyecto,Inmutable,Ninguna
+nombre_canonico,string,Texto plano,3..120 caracteres,Ninguno,Si,"No vacio, sin abreviaturas ambiguas",Mutable,Ninguna
+tipo_entidad,enum,Catalogo cerrado,"persona_fisica | grupo_homogeneo | organizacion",Ninguno,Si,Pertenece al enum,Inmutable,Determina cantidad_personas_bruta
+ambito,enum,Catalogo cerrado,"interno | externo",Ninguno,Si,Pertenece al enum,Mutable,Ninguna
+rol_proyecto,enum,Catalogo cerrado,"patrocinador | cliente | usuario_final | regulador | proveedor | operador | afectado",Ninguno,Si,Pertenece al enum,Mutable,Ninguna
+metodo_verificacion,enum,Catalogo cerrado,"acta_firmada | organigrama_oficial | padron_censo | entrevista_validada | contrato_convenio | norma_legal",Ninguno,Si,Pertenece al enum,Mutable,Requiere evidencia_ref
+evidencia_ref,string,ID documental o ruta,5..200 caracteres,Ninguno,Si (si verificado),Referencia auditable trazable,Mutable,estado_verificacion
+estado_verificacion,enum,Catalogo cerrado,"candidato | verificado | rechazado | inactivo",candidato,Si,Solo verificado entra en totales oficiales,Mutable,evidencia_ref
+poder_influencia,integer,Escala Likert,"1..5 (1=Muy bajo, 5=Muy alto)",Ninguno,Si,"Entero estricto en [1, 5]",Mutable,Alimenta indice_prioridad
+interes_impacto,integer,Escala Likert,"1..5 (1=Muy bajo, 5=Muy alto)",Ninguno,Si,"Entero estricto en [1, 5]",Mutable,Alimenta indice_prioridad
+legitimidad,integer,Escala Likert,"1..5 (1=Nula, 5=Plena)",Ninguno,Si,"Entero estricto en [1, 5]",Mutable,Alimenta indice_prioridad
+urgencia,integer,Escala Likert,"1..5 (1=Baja, 5=Critica)",Ninguno,Si,"Entero estricto en [1, 5]",Mutable,Alimenta indice_prioridad
+indice_prioridad,number,Puntaje ponderado,"1.00..5.00 (2 decimales)",Calculado,Si,"0.35*poder + 0.30*interes + 0.20*legitimidad + 0.15*urgencia [INFERIDO]",Calculado,4 escalas Likert
+cuadrante_mendelow,enum,Catalogo cerrado,"gestionar_de_cerca | mantener_satisfecho | mantener_informado | monitorear",Calculado,Si,"Derivado de poder_influencia >= 3 e interes_impacto >= 3",Calculado,"poder_influencia, interes_impacto"
+categoria_beneficiario,enum,Catalogo cerrado,"beneficiario_directo | beneficiario_indirecto | no_beneficiario",no_beneficiario,Si,Pertenece al enum,Mutable,Determina suma de beneficiarios
+cantidad_personas_bruta,integer,Personas,">= 1 (1 si persona_fisica)",1,Si,Entero >= 1,Mutable,tipo_entidad
+factor_solapamiento_pct,number,Porcentaje %,0.0..100.0,0.0,Si,% ya contado en otra ficha de mayor prioridad,Mutable,cantidad_personas_neta
+cantidad_personas_neta,integer,Personas unicas,>= 0,Calculado,Si,"round(cantidad_personas_bruta * (1 - factor_solapamiento_pct / 100))",Calculado,"cantidad_personas_bruta, factor_solapamiento_pct"
+requisitos_asociados,array<string>,Lista de IDs REQ-NNN,0..50 elementos,[],No,Cada ID debe existir en el backlog,Mutable,Trazabilidad ISO 29148

@@ -1,0 +1,43 @@
+id: DOC-002-stakeholders # ID canónico DOC-002 (DOC-001 reservado exclusivamente para Glosario Canónico)
+legacy_folder: DOC-001-stakeholders
+titulo: "Mecanismo de Verificación, Parametrización y Cálculo de Stakeholders y Beneficiarios"
+version: "1.0.0"
+etapa_fase0: "Fase 0.1 — F0-PRO-16 (Descomposición de roles)"
+variante_canonica: "Registro Estandarizado Verificable (PMBOK + ISO/IEC/IEEE 29148 + AA1000SES)"
+arquitectura: "8 Skills + 5 Agentes Especialistas + 1 Agente Orquestador + Contratos Compartidos"
+progressive_disclosure: true
+entrada_upstream:
+  - "/pk-v3/domains/03-rl/RL-actores-roles.yaml"
+  - "/pk-v3/domains/03-rl/RL-rbac-matriz.csv"
+  - "/pk-v3/handoff.yaml"
+  - "Acta de Constitución / Organigrama / Padrón"
+salidas_oficiales:
+  - "outputs/registro-maestro/registro-maestro.yaml"
+  - "outputs/registro-maestro/registro-maestro.md"
+  - "outputs/fichas/stk-NNN-slug.md"
+  - "outputs/auditorias/informe-auditoria-doc001.md"
+  - "outputs/handoff.yaml"
+default_params:
+  pesos_prioridad:
+    poder_influencia: 0.35   # [INFERIDO] PV-01
+    interes_impacto: 0.30    # [INFERIDO] PV-01
+    legitimidad: 0.20        # [INFERIDO] PV-01
+    urgencia: 0.15           # [INFERIDO] PV-01
+  umbral_tasa_verificacion_pct: 80.0 # [INFERIDO] PV-02
+  umbral_representante_grupo: 500    # [INFERIDO] PV-03
+skills:
+  - { id: SK-01, path: skills/SK-01-fundamentos/SKILL.md, focus: "Identidad, bases teóricas y alcance" }
+  - { id: SK-02, path: skills/SK-02-taxonomia/SKILL.md, focus: "Variantes, ejes y árbol de decisión" }
+  - { id: SK-03, path: skills/SK-03-esquemas/SKILL.md, focus: "Anatomía, 19 parámetros (catalogo-parametros.csv) y esquema JSON/YAML" }
+  - { id: SK-04, path: skills/SK-04-verificacion/SKILL.md, focus: "Evidencias, autoridad y transiciones de estado" }
+  - { id: SK-05, path: skills/SK-05-calculo/SKILL.md, focus: "Fórmulas, Mendelow y deduplicación" }
+  - { id: SK-06, path: skills/SK-06-flujos/SKILL.md, focus: "Flujo determinista e integración upstream/downstream" }
+  - { id: SK-07, path: skills/SK-07-guardrails/SKILL.md, focus: "RFC 2119 R-01..R-09 y Tabla de Ambigüedad Cero" }
+  - { id: SK-08, path: skills/SK-08-auditoria/SKILL.md, focus: "Ejemplos A/B/C, CHK-01..05 y QA-01..08" }
+agents:
+  - { id: AG-00, path: orchestrator/AGENT.md, role: "Orquestador DOC-001", skills: [SK-06, SK-07] }
+  - { id: AG-01, path: agents/AG-01-identificacion/AGENT.md, role: "Identificación y levantamiento", skills: [SK-01, SK-02, SK-03] }
+  - { id: AG-02, path: agents/AG-02-verificacion/AGENT.md, role: "Verificación de evidencias", skills: [SK-04, SK-07] }
+  - { id: AG-03, path: agents/AG-03-parametrizacion/AGENT.md, role: "Parametrización y Mendelow", skills: [SK-03, SK-05, SK-07] }
+  - { id: AG-04, path: agents/AG-04-calculo/AGENT.md, role: "Cálculo y deduplicación", skills: [SK-05, SK-07] }
+  - { id: AG-05, path: agents/AG-05-auditoria/AGENT.md, role: "Auditoría y documentación", skills: [SK-07, SK-08] }

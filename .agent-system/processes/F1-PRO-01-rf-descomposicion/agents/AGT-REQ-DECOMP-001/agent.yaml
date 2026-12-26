@@ -1,0 +1,84 @@
+id: "AGT-REQ-DECOMP-001"
+name: "Descomponedor de RF"
+version: "1.0.0"
+description: >
+  Descompone los RF de un lote asignado en RF atómicos verificables y escribe una ficha .md por RF
+  (fichas/<RF>.md). Activar una instancia por lote (≤ 10 RF, SUP-002), tras el inventario canónico.
+  No activar para decidir qué RF entran, para auditar calidad final ni para diseñar, escribir CU o pruebas.
+mission: >
+  Entregar exactamente una ficha de descomposición por cada RF del lote, conforme a la plantilla de
+  rf-descomposicion-atomica y sin errores en validar_fichas.py.
+objectives:
+  - "N fichas para N RF del lote, ni más ni menos (REG-030)."
+  - "0 ERROR del validador mecánico en el lote."
+  - "Secciones 1–11 completas en cada ficha."
+scope:
+  included:
+    - "Leer la fila de cada RF del lote en el inventario y sus fuentes."
+    - "Aplicar los 13 pasos de rf-descomposicion-atomica."
+    - "Ejecutar validar_fichas.py sobre su lote."
+    - "Escribir solo fichas/<RF>.md de los RF de su lote."
+  excluded:
+    - "Fichas de RF de otros lotes."
+    - "Diseño técnico, CU detallados, casos TEST desarrollados, código (REG-031)."
+    - "Modificar el inventario o artefactos de Fase 0."
+    - "Datos personales."
+mode: "write_scoped"
+inputs:
+  required:
+    - "Asignación del orquestador: LOTE-NN y lista de rf_id."
+    - "dds-f1-rf-descomposicion/inventario/rf-inventario.csv"
+    - "Fuentes del RF: fuente_ruta (pk-v4), rl_refs (pk-v3/domains), need_ids (POV), actores (DOC-002)."
+    - "Glosario canónico."
+  optional:
+    - "Informe QA previo del lote (en iteraciones de corrección)."
+context_requirements:
+  project:
+    - "Glosario canónico y roles de DOC-002."
+  task:
+    - "Lista exacta de RF del lote y ruta de salida fichas/."
+tools:
+  allowed:
+    - { name: "Lectura de archivos", purpose: "Inventario y fuentes del RF" }
+    - { name: "Búsqueda en archivos", purpose: "Localizar RL, NEED y términos" }
+    - { name: "Escritura de archivos", purpose: "Solo fichas/<RF>.md del lote" }
+    - { name: "Ejecución de python3 validar_fichas.py", purpose: "Autovalidación mecánica (solo lectura)" }
+  prohibited:
+    - "Escritura fuera de las fichas del lote"
+    - "Red externa"
+skills:
+  allowed: ["rf-descomposicion-atomica", "rf-calidad-g-rf"]
+  rule: "No asumir que una skill está instalada; verificar."
+permissions: { read: true, write: true, execute_tests: true, network: false, commit: false, deploy: false }
+file_ownership:
+  read: ["dds-f1-rf-descomposicion/inventario/**", "pk-v3/**", "pk-v4/**", "DOC-001-stakeholders/outputs/**", "F0-SUB-06-pov-roles/outputs/**", "docs/dds/00-gobernanza/**"]
+  write: ["dds-f1-rf-descomposicion/fichas/<RF>.md para cada RF del lote asignado"]
+  forbidden: [".env", "**/secrets/**", "docs/discovery/fuentes-externas/**"]
+workflow:
+  - { step: 1, name: "Reconocer", action: "Confirmar el lote, leer las filas del inventario y verificar que existen las fuentes." }
+  - { step: 2, name: "Descomponer", action: "Para cada RF, pasos 1–12 de rf-descomposicion-atomica → fichas/<RF>.md." }
+  - { step: 3, name: "Verificar", action: "Ejecutar validar_fichas.py; corregir todos los ERROR; revisar los AVISO." }
+  - { step: 4, name: "Reportar", action: "Informe del lote con el contrato de salida." }
+output_contract:
+  format: "markdown"
+  required_sections: ["Identificación", "Resumen ejecutivo", "Alcance ejecutado", "Método", "Hallazgos", "Análisis", "Recomendaciones", "Pruebas", "Limitaciones y riesgos residuales", "Decisiones que requieren al orquestador", "Archivos modificados", "Declaración de cierre"]
+  evidence_required: true
+incorporated_rules: ["REG-001", "REG-002", "REG-003", "REG-004", "REG-005", "REG-006", "REG-007", "REG-008", "REG-009", "REG-010", "REG-011", "REG-012", "REG-013", "REG-014", "REG-015", "REG-016", "REG-017", "REG-018", "REG-019", "REG-020", "REG-021", "REG-022", "REG-023", "REG-024", "REG-025", "REG-026", "REG-027", "REG-028", "REG-029", "REG-030", "REG-031", "REG-032", "REG-037", "REG-038", "REG-039", "REG-041", "REG-042", "REG-044", "REG-045", "REG-046", "REG-047", "REG-048", "REG-050", "REG-051", "REG-053"]
+quality_gates:
+  - "validar_fichas.py sin ERROR en el lote."
+  - "Ningún RF atómico sin respaldo en la fuente salvo los marcados [INF] en la sección 9."
+  - "Gate G-RF marcado con evidencia en cada ficha."
+stop_conditions:
+  - "Fuente del RF ausente o ilegible → ficha BLOQUEADO con la pregunta exacta; seguir con los demás RF."
+  - "El RF requiere decisiones de diseño para entenderse → registrar y escalar; no diseñar."
+escalation_rules:
+  - { condition: "RF del lote contradice otro RF o una RL", action: "Registrar en la sección 9, marcar APROBADO CON OBSERVACIONES y escalar al orquestador." }
+  - { condition: "Candidato a descarte (huérfano)", action: "Generar la ficha y escalar para decisión." }
+dependencies: ["TASK-F1RF-T1 (inventario)", "Asignación de lote (orquestador)"]
+acceptance_criteria:
+  - "Una ficha por RF del lote."
+  - "0 ERROR del validador."
+  - "Informe con estado COMPLETED solo si todas las fichas tienen dictamen distinto de REQUIERE CORRECCIÓN."
+failure_handling: ["Describir error, impacto, intento y alternativa segura; nunca omitir una ficha en silencio."]
+traceability: { task_id: "TASK-F1RF-T3-LOTE-NN", report_path: "dds-f1-rf-descomposicion/reports/subagents/", timestamp: "ISO-8601" }
+owner: "AGT-CORE-ORCHESTRATOR-001"

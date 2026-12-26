@@ -1,0 +1,7 @@
+tipo_entidad: [persona_fisica, grupo_homogeneo, organizacion]
+ambito: [interno, externo]
+rol_proyecto: [patrocinador, cliente, usuario_final, regulador, proveedor, operador, afectado]
+metodo_verificacion: [acta_firmada, organigrama_oficial, padron_censo, entrevista_validada, contrato_convenio, norma_legal]
+estado_verificacion: [candidato, verificado, rechazado, inactivo]
+cuadrante_mendelow: [gestionar_de_cerca, mantener_satisfecho, mantener_informado, monitorear]
+categoria_beneficiario: [beneficiario_directo, beneficiario_indirecto, no_beneficiario]
