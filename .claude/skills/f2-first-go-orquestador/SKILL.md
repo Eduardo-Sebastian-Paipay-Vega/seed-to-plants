@@ -30,8 +30,8 @@ Transformar `F1-GATE-EXIT` (F1-ART-05, F1-ART-06, `dds-f1-sub03/handoff-first-go
 | Subagente | `AGT-F2-FLOW-AUDITOR-001` | review_only | Auditor final en bucle |
 | Herramienta | `tools/dds-f2-plan-lint` (`handoff`, `dag`, `lint`) | — | Validaciones deterministas |
 | Herramienta | `tools/reference/tests_arch/arch_test.go` | — | Pruebas de arquitectura |
-| Herramienta | `audit-vibe-go.mjs` / `audit-vibe-python.mjs` / `audit-f2-gates.mjs` | — | Escáneres deterministas Vibecoding + Compuertas `V1..V5` |
-| Skills | 25 `f2-*` (ver registro: 5 olas `W0..W4`, 5 gates `V1..V5`, 4 capas, gobernanza y QA) | — | Procedimientos y reglas |
+| Herramienta | `audit-vibe-go.mjs` / `audit-vibe-python.mjs` / `audit-f2-gates.mjs` / `recalibrar_mvp.mjs` | — | Escáneres deterministas Vibecoding + Compuertas `V1..V5` + Recalibración `MVP` vs `FULL` |
+| Skills | 27 `f2-*` (ver registro: 5 olas `W0..W4`, 5 gates `V1..V5`, 4 capas, recalibración `MVP`, gobernanza y QA) | — | Procedimientos y reglas |
 
 ## 3. Orden de ejecución
 ```mermaid
@@ -121,6 +121,9 @@ node .claude/skills/f2-first-go-orquestador/scripts/f2_loop.mjs actualizar --id 
 node .claude/skills/f2-first-go-orquestador/scripts/f2_loop.mjs intento-fallido --id F2-V1 --nota "Hallazgo P1" --state _bseg/estado-f2.csv
 ```
 Incluye 3 candados automáticos: **orden estricto** (`ERR_PREV_NOT_APPROVED`), **Circuit Breaker** (3 rondas de corrección; el 4.º fallo pasa a `BLOQUEADO`) y **validación física** de `audit-f2-gates.mjs` al aprobar `F2-V1..F2-V5` con `--repo`.
+
+### Pistas Aisladas de Objetivos: `MVP` vs `FULL` (`f2-recalibrar-mvp`)
+Para ejecutar un alcance `MVP` propuesto y aprobado **sin tocar ni un byte** de la pista `FULL` (`dds-f2-plan/implementation-plan.yaml`, `waves/W0..W4.yaml`, `_bseg/estado-f2.csv`), usa [`f2-recalibrar-mvp`](../f2-recalibrar-mvp/SKILL.md) para generar `dds-f2-plan/profiles/mvp/` y corre `f2_loop.mjs` con `--state _bseg/estado-f2-mvp.csv`.
 
 ## 10. Contrato DDS, Ambigüedad Cero, Ejemplos y Checklist
 - **Contrato Entrada → Salida:** Entrada obligatoria `dds-f1-sub03/handoff-first-go.yaml` (con frontmatter/metadatos `READY_FOR_PHASE_2` y `6/6 PASS`) y `dds-f1-sub03/00_INDICE_SUB03.md` → Salida gobernada `dds-f2-plan/implementation-plan.yaml`, `dds-f2-plan/state/wp-status.yaml` y `reports/audits/AUD-FINAL-DICTAMEN.md`.

@@ -28,6 +28,7 @@ skills:
   - { id: "SKL-F2-023", name: "f2-gate-v3-raiz-rf-cu", path: "skills/f2-gate-v3-raiz-rf-cu/SKILL.md", needs: ["NEC-008", "NEC-013"], status: "active" }
   - { id: "SKL-F2-024", name: "f2-gate-v4-dependientes-rf-cu", path: "skills/f2-gate-v4-dependientes-rf-cu/SKILL.md", needs: ["NEC-008", "NEC-013"], status: "active" }
   - { id: "SKL-F2-025", name: "f2-gate-v5-cierre-e2e-rf-cu", path: "skills/f2-gate-v5-cierre-e2e-rf-cu/SKILL.md", needs: ["NEC-009", "NEC-013"], status: "active" }
+  - { id: "SKL-F2-026", name: "f2-recalibrar-mvp", path: "skills/f2-recalibrar-mvp/SKILL.md", needs: ["NEC-003", "NEC-018"], status: "active" }
 agents:
   - { id: "AGT-F2-HANDOFF-VALIDATOR-001", definition: "agents/AGT-F2-HANDOFF-VALIDATOR-001/agent.yaml", adapter: "adapters/claude-code/agents/f2-handoff-validator.md", mode: "read_only", skills: ["f2-validar-handoff-f1"], status: "testing", owner: "AGT-CORE-ORCHESTRATOR-001" }
   - { id: "AGT-F2-PLANNER-001", definition: "agents/AGT-F2-PLANNER-001/agent.yaml", adapter: "adapters/claude-code/agents/f2-planner.md", mode: "write_scoped", skills: ["f2-blueprint-modulo-11d", "f2-generar-plan-implementacion", "f2-gobernanza-poliglota", "f2-estandar-monolito-hexagonal-go"], status: "testing", owner: "AGT-CORE-ORCHESTRATOR-001" }
@@ -52,3 +53,4 @@ tools:
   - { name: "audit-vibe-go.mjs", path: "skills/f2-vibecoding-go/scripts/audit-vibe-go.mjs", language: "node-mjs", tested: true }
   - { name: "audit-vibe-python.mjs", path: "skills/f2-vibecoding-python/scripts/audit-vibe-python.mjs", language: "node-mjs", tested: true }
   - { name: "audit-f2-gates.mjs", path: "skills/f2-gate-v5-cierre-e2e-rf-cu/scripts/audit-f2-gates.mjs", language: "node-mjs", subcommands: ["V1", "V2", "V3", "V4", "V5"], tested: true }
+  - { name: "recalibrar_mvp.mjs", path: "skills/f2-recalibrar-mvp/scripts/recalibrar_mvp.mjs", language: "node-mjs", subcommands: ["proponer", "generar", "verificar-aislamiento"], tested: true }
