@@ -112,6 +112,16 @@ Interpretación final de la entrada; aprobar blueprints (REG-050) y ADR (REG-039
 ## 9. Protocolo de integración y validación
 Al cierre: `reports/audits/AUD-FINAL-DICTAMEN.md` en PASS, `RELEASE_NOTES_F2.md`, `docs/metrics-baseline.md`, `dds-f2-plan/implementation-plan.yaml` y `dds-f2-plan/state/wp-status.yaml` finales. Entregar a la persona un resumen con el binario, los gates superados, los riesgos residuales y los candidatos a disparador (L3/Python/Rust).
 
+### Cola Persistente de Ejecución (`scripts/f2_loop.mjs` · `_bseg/estado-f2.csv`)
+Para operar **Fase 2 en modo loop persistente y reanudable** sin tocar `_bseg/estado.csv` (`Fase 0 + 1`):
+```bash
+node .claude/skills/f2-first-go-orquestador/scripts/f2_loop.mjs init --state _bseg/estado-f2.csv
+node .claude/skills/f2-first-go-orquestador/scripts/f2_loop.mjs reanudar --state _bseg/estado-f2.csv
+node .claude/skills/f2-first-go-orquestador/scripts/f2_loop.mjs actualizar --id F2-V1 --status APROBADO --repo . --state _bseg/estado-f2.csv
+node .claude/skills/f2-first-go-orquestador/scripts/f2_loop.mjs intento-fallido --id F2-V1 --nota "Hallazgo P1" --state _bseg/estado-f2.csv
+```
+Incluye 3 candados automáticos: **orden estricto** (`ERR_PREV_NOT_APPROVED`), **Circuit Breaker** (3 rondas de corrección; el 4.º fallo pasa a `BLOQUEADO`) y **validación física** de `audit-f2-gates.mjs` al aprobar `F2-V1..F2-V5` con `--repo`.
+
 ## 10. Contrato DDS, Ambigüedad Cero, Ejemplos y Checklist
 - **Contrato Entrada → Salida:** Entrada obligatoria `dds-f1-sub03/handoff-first-go.yaml` (con frontmatter/metadatos `READY_FOR_PHASE_2` y `6/6 PASS`) y `dds-f1-sub03/00_INDICE_SUB03.md` → Salida gobernada `dds-f2-plan/implementation-plan.yaml`, `dds-f2-plan/state/wp-status.yaml` y `reports/audits/AUD-FINAL-DICTAMEN.md`.
 - **Reglas RFC 2119:** El orquestador DEBE ser el único escritor de `dds-f2-plan/state/wp-status.yaml` y DEBE exigir `PASS` del auditor en bucle antes de abrir la siguiente ola. El orquestador NO DEBE delegar aprobaciones de blueprints/ADR ni permitir dos subagentes escribiendo el mismo módulo en paralelo.
